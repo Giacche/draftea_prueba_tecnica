@@ -66,8 +66,9 @@ void main() {
     }
 
     test('returns remote data and writes it through to the cache', () async {
-      when(() => remote.fetchPage(offset: 0, limit: 2))
-          .thenAnswer((_) async => listDto);
+      when(
+        () => remote.fetchPage(offset: 0, limit: 2),
+      ).thenAnswer((_) async => listDto);
 
       final result = await repository.getPage(offset: 0, limit: 2);
 
@@ -85,8 +86,9 @@ void main() {
     });
 
     test('still returns remote data when the cache write fails', () async {
-      when(() => remote.fetchPage(offset: 0, limit: 2))
-          .thenAnswer((_) async => listDto);
+      when(
+        () => remote.fetchPage(offset: 0, limit: 2),
+      ).thenAnswer((_) async => listDto);
       when(
         () => local.savePage(
           offset: any(named: 'offset'),
@@ -103,8 +105,9 @@ void main() {
 
     test('falls back to the cached window when offline', () async {
       stubRemoteFailure(const NetworkException());
-      when(() => local.getPage(offset: 20, limit: 20))
-          .thenAnswer((_) async => summaries(21, 20));
+      when(
+        () => local.getPage(offset: 20, limit: 20),
+      ).thenAnswer((_) async => summaries(21, 20));
       when(() => local.getTotalCount()).thenAnswer((_) async => 100);
 
       final result = await repository.getPage(offset: 20, limit: 20);
@@ -116,33 +119,40 @@ void main() {
       expect(fetched.data.hasMore, isTrue);
     });
 
-    test('reports hasMore false when the cached window is the last one',
-        () async {
-      stubRemoteFailure(const NetworkException());
-      when(() => local.getPage(offset: 80, limit: 20))
-          .thenAnswer((_) async => summaries(81, 20));
-      when(() => local.getTotalCount()).thenAnswer((_) async => 100);
+    test(
+      'reports hasMore false when the cached window is the last one',
+      () async {
+        stubRemoteFailure(const NetworkException());
+        when(
+          () => local.getPage(offset: 80, limit: 20),
+        ).thenAnswer((_) async => summaries(81, 20));
+        when(() => local.getTotalCount()).thenAnswer((_) async => 100);
 
-      final result = await repository.getPage(offset: 80, limit: 20);
+        final result = await repository.getPage(offset: 80, limit: 20);
 
-      expect(result.valueOrNull!.data.hasMore, isFalse);
-    });
+        expect(result.valueOrNull!.data.hasMore, isFalse);
+      },
+    );
 
-    test('returns the network failure when offline and nothing is cached',
-        () async {
-      stubRemoteFailure(const NetworkException());
-      when(() => local.getPage(offset: 0, limit: 20))
-          .thenAnswer((_) async => []);
+    test(
+      'returns the network failure when offline and nothing is cached',
+      () async {
+        stubRemoteFailure(const NetworkException());
+        when(
+          () => local.getPage(offset: 0, limit: 20),
+        ).thenAnswer((_) async => []);
 
-      final result = await repository.getPage(offset: 0, limit: 20);
+        final result = await repository.getPage(offset: 0, limit: 20);
 
-      expect(result.failureOrNull, const NetworkFailure());
-    });
+        expect(result.failureOrNull, const NetworkFailure());
+      },
+    );
 
     test('maps server errors and still tries the cache', () async {
       stubRemoteFailure(const ServerException(503));
-      when(() => local.getPage(offset: 0, limit: 20))
-          .thenAnswer((_) async => []);
+      when(
+        () => local.getPage(offset: 0, limit: 20),
+      ).thenAnswer((_) async => []);
 
       final result = await repository.getPage(offset: 0, limit: 20);
 

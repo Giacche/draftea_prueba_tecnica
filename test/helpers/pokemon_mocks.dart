@@ -29,13 +29,13 @@ const pikachuDetail = PokemonDetail(
 );
 
 List<PokemonSummary> summaries(int from, int count) => [
-      for (var i = 0; i < count; i++)
-        PokemonSummary(
-          id: from + i,
-          name: 'pokemon-${from + i}',
-          imageUrl: 'https://img.test/${from + i}.png',
-        ),
-    ];
+  for (var i = 0; i < count; i++)
+    PokemonSummary(
+      id: from + i,
+      name: 'pokemon-${from + i}',
+      imageUrl: 'https://img.test/${from + i}.png',
+    ),
+];
 
 PokemonPage pageOf(List<PokemonSummary> items, {bool hasMore = true}) =>
     PokemonPage(items: items, hasMore: hasMore, totalCount: 1000);

@@ -80,7 +80,9 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
               ),
           ]);
         });
-        await _db.into(_db.cacheMeta).insertOnConflictUpdate(
+        await _db
+            .into(_db.cacheMeta)
+            .insertOnConflictUpdate(
               CacheMetaCompanion.insert(
                 key: _totalCountKey,
                 value: '$totalCount',
@@ -98,7 +100,8 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
     return _guard(() async {
       final query = _db.select(_db.pokemonSummaries)
         ..where(
-          (t) => t.position.isBiggerOrEqualValue(offset) &
+          (t) =>
+              t.position.isBiggerOrEqualValue(offset) &
               t.position.isSmallerThanValue(offset + limit),
         )
         ..orderBy([(t) => OrderingTerm.asc(t.position)]);
@@ -113,9 +116,9 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
   @override
   Future<int?> getTotalCount() {
     return _guard(() async {
-      final row = await (_db.select(_db.cacheMeta)
-            ..where((t) => t.key.equals(_totalCountKey)))
-          .getSingleOrNull();
+      final row = await (_db.select(
+        _db.cacheMeta,
+      )..where((t) => t.key.equals(_totalCountKey))).getSingleOrNull();
       return row == null ? null : int.tryParse(row.value);
     });
   }
@@ -123,7 +126,9 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
   @override
   Future<void> saveDetail(PokemonDetail detail) {
     return _guard(() async {
-      await _db.into(_db.pokemonDetails).insertOnConflictUpdate(
+      await _db
+          .into(_db.pokemonDetails)
+          .insertOnConflictUpdate(
             PokemonDetailsCompanion.insert(
               id: Value(detail.id),
               name: detail.name,
@@ -145,9 +150,9 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
   @override
   Future<CachedDetail?> getDetail(int id) {
     return _guard(() async {
-      final row = await (_db.select(_db.pokemonDetails)
-            ..where((t) => t.id.equals(id)))
-          .getSingleOrNull();
+      final row = await (_db.select(
+        _db.pokemonDetails,
+      )..where((t) => t.id.equals(id))).getSingleOrNull();
       if (row == null) return null;
       final stats = (jsonDecode(row.statsJson) as List<dynamic>)
           .cast<Map<String, dynamic>>();
@@ -163,8 +168,8 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
             for (final s in stats)
               PokemonStat(name: s['name'] as String, value: s['value'] as int),
           ],
-          abilities:
-              (jsonDecode(row.abilitiesJson) as List<dynamic>).cast<String>(),
+          abilities: (jsonDecode(row.abilitiesJson) as List<dynamic>)
+              .cast<String>(),
         ),
         row.cachedAt,
       );

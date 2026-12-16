@@ -17,24 +17,26 @@ void main() {
   tearDown(() => db.close());
 
   group('pages', () {
-    test('returns the rows for the requested window ordered by position',
-        () async {
-      await local.savePage(
-        offset: 0,
-        items: summaries(1, 20),
-        totalCount: 100,
-      );
-      await local.savePage(
-        offset: 20,
-        items: summaries(21, 20),
-        totalCount: 100,
-      );
+    test(
+      'returns the rows for the requested window ordered by position',
+      () async {
+        await local.savePage(
+          offset: 0,
+          items: summaries(1, 20),
+          totalCount: 100,
+        );
+        await local.savePage(
+          offset: 20,
+          items: summaries(21, 20),
+          totalCount: 100,
+        );
 
-      final second = await local.getPage(offset: 20, limit: 20);
+        final second = await local.getPage(offset: 20, limit: 20);
 
-      expect(second.map((e) => e.id), [for (var i = 21; i <= 40; i++) i]);
-      expect(await local.getTotalCount(), 100);
-    });
+        expect(second.map((e) => e.id), [for (var i = 21; i <= 40; i++) i]);
+        expect(await local.getTotalCount(), 100);
+      },
+    );
 
     test('returns an empty list when the window was never cached', () async {
       await local.savePage(offset: 0, items: summaries(1, 20), totalCount: 100);

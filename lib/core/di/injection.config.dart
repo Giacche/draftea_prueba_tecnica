@@ -27,6 +27,10 @@ import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_detail.
     as _i951;
 import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_page.dart'
     as _i374;
+import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart'
+    as _i817;
+import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_cubit.dart'
+    as _i573;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -59,6 +63,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i374.GetPokemonPage>(
       () => _i374.GetPokemonPage(gh<_i214.PokemonRepository>()),
+    );
+    gh.lazySingleton<_i573.PokemonListCubit>(
+      () => _i573.PokemonListCubit(gh<_i374.GetPokemonPage>()),
+    );
+    gh.factory<_i817.PokemonDetailCubit>(
+      () => _i817.PokemonDetailCubit(gh<_i951.GetPokemonDetail>()),
     );
     return this;
   }

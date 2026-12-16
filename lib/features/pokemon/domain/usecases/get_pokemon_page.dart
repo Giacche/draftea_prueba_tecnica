@@ -13,6 +13,5 @@ class GetPokemonPage {
   Future<Result<Fetched<PokemonPage>>> call({
     required int offset,
     required int limit,
-  }) =>
-      _repository.getPage(offset: offset, limit: limit);
+  }) => _repository.getPage(offset: offset, limit: limit);
 }

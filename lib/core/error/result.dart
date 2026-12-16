@@ -9,14 +9,14 @@ sealed class Result<T> {
   });
 
   T? get valueOrNull => switch (this) {
-        Success<T>(:final value) => value,
-        Failed<T>() => null,
-      };
+    Success<T>(:final value) => value,
+    Failed<T>() => null,
+  };
 
   Failure? get failureOrNull => switch (this) {
-        Success<T>() => null,
-        Failed<T>(:final failure) => failure,
-      };
+    Success<T>() => null,
+    Failed<T>(:final failure) => failure,
+  };
 }
 
 final class Success<T> extends Result<T> {
@@ -28,8 +28,7 @@ final class Success<T> extends Result<T> {
   R when<R>({
     required R Function(T value) success,
     required R Function(Failure failure) failure,
-  }) =>
-      success(value);
+  }) => success(value);
 }
 
 final class Failed<T> extends Result<T> {
@@ -41,6 +40,5 @@ final class Failed<T> extends Result<T> {
   R when<R>({
     required R Function(T value) success,
     required R Function(Failure failure) failure,
-  }) =>
-      failure(this.failure);
+  }) => failure(this.failure);
 }

@@ -39,6 +39,14 @@ class PokemonDetail extends Equatable {
   double get weightKg => weightHg / 10;
 
   @override
-  List<Object?> get props =>
-      [id, name, imageUrl, heightDm, weightHg, types, stats, abilities];
+  List<Object?> get props => [
+    id,
+    name,
+    imageUrl,
+    heightDm,
+    weightHg,
+    types,
+    stats,
+    abilities,
+  ];
 }

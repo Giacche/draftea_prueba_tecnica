@@ -1,0 +1,26 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:pokedex_app/core/error/failures.dart';
+import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
+
+part 'pokemon_list_state.freezed.dart';
+
+enum PokemonListStatus { initial, loading, success, failure }
+
+@freezed
+abstract class PokemonListState with _$PokemonListState {
+  const factory PokemonListState({
+    @Default(PokemonListStatus.initial) PokemonListStatus status,
+    @Default([]) List<PokemonSummary> items,
+    @Default(false) bool hasMore,
+    @Default(false) bool isLoadingMore,
+
+    /// True when the last page came from the local cache (offline).
+    @Default(false) bool isFromCache,
+
+    /// Set when the first page failed and there is nothing to show.
+    Failure? failure,
+
+    /// Set when a later page (or a refresh) failed; items are preserved.
+    Failure? loadMoreFailure,
+  }) = _PokemonListState;
+}

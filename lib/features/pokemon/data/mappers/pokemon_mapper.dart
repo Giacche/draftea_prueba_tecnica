@@ -27,7 +27,8 @@ extension PokemonDetailDtoMapper on PokemonDetailDto {
     return PokemonDetail(
       id: id,
       name: name,
-      imageUrl: sprites.other?.officialArtwork?.frontDefault ??
+      imageUrl:
+          sprites.other?.officialArtwork?.frontDefault ??
           sprites.frontDefault ??
           spriteUrlFor(id),
       heightDm: height,

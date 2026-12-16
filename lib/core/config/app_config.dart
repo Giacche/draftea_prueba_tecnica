@@ -8,7 +8,8 @@ abstract final class AppConfig {
 
   static const spriteBaseUrl = String.fromEnvironment(
     'SPRITE_BASE_URL',
-    defaultValue: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/'
+    defaultValue:
+        'https://raw.githubusercontent.com/PokeAPI/sprites/master/'
         'sprites/pokemon/other/official-artwork',
   );
 

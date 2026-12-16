@@ -38,7 +38,8 @@ void main() {
     test('maps 404 to NotFoundException', () {
       expect(
         () => guardDio<void>(
-          () async => throw _dioError(DioExceptionType.badResponse, status: 404),
+          () async =>
+              throw _dioError(DioExceptionType.badResponse, status: 404),
         ),
         throwsA(isA<NotFoundException>()),
       );
@@ -47,7 +48,8 @@ void main() {
     test('maps other statuses to ServerException with the code', () {
       expect(
         () => guardDio<void>(
-          () async => throw _dioError(DioExceptionType.badResponse, status: 500),
+          () async =>
+              throw _dioError(DioExceptionType.badResponse, status: 500),
         ),
         throwsA(
           isA<ServerException>().having((e) => e.statusCode, 'status', 500),

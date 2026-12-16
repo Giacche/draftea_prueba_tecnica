@@ -23,7 +23,7 @@ import 'package:pokedex_app/features/pokemon/domain/pokemon_repository.dart';
 @LazySingleton(as: PokemonRepository)
 class PokemonRepositoryImpl implements PokemonRepository {
   PokemonRepositoryImpl(this._remote, this._local, this._reporter)
-      : _now = DateTime.now;
+    : _now = DateTime.now;
 
   @visibleForTesting
   PokemonRepositoryImpl.withClock(
