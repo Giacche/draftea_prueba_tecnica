@@ -14,7 +14,7 @@ class PokemonGridSkeleton extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       gridDelegate: pokemonGridDelegate,
       itemCount: 12,
-      itemBuilder: (_, _) => const SkeletonBox(
+      itemBuilder: (context, index) => const SkeletonBox(
         borderRadius: AppRadius.borderMd,
       ),
     );

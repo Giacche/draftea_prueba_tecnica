@@ -23,8 +23,8 @@ class PokemonImage extends StatelessWidget {
       fit: fit,
       memCacheWidth: cacheWidth,
       fadeInDuration: const Duration(milliseconds: 150),
-      placeholder: (_, _) => const SkeletonBox(),
-      errorWidget: (_, _, _) => Icon(
+      placeholder: (context, url) => const SkeletonBox(),
+      errorWidget: (context, url, error) => Icon(
         Icons.catching_pokemon_rounded,
         size: 48,
         color: Theme.of(context).colorScheme.outline,
