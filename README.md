@@ -10,7 +10,7 @@ Pokédex sobre [PokéAPI](https://pokeapi.co/) con listado paginado, detalle, so
 
 ## Cómo correr
 
-Requisitos: Flutter `3.35.6` (Dart `3.9.2`). No hace falta ninguna variable de entorno.
+Requisitos: Flutter `3.50.3` (Dart `3.14.3`); el repo trae `.fvmrc` para quien use [fvm](https://fvm.app). No hace falta ninguna variable de entorno.
 
 ```bash
 flutter pub get
@@ -35,7 +35,7 @@ Configuración opcional por `--dart-define`: `API_BASE_URL`, `SPRITE_BASE_URL`, 
 
 ### Web: assets de la base de datos
 
-Drift en web usa `web/sqlite3.wasm` y `web/drift_worker.js`, versionados junto al lockfile (`sqlite3 2.9.4`, `drift 2.31.0`). Si se actualizan esos paquetes hay que bajar los assets de la misma versión desde sus releases.
+Drift en web usa `web/sqlite3.wasm` y `web/drift_worker.js`, versionados junto al lockfile (`sqlite3 3.9.3`, `drift 2.36.0`). Si se actualizan esos paquetes hay que bajar los assets de la misma versión desde sus releases.
 
 ## Estructura
 
@@ -80,7 +80,7 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
 - **Sin dependencia de conectividad.** El estado offline se infiere del resultado del request, no de un plugin de red: es lo único que dice si la API realmente responde.
 - **Sin búsqueda ni filtros**, y sin `pokemon-species` (descripción). Ver pendientes.
-- **Cubits probados con `mocktail` + streams** en lugar de `bloc_test`, que no resuelve versiones junto con `drift_dev`/`build_runner` en este SDK.
+- **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
 - **Master-detail por URL** en lugar de un router con shells anidados: una sola página sirve `/` y `/pokemon/:id` y decide el layout por ancho.
 - Imágenes: se arma la URL del arte oficial desde el id; no se verifica que exista antes de pedirla (hay placeholder y fallback de error).
 

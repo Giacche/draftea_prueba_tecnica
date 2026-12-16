@@ -16,7 +16,7 @@ Estado: todas las fases implementadas (ver README para el resultado final).
 | Navegación | `go_router` (`/`, `/pokemon/:id`; URLs profundas en web) |
 | Idioma | Código y commits en inglés, README en español; l10n `en`/`es` con `gen-l10n` |
 | Lints | `very_good_analysis` |
-| Testing | Híbrido: repository + cubits (`mocktail` + `emitsInOrder`; `bloc_test` es incompatible con `drift_dev`/`build_runner` en este SDK) + widget tests de estados/responsive |
+| Testing | Híbrido: repository + cubits (`mocktail` + expectativas sobre el stream) + widget tests de estados/responsive |
 
 Otras dependencias: `cached_network_image`, `connectivity_plus` (solo banner; la verdad es el resultado del request), `equatable`. Dev: `mocktail`, `build_runner`, `drift_dev`, `injectable_generator`.
 
@@ -128,7 +128,7 @@ Si aprieta el tiempo se recorta en este orden: master-detail, skeletons, tema os
 - Android: permiso `INTERNET` en el manifest **main** (por defecto solo está en debug).
 - iOS: landscape habilitado en `Info.plist`.
 - Web: título/meta/favicon en `index.html`, `usePathUrlStrategy`, wasm de Drift, COOP/COEP (IndexedDB como fallback), verificar CORS de sprites con CanvasKit.
-- Pinear SDK (Flutter 3.35.6 / Dart 3.9.2).
+- SDK fijado en `.fvmrc` y en CI (Flutter 3.50.3 / Dart 3.14.3).
 
 ## 10. Git
 Rama `feature/pokedex` desde `develop`, PR a `main`. Conventional Commits (`feat(scope):`, `test:`, `chore:`, `docs:`, `refactor:`), un commit por unidad revisable, tests en el mismo commit que el código que cubren, sin commits "wip". `commitlint` (hook o CI) según costo en Fase 0.
@@ -140,7 +140,8 @@ Rama `feature/pokedex` desde `develop`, PR a `main`. Conventional Commits (`feat
 - `flutter build web` y build Android debug OK.
 
 ## 12. Desviaciones respecto del plan original
-- `bloc_test` no resuelve versiones con `drift_dev`/`build_runner`: los cubits se testean con `mocktail` y streams.
+- Sin `bloc_test`: los cubits se testean con `mocktail` y expectativas sobre el stream.
+- Stack final: Flutter 3.50.3 / Dart 3.14.3 (fvm). Se migró de `package:flutter/material.dart` a `material_ui` (deprecación de la 3.50) y se actualizaron Gradle 9.5 / AGP 9.3.1 / Kotlin 2.4.
 - Sin `connectivity_plus`: el estado offline se infiere del resultado del request.
 - Una sola página sirve `/` y `/pokemon/:id` (rutas hermanas con la misma page key) para conservar scroll y paginación; el layout se decide por ancho.
 - Notas del README (`readme-notes.md`) se volcaron directamente en el README final.
