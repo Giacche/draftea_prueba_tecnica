@@ -13,10 +13,7 @@ Dio createDio() {
   );
   if (kDebugMode) {
     dio.interceptors.add(
-      LogInterceptor(
-        requestHeader: false,
-        responseHeader: false,
-      ),
+      LogInterceptor(requestHeader: false, responseHeader: false),
     );
   }
   return dio;

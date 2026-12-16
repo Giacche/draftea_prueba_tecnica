@@ -9,7 +9,7 @@ import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_detail.dart
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
 
 class CachedDetail {
-  const CachedDetail(this.detail, this.cachedAt);
+  const new(this.detail, this.cachedAt);
 
   final PokemonDetail detail;
   final DateTime cachedAt;
@@ -42,10 +42,10 @@ const _totalCountKey = 'total_count';
 
 @LazySingleton(as: PokemonLocalDataSource)
 class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
-  PokemonLocalDataSourceImpl(this._db) : _now = DateTime.now;
+  new(this._db) : _now = DateTime.now;
 
   @visibleForTesting
-  PokemonLocalDataSourceImpl.withClock(this._db, this._now);
+  new withClock(this._db, this._now);
 
   final AppDatabase _db;
   final DateTime Function() _now;

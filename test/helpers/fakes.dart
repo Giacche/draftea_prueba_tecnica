@@ -7,7 +7,7 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_sta
 /// Cubit whose state is set by the test; records the calls it receives.
 class FakePokemonListCubit extends Cubit<PokemonListState>
     implements PokemonListCubit {
-  FakePokemonListCubit([super.initialState = const PokemonListState()]);
+  new([super.initialState = const PokemonListState()]);
 
   final calls = <String>[];
 
@@ -26,7 +26,7 @@ class FakePokemonListCubit extends Cubit<PokemonListState>
 
 class FakePokemonDetailCubit extends Cubit<PokemonDetailState>
     implements PokemonDetailCubit {
-  FakePokemonDetailCubit(super.initialState);
+  new(super.initialState);
 
   final loaded = <int>[];
 

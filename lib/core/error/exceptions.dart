@@ -1,6 +1,6 @@
 /// Errors raised by the data layer. They never cross the repository boundary.
 sealed class AppException implements Exception {
-  const AppException(this.message);
+  const new(this.message);
 
   final String message;
 
@@ -9,23 +9,23 @@ sealed class AppException implements Exception {
 }
 
 final class NetworkException extends AppException {
-  const NetworkException([super.message = 'No connection']);
+  const new([super.message = 'No connection']);
 }
 
 final class ServerException extends AppException {
-  const ServerException(this.statusCode, [super.message = 'Server error']);
+  const new(this.statusCode, [super.message = 'Server error']);
 
   final int? statusCode;
 }
 
 final class NotFoundException extends AppException {
-  const NotFoundException([super.message = 'Not found']);
+  const new([super.message = 'Not found']);
 }
 
 final class CacheException extends AppException {
-  const CacheException([super.message = 'Cache error']);
+  const new([super.message = 'Cache error']);
 }
 
 final class ParsingException extends AppException {
-  const ParsingException([super.message = 'Unexpected response format']);
+  const new([super.message = 'Unexpected response format']);
 }

@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_colors.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
 
 class TypeChip extends StatelessWidget {
-  const TypeChip({required this.type, super.key});
+  const new({required this.type, super.key});
 
   final String type;
 
@@ -18,10 +18,7 @@ class TypeChip extends StatelessWidget {
         : Colors.black87;
 
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: AppRadius.borderLg,
-      ),
+      decoration: BoxDecoration(color: color, borderRadius: AppRadius.borderLg),
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
@@ -29,9 +26,8 @@ class TypeChip extends StatelessWidget {
         ),
         child: Text(
           formatName(type),
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: onColor,
-          ),
+          style: Theme.of(context).textTheme.labelLarge
+              ?.copyWith(color: onColor),
         ),
       ),
     );

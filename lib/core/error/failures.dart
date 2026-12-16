@@ -2,18 +2,18 @@ import 'package:equatable/equatable.dart';
 
 /// Errors the domain and presentation layers reason about.
 sealed class Failure extends Equatable {
-  const Failure();
+  const new();
 
   @override
   List<Object?> get props => [];
 }
 
 final class NetworkFailure extends Failure {
-  const NetworkFailure();
+  const new();
 }
 
 final class ServerFailure extends Failure {
-  const ServerFailure({this.statusCode});
+  const new({this.statusCode});
 
   final int? statusCode;
 
@@ -22,13 +22,13 @@ final class ServerFailure extends Failure {
 }
 
 final class NotFoundFailure extends Failure {
-  const NotFoundFailure();
+  const new();
 }
 
 final class CacheFailure extends Failure {
-  const CacheFailure();
+  const new();
 }
 
 final class UnknownFailure extends Failure {
-  const UnknownFailure();
+  const new();
 }

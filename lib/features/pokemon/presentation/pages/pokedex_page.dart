@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/breakpoints.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_page.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_pane.dart';
@@ -12,7 +12,7 @@ import 'package:pokedex_app/l10n/l10n.dart';
 /// - compact/medium: the list, or the full-screen detail when [selectedId]
 ///   is set. The list scroll offset survives through `PageStorageKey`.
 class PokedexPage extends StatelessWidget {
-  const PokedexPage({this.selectedId, super.key});
+  const new({this.selectedId, super.key});
 
   final int? selectedId;
 
@@ -45,9 +45,7 @@ class PokedexPage extends StatelessWidget {
           body: SafeArea(
             child: isExpanded
                 ? _MasterDetail(selectedId: selectedId)
-                : PokemonListView(
-                    onSelect: (id) => open(context, id),
-                  ),
+                : PokemonListView(onSelect: (id) => open(context, id)),
           ),
         );
       },
@@ -56,7 +54,7 @@ class PokedexPage extends StatelessWidget {
 }
 
 class _MasterDetail extends StatelessWidget {
-  const _MasterDetail({required this.selectedId});
+  const new({required this.selectedId});
 
   final int? selectedId;
 

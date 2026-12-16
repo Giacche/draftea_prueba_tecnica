@@ -16,7 +16,7 @@ abstract interface class PokemonRemoteDataSource {
 
 @LazySingleton(as: PokemonRemoteDataSource)
 class PokemonRemoteDataSourceImpl implements PokemonRemoteDataSource {
-  const PokemonRemoteDataSourceImpl(this._dio);
+  const new(this._dio);
 
   final Dio _dio;
 

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/widgets/error_view.dart';
 import 'package:pokedex_app/core/ui/widgets/offline_banner.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart';
@@ -8,7 +8,7 @@ import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_detail
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_detail_skeleton.dart';
 
 class PokemonDetailView extends StatelessWidget {
-  const PokemonDetailView({required this.pokemonId, super.key});
+  const new({required this.pokemonId, super.key});
 
   final int pokemonId;
 

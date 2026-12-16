@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
   static const seed = Color(0xFFE53935);
@@ -33,7 +33,7 @@ abstract final class AppColors {
 /// Theme-aware colors that do not fit in [ColorScheme].
 @immutable
 class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
-  const AppColorsExtension({
+  const new({
     required this.offlineBanner,
     required this.onOfflineBanner,
     required this.skeleton,

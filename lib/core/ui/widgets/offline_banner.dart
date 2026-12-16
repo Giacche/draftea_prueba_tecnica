@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_colors.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 class OfflineBanner extends StatelessWidget {
-  const OfflineBanner({this.onRetry, super.key});
+  const new({this.onRetry, super.key});
 
   final VoidCallback? onRetry;
 
@@ -31,9 +31,8 @@ class OfflineBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.l10n.offlineBanner,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: colors.onOfflineBanner,
-                  ),
+                  style: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(color: colors.onOfflineBanner),
                 ),
               ),
               if (onRetry != null)

@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class PokemonSummary extends Equatable {
-  const PokemonSummary({
-    required this.id,
-    required this.name,
-    required this.imageUrl,
-  });
+  const new({required this.id, required this.name, required this.imageUrl});
 
   final int id;
   final String name;

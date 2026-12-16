@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/di/injection.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_detail_view.dart';
@@ -9,7 +9,7 @@ import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_detail
 /// Detail content bound to its own cubit. Re-created when [pokemonId]
 /// changes, so master-detail layouts reload on every selection.
 class PokemonDetailPane extends StatelessWidget {
-  const PokemonDetailPane({required this.pokemonId, super.key});
+  const new({required this.pokemonId, super.key});
 
   final int pokemonId;
 

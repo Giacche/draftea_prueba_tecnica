@@ -15,7 +15,7 @@ abstract final class Breakpoints {
 
 /// Builds a layout from the width actually available to this widget.
 class ResponsiveBuilder extends StatelessWidget {
-  const ResponsiveBuilder({required this.builder, super.key});
+  const new({required this.builder, super.key});
 
   final Widget Function(BuildContext context, ScreenSize size) builder;
 

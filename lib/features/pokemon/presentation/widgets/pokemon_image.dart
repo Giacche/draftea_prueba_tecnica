@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/widgets/skeleton.dart';
 
 class PokemonImage extends StatelessWidget {
-  const PokemonImage({
+  const new({
     required this.url,
     this.cacheWidth = 300,
     this.fit = BoxFit.contain,

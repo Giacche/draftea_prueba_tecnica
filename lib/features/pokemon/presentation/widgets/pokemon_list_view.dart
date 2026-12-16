@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/widgets/empty_view.dart';
 import 'package:pokedex_app/core/ui/widgets/error_view.dart';
 import 'package:pokedex_app/core/ui/widgets/offline_banner.dart';
@@ -12,7 +12,7 @@ import 'package:pokedex_app/l10n/l10n.dart';
 /// Renders every state of the list. Holds no logic: it only forwards
 /// callbacks to [PokemonListCubit].
 class PokemonListView extends StatelessWidget {
-  const PokemonListView({required this.onSelect, this.selectedId, super.key});
+  const new({required this.onSelect, this.selectedId, super.key});
 
   final ValueChanged<int> onSelect;
   final int? selectedId;

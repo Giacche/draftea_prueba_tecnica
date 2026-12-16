@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_colors.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 
 /// A pulsing placeholder block used while content loads.
 class SkeletonBox extends StatefulWidget {
-  const SkeletonBox({
+  const new({
     super.key,
     this.width,
     this.height,

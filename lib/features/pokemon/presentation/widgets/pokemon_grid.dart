@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/breakpoints.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
@@ -15,7 +15,7 @@ const pokemonGridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
 );
 
 class PokemonGrid extends StatefulWidget {
-  const PokemonGrid({
+  const new({
     required this.items,
     required this.hasMore,
     required this.isLoadingMore,
@@ -123,7 +123,7 @@ class _PokemonGridState extends State<PokemonGrid> {
 }
 
 class _Footer extends StatelessWidget {
-  const _Footer({
+  const new({
     required this.isLoading,
     required this.failed,
     required this.showLoadMoreButton,

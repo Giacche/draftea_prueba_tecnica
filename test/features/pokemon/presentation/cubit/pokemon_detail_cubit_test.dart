@@ -10,7 +10,7 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_s
 
 import '../../../../helpers/pokemon_mocks.dart';
 
-class _MockGetPokemonDetail extends Mock implements GetPokemonDetail {}
+class _MockGetPokemonDetail extends Mock implements GetPokemonDetail;
 
 void main() {
   late _MockGetPokemonDetail getDetail;
@@ -28,9 +28,8 @@ void main() {
   });
 
   test('emits loading then success', () async {
-    when(
-      () => getDetail(25),
-    ).thenAnswer((_) async => const Success(Fetched(pikachuDetail)));
+    when(() => getDetail(25))
+        .thenAnswer((_) async => const Success(Fetched(pikachuDetail)));
 
     final expectation = expectLater(
       cubit.stream,
@@ -62,15 +61,13 @@ void main() {
   });
 
   test('emits failure and can retry successfully', () async {
-    when(
-      () => getDetail(25),
-    ).thenAnswer((_) async => const Failed(NotFoundFailure()));
+    when(() => getDetail(25))
+        .thenAnswer((_) async => const Failed(NotFoundFailure()));
     await cubit.load(25);
     expect(cubit.state, const PokemonDetailState.failure(NotFoundFailure()));
 
-    when(
-      () => getDetail(25),
-    ).thenAnswer((_) async => const Success(Fetched(pikachuDetail)));
+    when(() => getDetail(25))
+        .thenAnswer((_) async => const Success(Fetched(pikachuDetail)));
     await cubit.load(25);
     expect(cubit.state, isA<PokemonDetailSuccess>());
   });

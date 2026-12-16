@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class PokemonStat extends Equatable {
-  const PokemonStat({required this.name, required this.value});
+  const new({required this.name, required this.value});
 
   final String name;
   final int value;
@@ -11,7 +11,7 @@ class PokemonStat extends Equatable {
 }
 
 class PokemonDetail extends Equatable {
-  const PokemonDetail({
+  const new({
     required this.id,
     required this.name,
     required this.imageUrl,

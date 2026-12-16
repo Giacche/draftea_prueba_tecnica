@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/error/failures.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
@@ -27,7 +27,7 @@ extension FailureMessage on Failure {
 }
 
 class ErrorView extends StatelessWidget {
-  const ErrorView({required this.failure, required this.onRetry, super.key});
+  const new({required this.failure, required this.onRetry, super.key});
 
   final Failure failure;
   final VoidCallback onRetry;

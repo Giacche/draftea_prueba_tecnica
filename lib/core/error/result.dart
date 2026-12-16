@@ -1,7 +1,7 @@
 import 'package:pokedex_app/core/error/failures.dart';
 
 sealed class Result<T> {
-  const Result();
+  const new();
 
   R when<R>({
     required R Function(T value) success,
@@ -20,7 +20,7 @@ sealed class Result<T> {
 }
 
 final class Success<T> extends Result<T> {
-  const Success(this.value);
+  const new(this.value);
 
   final T value;
 
@@ -32,7 +32,7 @@ final class Success<T> extends Result<T> {
 }
 
 final class Failed<T> extends Result<T> {
-  const Failed(this.failure);
+  const new(this.failure);
 
   final Failure failure;
 

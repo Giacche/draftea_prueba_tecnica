@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// Data plus where it came from.
 class Fetched<T> extends Equatable {
-  const Fetched(this.data, {this.isFromCache = false});
+  const new(this.data, {this.isFromCache = false});
 
   final T data;
 

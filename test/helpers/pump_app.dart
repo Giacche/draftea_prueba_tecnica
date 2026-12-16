@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/di/injection.dart';
 import 'package:pokedex_app/core/ui/theme/app_theme.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart';

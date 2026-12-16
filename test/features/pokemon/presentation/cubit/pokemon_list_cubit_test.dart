@@ -10,21 +10,18 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_sta
 
 import '../../../../helpers/pokemon_mocks.dart';
 
-class _MockGetPokemonPage extends Mock implements GetPokemonPage {}
+class _MockGetPokemonPage extends Mock implements GetPokemonPage;
 
 void main() {
   late _MockGetPokemonPage getPage;
   late PokemonListCubit cubit;
 
-  Result<Fetched<PokemonPage>> ok(
-    PokemonPage page, {
-    bool fromCache = false,
-  }) => Success(Fetched(page, isFromCache: fromCache));
+  Result<Fetched<PokemonPage>> ok(PokemonPage page, {bool fromCache = false}) =>
+      Success(Fetched(page, isFromCache: fromCache));
 
   void stubPage(int offset, Result<Fetched<PokemonPage>> result) {
-    when(
-      () => getPage(offset: offset, limit: 20),
-    ).thenAnswer((_) async => result);
+    when(() => getPage(offset: offset, limit: 20))
+        .thenAnswer((_) async => result);
   }
 
   setUp(() {

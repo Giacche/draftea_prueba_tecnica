@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/error/failures.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_state.dart';
@@ -53,10 +53,7 @@ void main() {
   testWidgets('shows name, types, measures, abilities and stats', (
     tester,
   ) async {
-    await pump(
-      tester,
-      const PokemonDetailState.success(detail: pikachuDetail),
-    );
+    await pump(tester, const PokemonDetailState.success(detail: pikachuDetail));
 
     expect(find.text('Pikachu'), findsOneWidget);
     expect(find.text('Electric'), findsOneWidget);

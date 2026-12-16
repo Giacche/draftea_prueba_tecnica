@@ -13,10 +13,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
     routes: [
       GoRoute(
         path: '/',
-        pageBuilder: (context, state) => const NoTransitionPage(
-          key: _pokedexPageKey,
-          child: PokedexPage(),
-        ),
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(key: _pokedexPageKey, child: PokedexPage()),
       ),
       GoRoute(
         path: '/pokemon/:id',

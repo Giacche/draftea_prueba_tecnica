@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_colors.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
@@ -12,7 +12,7 @@ import 'package:pokedex_app/l10n/l10n.dart';
 /// Two layouts: stacked on narrow widths, image beside data when there is
 /// room (landscape phones, tablets, desktop).
 class PokemonDetailContent extends StatelessWidget {
-  const PokemonDetailContent({required this.detail, super.key});
+  const new({required this.detail, super.key});
 
   static const _sideBySideMinWidth = 600.0;
   static const _maxContentWidth = 960.0;
@@ -68,7 +68,7 @@ class PokemonDetailContent extends StatelessWidget {
 }
 
 class _HeroImage extends StatelessWidget {
-  const _HeroImage({required this.detail});
+  const new({required this.detail});
 
   final PokemonDetail detail;
 
@@ -93,7 +93,7 @@ class _HeroImage extends StatelessWidget {
 }
 
 class _Info extends StatelessWidget {
-  const _Info({required this.detail});
+  const new({required this.detail});
 
   final PokemonDetail detail;
 
@@ -156,7 +156,7 @@ class _Info extends StatelessWidget {
 }
 
 class _Measure extends StatelessWidget {
-  const _Measure({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
   final String value;

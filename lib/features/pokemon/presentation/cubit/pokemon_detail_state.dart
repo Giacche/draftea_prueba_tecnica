@@ -6,13 +6,12 @@ part 'pokemon_detail_state.freezed.dart';
 
 @freezed
 sealed class PokemonDetailState with _$PokemonDetailState {
-  const factory PokemonDetailState.loading() = PokemonDetailLoading;
+  const factory loading() = PokemonDetailLoading;
 
-  const factory PokemonDetailState.success({
+  const factory success({
     required PokemonDetail detail,
     @Default(false) bool isFromCache,
   }) = PokemonDetailSuccess;
 
-  const factory PokemonDetailState.failure(Failure failure) =
-      PokemonDetailFailure;
+  const factory failure(Failure failure) = PokemonDetailFailure;
 }

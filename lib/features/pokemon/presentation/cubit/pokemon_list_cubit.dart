@@ -7,7 +7,7 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_sta
 
 @lazySingleton
 class PokemonListCubit extends Cubit<PokemonListState> {
-  PokemonListCubit(this._getPage) : super(const PokemonListState());
+  new(this._getPage) : super(const PokemonListState());
 
   final GetPokemonPage _getPage;
   bool _busy = false;
@@ -24,7 +24,10 @@ class PokemonListCubit extends Cubit<PokemonListState> {
   /// Re-requests the first page, keeping the current items on failure.
   Future<void> refresh() async {
     if (_busy) return;
-    if (state.items.isEmpty) return _loadFirstPage();
+    if (state.items.isEmpty) {
+      await _loadFirstPage();
+      return;
+    }
     _busy = true;
     final result = await _getPage(offset: 0, limit: AppConfig.pageSize);
     _busy = false;
@@ -63,9 +66,8 @@ class PokemonListCubit extends Cubit<PokemonListState> {
           isFromCache: fetched.isFromCache,
         ),
       ),
-      failure: (failure) => _emit(
-        state.copyWith(isLoadingMore: false, loadMoreFailure: failure),
-      ),
+      failure: (failure) =>
+          _emit(state.copyWith(isLoadingMore: false, loadMoreFailure: failure)),
     );
   }
 
@@ -86,10 +88,7 @@ class PokemonListCubit extends Cubit<PokemonListState> {
         ),
       ),
       failure: (failure) => _emit(
-        PokemonListState(
-          status: PokemonListStatus.failure,
-          failure: failure,
-        ),
+        PokemonListState(status: PokemonListStatus.failure, failure: failure),
       ),
     );
   }

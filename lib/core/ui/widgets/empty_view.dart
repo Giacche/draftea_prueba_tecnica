@@ -1,13 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 
 class EmptyView extends StatelessWidget {
-  const EmptyView({
-    required this.icon,
-    required this.title,
-    this.message,
-    super.key,
-  });
+  const new({required this.icon, required this.title, this.message, super.key});
 
   final IconData icon;
   final String title;

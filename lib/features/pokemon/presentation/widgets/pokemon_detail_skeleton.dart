@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/core/ui/widgets/skeleton.dart';
 
 class PokemonDetailSkeleton extends StatelessWidget {
-  const PokemonDetailSkeleton({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

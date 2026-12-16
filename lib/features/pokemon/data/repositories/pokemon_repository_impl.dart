@@ -24,16 +24,10 @@ import 'package:pokedex_app/features/pokemon/domain/pokemon_repository.dart';
 ///   network-first, falling back to the stale entry if the remote fails.
 @LazySingleton(as: PokemonRepository)
 class PokemonRepositoryImpl implements PokemonRepository {
-  PokemonRepositoryImpl(this._remote, this._local, this._reporter)
-    : _now = DateTime.now;
+  new(this._remote, this._local, this._reporter) : _now = DateTime.now;
 
   @visibleForTesting
-  PokemonRepositoryImpl.withClock(
-    this._remote,
-    this._local,
-    this._reporter,
-    this._now,
-  );
+  new withClock(this._remote, this._local, this._reporter, this._now);
 
   /// Persistence must never block the UI for long (e.g. a stuck web worker).
   static const _cacheReadTimeout = Duration(seconds: 3);
@@ -71,7 +65,7 @@ class PokemonRepositoryImpl implements PokemonRepository {
       );
     } on AppException catch (e, st) {
       _reporter.report('Pokemon - List', e, st);
-      return _pageFromCache(offset: offset, limit: limit, remoteError: e);
+      return await _pageFromCache(offset: offset, limit: limit, remoteError: e);
     } on Object catch (e, st) {
       _reporter.report('Pokemon - List', e, st);
       return const Failed(UnknownFailure());

@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokedex_app/core/observability/error_reporter.dart';
 
 class AppBlocObserver extends BlocObserver {
-  AppBlocObserver(this._reporter);
+  new(this._reporter);
 
   final ErrorReporter _reporter;
 

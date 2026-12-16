@@ -6,7 +6,7 @@ import 'package:pokedex_app/features/pokemon/domain/pokemon_repository.dart';
 
 @lazySingleton
 class GetPokemonDetail {
-  const GetPokemonDetail(this._repository);
+  const new(this._repository);
 
   final PokemonRepository _repository;
 

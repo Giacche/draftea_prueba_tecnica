@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_detail.dart';
 import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
 
 class StatBar extends StatelessWidget {
-  const StatBar({required this.stat, super.key});
+  const new({required this.stat, super.key});
 
   /// Reference value for a full bar. Few base stats go above it.
   static const maxValue = 200;

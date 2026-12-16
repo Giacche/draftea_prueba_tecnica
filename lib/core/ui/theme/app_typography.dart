@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTypography {
   /// Material 3 text theme with tuned weights for a Pokédex feel.

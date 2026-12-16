@@ -8,7 +8,7 @@ enum PokemonListStatus { initial, loading, success, failure }
 
 @freezed
 abstract class PokemonListState with _$PokemonListState {
-  const factory PokemonListState({
+  const factory({
     @Default(PokemonListStatus.initial) PokemonListStatus status,
     @Default([]) List<PokemonSummary> items,
     @Default(false) bool hasMore,

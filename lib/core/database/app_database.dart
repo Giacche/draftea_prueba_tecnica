@@ -43,11 +43,11 @@ class CacheMeta extends Table {
 
 @DriftDatabase(tables: [PokemonSummaries, PokemonDetails, CacheMeta])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_openConnection());
+  new() : super(_openConnection());
 
   // The generated base class names its parameter `e`, hence no super param.
   // ignore: use_super_parameters
-  AppDatabase.forTesting(QueryExecutor executor) : super(executor);
+  new forTesting(QueryExecutor executor) : super(executor);
 
   /// Bump together with a [MigrationStrategy] step when a table changes.
   @override

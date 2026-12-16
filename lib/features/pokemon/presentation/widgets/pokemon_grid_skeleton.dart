@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/core/ui/widgets/skeleton.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_grid.dart';
 
 class PokemonGridSkeleton extends StatelessWidget {
-  const PokemonGridSkeleton({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +14,8 @@ class PokemonGridSkeleton extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       gridDelegate: pokemonGridDelegate,
       itemCount: 12,
-      itemBuilder: (context, index) => const SkeletonBox(
-        borderRadius: AppRadius.borderMd,
-      ),
+      itemBuilder: (context, index) =>
+          const SkeletonBox(borderRadius: AppRadius.borderMd),
     );
   }
 }

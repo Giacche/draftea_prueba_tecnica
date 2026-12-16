@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
@@ -6,7 +6,7 @@ import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_image.dart';
 
 class PokemonCard extends StatelessWidget {
-  const PokemonCard({
+  const new({
     required this.pokemon,
     required this.onTap,
     this.isSelected = false,
@@ -44,9 +44,7 @@ class PokemonCard extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.sm),
             child: Column(
               children: [
-                Expanded(
-                  child: PokemonImage(url: pokemon.imageUrl),
-                ),
+                Expanded(child: PokemonImage(url: pokemon.imageUrl)),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   formatNumber(pokemon.id),

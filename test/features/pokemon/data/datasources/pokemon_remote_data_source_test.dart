@@ -9,7 +9,7 @@ import 'package:pokedex_app/features/pokemon/data/datasources/pokemon_remote_dat
 import '../../../../helpers/pokemon_mocks.dart';
 
 class _FakeAdapter implements HttpClientAdapter {
-  _FakeAdapter(this._respond);
+  new(this._respond);
 
   final ResponseBody Function(RequestOptions options) _respond;
   RequestOptions? last;

@@ -5,8 +5,7 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_s
 
 @injectable
 class PokemonDetailCubit extends Cubit<PokemonDetailState> {
-  PokemonDetailCubit(this._getDetail)
-    : super(const PokemonDetailState.loading());
+  new(this._getDetail) : super(const PokemonDetailState.loading());
 
   final GetPokemonDetail _getDetail;
 
