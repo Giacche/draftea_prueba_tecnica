@@ -16,9 +16,9 @@ Estado: marcar `[x]` al cerrar cada fase.
 | Navegación | `go_router` (`/`, `/pokemon/:id`; URLs profundas en web) |
 | Idioma | Código y commits en inglés, README en español; l10n `en`/`es` con `gen-l10n` |
 | Lints | `very_good_analysis` |
-| Testing | Híbrido: repository + cubits (`bloc_test`) + widget tests de estados/responsive |
+| Testing | Híbrido: repository + cubits (`mocktail` + `emitsInOrder`; `bloc_test` es incompatible con `drift_dev`/`build_runner` en este SDK) + widget tests de estados/responsive |
 
-Otras dependencias: `cached_network_image`, `connectivity_plus` (solo banner; la verdad es el resultado del request), `equatable`. Dev: `bloc_test`, `mocktail`, `build_runner`, `drift_dev`, `injectable_generator`.
+Otras dependencias: `cached_network_image`, `connectivity_plus` (solo banner; la verdad es el resultado del request), `equatable`. Dev: `mocktail`, `build_runner`, `drift_dev`, `injectable_generator`.
 
 ## 2. Principios de diseño
 
