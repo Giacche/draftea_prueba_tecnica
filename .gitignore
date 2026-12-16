@@ -46,3 +46,7 @@ app.*.map.json
 
 # Machine-specific editor settings
 .vscode/settings.json
+
+# FVM
+.fvm/
+android/build/

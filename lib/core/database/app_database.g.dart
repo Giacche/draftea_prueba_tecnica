@@ -1301,7 +1301,16 @@ class $$PokemonSummariesTableTableManager
                 cachedAt: cachedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$PokemonSummariesTable, PokemonSummaryRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PokemonSummariesTable,
+                    PokemonSummaryRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1583,7 +1592,16 @@ class $$PokemonDetailsTableTableManager
                 cachedAt: cachedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$PokemonDetailsTable, PokemonDetailRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PokemonDetailsTable,
+                    PokemonDetailRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1607,18 +1625,16 @@ typedef $$PokemonDetailsTableProcessedTableManager =
       PokemonDetailRow,
       PrefetchHooks Function()
     >;
-typedef $$CacheMetaTableCreateCompanionBuilder =
-    CacheMetaCompanion Function({
-      required String key,
-      required String value,
-      Value<int> rowid,
-    });
-typedef $$CacheMetaTableUpdateCompanionBuilder =
-    CacheMetaCompanion Function({
-      Value<String> key,
-      Value<String> value,
-      Value<int> rowid,
-    });
+typedef $$CacheMetaTableCreateCompanionBuilder = CacheMetaCompanion Function({
+  required String key,
+  required String value,
+  Value<int> rowid,
+});
+typedef $$CacheMetaTableUpdateCompanionBuilder = CacheMetaCompanion Function({
+  Value<String> key,
+  Value<String> value,
+  Value<int> rowid,
+});
 
 class $$CacheMetaTableFilterComposer
     extends Composer<_$AppDatabase, $CacheMetaTable> {
@@ -1705,24 +1721,27 @@ class $$CacheMetaTableTableManager
               $$CacheMetaTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$CacheMetaTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> key = const Value.absent(),
-                Value<String> value = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => CacheMetaCompanion(key: key, value: value, rowid: rowid),
-          createCompanionCallback:
-              ({
-                required String key,
-                required String value,
-                Value<int> rowid = const Value.absent(),
-              }) => CacheMetaCompanion.insert(
-                key: key,
-                value: value,
-                rowid: rowid,
-              ),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => CacheMetaCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback: ({
+            required String key,
+            required String value,
+            Value<int> rowid = const Value.absent(),
+          }) => CacheMetaCompanion.insert(key: key, value: value, rowid: rowid),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CacheMetaTable, CacheMetaData>(table),
+                  BaseReferences<_$AppDatabase, $CacheMetaTable, CacheMetaData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

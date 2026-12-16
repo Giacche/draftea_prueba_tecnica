@@ -6,11 +6,14 @@ analyzer:
     - '**/*.freezed.dart'
     - '**/*.config.dart'
     - lib/l10n/gen/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
   errors:
     invalid_annotation_target: ignore
 
 linter:
   rules:
     public_member_api_docs: false
-    one_member_abstracts: false
     lines_longer_than_80_chars: true

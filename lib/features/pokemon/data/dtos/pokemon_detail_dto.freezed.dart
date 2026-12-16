@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'pokemon_detail_dto.dart';
@@ -9,6 +9,7 @@ part of 'pokemon_detail_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PokemonDetailDtoCopyWith<PokemonDetailDto> get copyWith => _$PokemonDetailDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonDetailDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&const DeepCollectionEquality().equals(other.types, types)&&const DeepCollectionEquality().equals(other.stats, stats)&&const DeepCollectionEquality().equals(other.abilities, abilities)&&(identical(other.sprites, sprites) || other.sprites == sprites));
+  final _this = this as PokemonDetailDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonDetailDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.weight, _this.weight) || other.weight == _this.weight)&&const DeepCollectionEquality().equals(other.types, _this.types)&&const DeepCollectionEquality().equals(other.stats, _this.stats)&&const DeepCollectionEquality().equals(other.abilities, _this.abilities)&&(identical(other.sprites, _this.sprites) || other.sprites == _this.sprites));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,height,weight,const DeepCollectionEquality().hash(types),const DeepCollectionEquality().hash(stats),const DeepCollectionEquality().hash(abilities),sprites);
+int get hashCode {
+  final _this = this as PokemonDetailDto;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.height,_this.weight,const DeepCollectionEquality().hash(_this.types),const DeepCollectionEquality().hash(_this.stats),const DeepCollectionEquality().hash(_this.abilities),_this.sprites);
+}
 
 @override
 String toString() {
-  return 'PokemonDetailDto(id: $id, name: $name, height: $height, weight: $weight, types: $types, stats: $stats, abilities: $abilities, sprites: $sprites)';
+  final _this = this as PokemonDetailDto;
+  return 'PokemonDetailDto(id: ${_this.id}, name: ${_this.name}, height: ${_this.height}, weight: ${_this.weight}, types: ${_this.types}, stats: ${_this.stats}, abilities: ${_this.abilities}, sprites: ${_this.sprites})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PokemonDetailDtoCopyWithImpl<$Res>
 /// Create a copy of PokemonDetailDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? height = null,Object? weight = null,Object? types = null,Object? stats = null,Object? abilities = null,Object? sprites = null,}) {
-  return _then(_self.copyWith(
+  return _then(PokemonDetailDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
@@ -225,7 +231,7 @@ return $default(_that.id,_that.name,_that.height,_that.weight,_that.types,_that.
 @JsonSerializable()
 
 class _PokemonDetailDto implements PokemonDetailDto {
-  const _PokemonDetailDto({required this.id, required this.name, required this.height, required this.weight, required final  List<TypeSlotDto> types, required final  List<StatSlotDto> stats, required final  List<AbilitySlotDto> abilities, required this.sprites}): _types = types,_stats = stats,_abilities = abilities;
+  const _PokemonDetailDto({required this.id, required this.name, required this.height, required this.weight, required  List<TypeSlotDto> types, required  List<StatSlotDto> stats, required  List<AbilitySlotDto> abilities, required this.sprites}): _types = types,_stats = stats,_abilities = abilities;
   factory _PokemonDetailDto.fromJson(Map<String, dynamic> json) => _$PokemonDetailDtoFromJson(json);
 
 @override final  int id;
@@ -268,16 +274,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonDetailDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&const DeepCollectionEquality().equals(other._types, _types)&&const DeepCollectionEquality().equals(other._stats, _stats)&&const DeepCollectionEquality().equals(other._abilities, _abilities)&&(identical(other.sprites, sprites) || other.sprites == sprites));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonDetailDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&const DeepCollectionEquality().equals(other.types, _types)&&const DeepCollectionEquality().equals(other.stats, _stats)&&const DeepCollectionEquality().equals(other.abilities, _abilities)&&(identical(other.sprites, sprites) || other.sprites == sprites));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,height,weight,const DeepCollectionEquality().hash(_types),const DeepCollectionEquality().hash(_stats),const DeepCollectionEquality().hash(_abilities),sprites);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,height,weight,const DeepCollectionEquality().hash(_types),const DeepCollectionEquality().hash(_stats),const DeepCollectionEquality().hash(_abilities),sprites);
+}
 
 @override
 String toString() {
-  return 'PokemonDetailDto(id: $id, name: $name, height: $height, weight: $weight, types: $types, stats: $stats, abilities: $abilities, sprites: $sprites)';
+    return 'PokemonDetailDto(id: $id, name: $name, height: $height, weight: $weight, types: $types, stats: $stats, abilities: $abilities, sprites: $sprites)';
 }
 
 
@@ -348,16 +356,21 @@ $NamedResourceDtoCopyWith<NamedResourceDto> get copyWith => _$NamedResourceDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NamedResourceDto&&(identical(other.name, name) || other.name == name));
+  final _this = this as NamedResourceDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NamedResourceDto&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+  final _this = this as NamedResourceDto;
+  return Object.hash(runtimeType,_this.name);
+}
 
 @override
 String toString() {
-  return 'NamedResourceDto(name: $name)';
+  final _this = this as NamedResourceDto;
+  return 'NamedResourceDto(name: ${_this.name})';
 }
 
 
@@ -386,7 +399,7 @@ class _$NamedResourceDtoCopyWithImpl<$Res>
 /// Create a copy of NamedResourceDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,}) {
-  return _then(_self.copyWith(
+  return _then(NamedResourceDto(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -547,16 +560,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NamedResourceDto&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NamedResourceDto&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+    return Object.hash(runtimeType,name);
+}
 
 @override
 String toString() {
-  return 'NamedResourceDto(name: $name)';
+    return 'NamedResourceDto(name: $name)';
 }
 
 
@@ -611,16 +626,21 @@ $TypeSlotDtoCopyWith<TypeSlotDto> get copyWith => _$TypeSlotDtoCopyWithImpl<Type
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TypeSlotDto&&(identical(other.slot, slot) || other.slot == slot)&&(identical(other.type, type) || other.type == type));
+  final _this = this as TypeSlotDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TypeSlotDto&&(identical(other.slot, _this.slot) || other.slot == _this.slot)&&(identical(other.type, _this.type) || other.type == _this.type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,slot,type);
+int get hashCode {
+  final _this = this as TypeSlotDto;
+  return Object.hash(runtimeType,_this.slot,_this.type);
+}
 
 @override
 String toString() {
-  return 'TypeSlotDto(slot: $slot, type: $type)';
+  final _this = this as TypeSlotDto;
+  return 'TypeSlotDto(slot: ${_this.slot}, type: ${_this.type})';
 }
 
 
@@ -649,7 +669,7 @@ class _$TypeSlotDtoCopyWithImpl<$Res>
 /// Create a copy of TypeSlotDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? slot = null,Object? type = null,}) {
-  return _then(_self.copyWith(
+  return _then(TypeSlotDto(
 slot: null == slot ? _self.slot : slot // ignore: cast_nullable_to_non_nullable
 as int,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as NamedResourceDto,
@@ -821,16 +841,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TypeSlotDto&&(identical(other.slot, slot) || other.slot == slot)&&(identical(other.type, type) || other.type == type));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TypeSlotDto&&(identical(other.slot, slot) || other.slot == slot)&&(identical(other.type, type) || other.type == type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,slot,type);
+int get hashCode {
+    return Object.hash(runtimeType,slot,type);
+}
 
 @override
 String toString() {
-  return 'TypeSlotDto(slot: $slot, type: $type)';
+    return 'TypeSlotDto(slot: $slot, type: $type)';
 }
 
 
@@ -895,16 +917,21 @@ $StatSlotDtoCopyWith<StatSlotDto> get copyWith => _$StatSlotDtoCopyWithImpl<Stat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatSlotDto&&(identical(other.baseStat, baseStat) || other.baseStat == baseStat)&&(identical(other.stat, stat) || other.stat == stat));
+  final _this = this as StatSlotDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StatSlotDto&&(identical(other.baseStat, _this.baseStat) || other.baseStat == _this.baseStat)&&(identical(other.stat, _this.stat) || other.stat == _this.stat));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,baseStat,stat);
+int get hashCode {
+  final _this = this as StatSlotDto;
+  return Object.hash(runtimeType,_this.baseStat,_this.stat);
+}
 
 @override
 String toString() {
-  return 'StatSlotDto(baseStat: $baseStat, stat: $stat)';
+  final _this = this as StatSlotDto;
+  return 'StatSlotDto(baseStat: ${_this.baseStat}, stat: ${_this.stat})';
 }
 
 
@@ -933,7 +960,7 @@ class _$StatSlotDtoCopyWithImpl<$Res>
 /// Create a copy of StatSlotDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? baseStat = null,Object? stat = null,}) {
-  return _then(_self.copyWith(
+  return _then(StatSlotDto(
 baseStat: null == baseStat ? _self.baseStat : baseStat // ignore: cast_nullable_to_non_nullable
 as int,stat: null == stat ? _self.stat : stat // ignore: cast_nullable_to_non_nullable
 as NamedResourceDto,
@@ -1105,16 +1132,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatSlotDto&&(identical(other.baseStat, baseStat) || other.baseStat == baseStat)&&(identical(other.stat, stat) || other.stat == stat));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatSlotDto&&(identical(other.baseStat, baseStat) || other.baseStat == baseStat)&&(identical(other.stat, stat) || other.stat == stat));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,baseStat,stat);
+int get hashCode {
+    return Object.hash(runtimeType,baseStat,stat);
+}
 
 @override
 String toString() {
-  return 'StatSlotDto(baseStat: $baseStat, stat: $stat)';
+    return 'StatSlotDto(baseStat: $baseStat, stat: $stat)';
 }
 
 
@@ -1179,16 +1208,21 @@ $AbilitySlotDtoCopyWith<AbilitySlotDto> get copyWith => _$AbilitySlotDtoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbilitySlotDto&&(identical(other.ability, ability) || other.ability == ability)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden));
+  final _this = this as AbilitySlotDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbilitySlotDto&&(identical(other.ability, _this.ability) || other.ability == _this.ability)&&(identical(other.isHidden, _this.isHidden) || other.isHidden == _this.isHidden));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ability,isHidden);
+int get hashCode {
+  final _this = this as AbilitySlotDto;
+  return Object.hash(runtimeType,_this.ability,_this.isHidden);
+}
 
 @override
 String toString() {
-  return 'AbilitySlotDto(ability: $ability, isHidden: $isHidden)';
+  final _this = this as AbilitySlotDto;
+  return 'AbilitySlotDto(ability: ${_this.ability}, isHidden: ${_this.isHidden})';
 }
 
 
@@ -1217,7 +1251,7 @@ class _$AbilitySlotDtoCopyWithImpl<$Res>
 /// Create a copy of AbilitySlotDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ability = null,Object? isHidden = null,}) {
-  return _then(_self.copyWith(
+  return _then(AbilitySlotDto(
 ability: null == ability ? _self.ability : ability // ignore: cast_nullable_to_non_nullable
 as NamedResourceDto,isHidden: null == isHidden ? _self.isHidden : isHidden // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -1389,16 +1423,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AbilitySlotDto&&(identical(other.ability, ability) || other.ability == ability)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AbilitySlotDto&&(identical(other.ability, ability) || other.ability == ability)&&(identical(other.isHidden, isHidden) || other.isHidden == isHidden));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ability,isHidden);
+int get hashCode {
+    return Object.hash(runtimeType,ability,isHidden);
+}
 
 @override
 String toString() {
-  return 'AbilitySlotDto(ability: $ability, isHidden: $isHidden)';
+    return 'AbilitySlotDto(ability: $ability, isHidden: $isHidden)';
 }
 
 
@@ -1463,16 +1499,21 @@ $SpritesDtoCopyWith<SpritesDto> get copyWith => _$SpritesDtoCopyWithImpl<Sprites
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpritesDto&&(identical(other.frontDefault, frontDefault) || other.frontDefault == frontDefault)&&(identical(other.other, this.other) || other.other == this.other));
+  final _this = this as SpritesDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpritesDto&&(identical(other.frontDefault, _this.frontDefault) || other.frontDefault == _this.frontDefault)&&(identical(other.other, _this.other) || other.other == _this.other));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,frontDefault,other);
+int get hashCode {
+  final _this = this as SpritesDto;
+  return Object.hash(runtimeType,_this.frontDefault,_this.other);
+}
 
 @override
 String toString() {
-  return 'SpritesDto(frontDefault: $frontDefault, other: $other)';
+  final _this = this as SpritesDto;
+  return 'SpritesDto(frontDefault: ${_this.frontDefault}, other: ${_this.other})';
 }
 
 
@@ -1501,7 +1542,7 @@ class _$SpritesDtoCopyWithImpl<$Res>
 /// Create a copy of SpritesDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? frontDefault = freezed,Object? other = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(SpritesDto(
 frontDefault: freezed == frontDefault ? _self.frontDefault : frontDefault // ignore: cast_nullable_to_non_nullable
 as String?,other: freezed == other ? _self.other : other // ignore: cast_nullable_to_non_nullable
 as OtherSpritesDto?,
@@ -1676,16 +1717,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpritesDto&&(identical(other.frontDefault, frontDefault) || other.frontDefault == frontDefault)&&(identical(other.other, this.other) || other.other == this.other));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpritesDto&&(identical(other.frontDefault, frontDefault) || other.frontDefault == frontDefault)&&(identical(other.other, this.other) || other.other == this.other));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,frontDefault,other);
+int get hashCode {
+    return Object.hash(runtimeType,frontDefault,other);
+}
 
 @override
 String toString() {
-  return 'SpritesDto(frontDefault: $frontDefault, other: $other)';
+    return 'SpritesDto(frontDefault: $frontDefault, other: $other)';
 }
 
 
@@ -1753,16 +1796,21 @@ $OtherSpritesDtoCopyWith<OtherSpritesDto> get copyWith => _$OtherSpritesDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OtherSpritesDto&&(identical(other.officialArtwork, officialArtwork) || other.officialArtwork == officialArtwork));
+  final _this = this as OtherSpritesDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OtherSpritesDto&&(identical(other.officialArtwork, _this.officialArtwork) || other.officialArtwork == _this.officialArtwork));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,officialArtwork);
+int get hashCode {
+  final _this = this as OtherSpritesDto;
+  return Object.hash(runtimeType,_this.officialArtwork);
+}
 
 @override
 String toString() {
-  return 'OtherSpritesDto(officialArtwork: $officialArtwork)';
+  final _this = this as OtherSpritesDto;
+  return 'OtherSpritesDto(officialArtwork: ${_this.officialArtwork})';
 }
 
 
@@ -1791,7 +1839,7 @@ class _$OtherSpritesDtoCopyWithImpl<$Res>
 /// Create a copy of OtherSpritesDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? officialArtwork = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OtherSpritesDto(
 officialArtwork: freezed == officialArtwork ? _self.officialArtwork : officialArtwork // ignore: cast_nullable_to_non_nullable
 as ArtworkDto?,
   ));
@@ -1964,16 +2012,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtherSpritesDto&&(identical(other.officialArtwork, officialArtwork) || other.officialArtwork == officialArtwork));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtherSpritesDto&&(identical(other.officialArtwork, officialArtwork) || other.officialArtwork == officialArtwork));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,officialArtwork);
+int get hashCode {
+    return Object.hash(runtimeType,officialArtwork);
+}
 
 @override
 String toString() {
-  return 'OtherSpritesDto(officialArtwork: $officialArtwork)';
+    return 'OtherSpritesDto(officialArtwork: $officialArtwork)';
 }
 
 
@@ -2040,16 +2090,21 @@ $ArtworkDtoCopyWith<ArtworkDto> get copyWith => _$ArtworkDtoCopyWithImpl<Artwork
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArtworkDto&&(identical(other.frontDefault, frontDefault) || other.frontDefault == frontDefault));
+  final _this = this as ArtworkDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArtworkDto&&(identical(other.frontDefault, _this.frontDefault) || other.frontDefault == _this.frontDefault));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,frontDefault);
+int get hashCode {
+  final _this = this as ArtworkDto;
+  return Object.hash(runtimeType,_this.frontDefault);
+}
 
 @override
 String toString() {
-  return 'ArtworkDto(frontDefault: $frontDefault)';
+  final _this = this as ArtworkDto;
+  return 'ArtworkDto(frontDefault: ${_this.frontDefault})';
 }
 
 
@@ -2078,7 +2133,7 @@ class _$ArtworkDtoCopyWithImpl<$Res>
 /// Create a copy of ArtworkDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? frontDefault = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ArtworkDto(
 frontDefault: freezed == frontDefault ? _self.frontDefault : frontDefault // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -2239,16 +2294,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArtworkDto&&(identical(other.frontDefault, frontDefault) || other.frontDefault == frontDefault));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArtworkDto&&(identical(other.frontDefault, frontDefault) || other.frontDefault == frontDefault));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,frontDefault);
+int get hashCode {
+    return Object.hash(runtimeType,frontDefault);
+}
 
 @override
 String toString() {
-  return 'ArtworkDto(frontDefault: $frontDefault)';
+    return 'ArtworkDto(frontDefault: $frontDefault)';
 }
 
 

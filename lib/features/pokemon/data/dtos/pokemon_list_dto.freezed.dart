@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'pokemon_list_dto.dart';
@@ -9,6 +9,7 @@ part of 'pokemon_list_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PokemonListResponseDtoCopyWith<PokemonListResponseDto> get copyWith => _$Pokemo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonListResponseDto&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.results, results)&&(identical(other.next, next) || other.next == next));
+  final _this = this as PokemonListResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonListResponseDto&&(identical(other.count, _this.count) || other.count == _this.count)&&const DeepCollectionEquality().equals(other.results, _this.results)&&(identical(other.next, _this.next) || other.next == _this.next));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,count,const DeepCollectionEquality().hash(results),next);
+int get hashCode {
+  final _this = this as PokemonListResponseDto;
+  return Object.hash(runtimeType,_this.count,const DeepCollectionEquality().hash(_this.results),_this.next);
+}
 
 @override
 String toString() {
-  return 'PokemonListResponseDto(count: $count, results: $results, next: $next)';
+  final _this = this as PokemonListResponseDto;
+  return 'PokemonListResponseDto(count: ${_this.count}, results: ${_this.results}, next: ${_this.next})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PokemonListResponseDtoCopyWithImpl<$Res>
 /// Create a copy of PokemonListResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? results = null,Object? next = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PokemonListResponseDto(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,results: null == results ? _self.results : results // ignore: cast_nullable_to_non_nullable
 as List<PokemonListItemDto>,next: freezed == next ? _self.next : next // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.count,_that.results,_that.next);case _:
 @JsonSerializable()
 
 class _PokemonListResponseDto implements PokemonListResponseDto {
-  const _PokemonListResponseDto({required this.count, required final  List<PokemonListItemDto> results, this.next}): _results = results;
+  const _PokemonListResponseDto({required this.count, required  List<PokemonListItemDto> results, this.next}): _results = results;
   factory _PokemonListResponseDto.fromJson(Map<String, dynamic> json) => _$PokemonListResponseDtoFromJson(json);
 
 @override final  int count;
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonListResponseDto&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other._results, _results)&&(identical(other.next, next) || other.next == next));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonListResponseDto&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.results, _results)&&(identical(other.next, next) || other.next == next));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,count,const DeepCollectionEquality().hash(_results),next);
+int get hashCode {
+    return Object.hash(runtimeType,count,const DeepCollectionEquality().hash(_results),next);
+}
 
 @override
 String toString() {
-  return 'PokemonListResponseDto(count: $count, results: $results, next: $next)';
+    return 'PokemonListResponseDto(count: $count, results: $results, next: $next)';
 }
 
 
@@ -303,16 +311,21 @@ $PokemonListItemDtoCopyWith<PokemonListItemDto> get copyWith => _$PokemonListIte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonListItemDto&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url));
+  final _this = this as PokemonListItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonListItemDto&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,url);
+int get hashCode {
+  final _this = this as PokemonListItemDto;
+  return Object.hash(runtimeType,_this.name,_this.url);
+}
 
 @override
 String toString() {
-  return 'PokemonListItemDto(name: $name, url: $url)';
+  final _this = this as PokemonListItemDto;
+  return 'PokemonListItemDto(name: ${_this.name}, url: ${_this.url})';
 }
 
 
@@ -341,7 +354,7 @@ class _$PokemonListItemDtoCopyWithImpl<$Res>
 /// Create a copy of PokemonListItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? url = null,}) {
-  return _then(_self.copyWith(
+  return _then(PokemonListItemDto(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,
@@ -504,16 +517,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonListItemDto&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonListItemDto&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,url);
+int get hashCode {
+    return Object.hash(runtimeType,name,url);
+}
 
 @override
 String toString() {
-  return 'PokemonListItemDto(name: $name, url: $url)';
+    return 'PokemonListItemDto(name: $name, url: $url)';
 }
 
 
