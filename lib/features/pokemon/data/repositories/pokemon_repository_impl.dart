@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pokedex_app/core/config/app_config.dart';
@@ -33,6 +35,9 @@ class PokemonRepositoryImpl implements PokemonRepository {
     this._now,
   );
 
+  /// Persistence must never block the UI for long (e.g. a stuck web worker).
+  static const _cacheReadTimeout = Duration(seconds: 3);
+
   final PokemonRemoteDataSource _remote;
   final PokemonLocalDataSource _local;
   final ErrorReporter _reporter;
@@ -46,11 +51,13 @@ class PokemonRepositoryImpl implements PokemonRepository {
     try {
       final dto = await _remote.fetchPage(offset: offset, limit: limit);
       final items = dto.results.map((e) => e.toEntity()).toList();
-      await _saveQuietly(
-        () => _local.savePage(
-          offset: offset,
-          items: items,
-          totalCount: dto.count,
+      unawaited(
+        _saveQuietly(
+          () => _local.savePage(
+            offset: offset,
+            items: items,
+            totalCount: dto.count,
+          ),
         ),
       );
       return Success(
@@ -81,7 +88,9 @@ class PokemonRepositoryImpl implements PokemonRepository {
       return Failed(failureFromException(remoteError));
     }
     try {
-      final cached = await _local.getPage(offset: offset, limit: limit);
+      final cached = await _local
+          .getPage(offset: offset, limit: limit)
+          .timeout(_cacheReadTimeout);
       if (cached.isEmpty) return Failed(failureFromException(remoteError));
       final total = await _local.getTotalCount();
       final hasMore = total != null && offset + cached.length < total;
@@ -94,6 +103,9 @@ class PokemonRepositoryImpl implements PokemonRepository {
     } on AppException catch (e, st) {
       _reporter.report('Pokemon - List cache', e, st);
       return Failed(failureFromException(remoteError));
+    } on TimeoutException catch (e, st) {
+      _reporter.report('Pokemon - List cache', e, st);
+      return Failed(failureFromException(remoteError));
     }
   }
 
@@ -101,8 +113,10 @@ class PokemonRepositoryImpl implements PokemonRepository {
   Future<Result<Fetched<PokemonDetail>>> getDetail(int id) async {
     CachedDetail? cached;
     try {
-      cached = await _local.getDetail(id);
+      cached = await _local.getDetail(id).timeout(_cacheReadTimeout);
     } on AppException catch (e, st) {
+      _reporter.report('Pokemon - Detail cache', e, st);
+    } on TimeoutException catch (e, st) {
       _reporter.report('Pokemon - Detail cache', e, st);
     }
 
@@ -112,7 +126,7 @@ class PokemonRepositoryImpl implements PokemonRepository {
 
     try {
       final detail = (await _remote.fetchDetail(id)).toEntity();
-      await _saveQuietly(() => _local.saveDetail(detail));
+      unawaited(_saveQuietly(() => _local.saveDetail(detail)));
       return Success(Fetched(detail));
     } on AppException catch (e, st) {
       _reporter.report('Pokemon - Detail', e, st);
@@ -129,7 +143,8 @@ class PokemonRepositoryImpl implements PokemonRepository {
   bool _isFresh(CachedDetail cached) =>
       _now().difference(cached.cachedAt) < AppConfig.cacheTtl;
 
-  /// Persisting is best-effort: a cache write failure must not hide fresh data.
+  /// Persisting is best-effort and off the critical path: fresh data is
+  /// returned without waiting for the write, and a failure never hides it.
   Future<void> _saveQuietly(Future<void> Function() save) async {
     try {
       await save();

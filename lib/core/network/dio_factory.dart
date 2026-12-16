@@ -12,7 +12,12 @@ Dio createDio() {
     ),
   );
   if (kDebugMode) {
-    dio.interceptors.add(LogInterceptor(requestHeader: false));
+    dio.interceptors.add(
+      LogInterceptor(
+        requestHeader: false,
+        responseHeader: false,
+      ),
+    );
   }
   return dio;
 }
