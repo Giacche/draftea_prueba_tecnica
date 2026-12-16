@@ -1,6 +1,6 @@
 # Pokédex — prueba técnica Draftea
 
-App Flutter (iOS/Android/Web) sobre PokéAPI. Spec: `docs/specs.md`. Plan por fases: `docs/plan.md`. Reglas de código: `docs/golden-rules.md`. Notas del README: `docs/readme-notes.md`.
+App Flutter (iOS/Android/Web) sobre PokéAPI. Spec: `docs/specs.md`. Plan por fases: `docs/plan.md`. Reglas de código: `docs/golden-rules.md`.
 
 ## Reglas
 - Seguir `docs/golden-rules.md` y la arquitectura de `docs/plan.md` (Cubit como ViewModel, Clean Architecture feature-first, Drift, get_it/injectable, freezed).

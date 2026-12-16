@@ -2,7 +2,7 @@
 
 Prueba técnica: Pokédex sobre PokéAPI con listado paginado, detalle, soporte offline, **Cubit**, responsive + landscape, iOS/Android/Web y README con las 9 preguntas obligatorias (ver [specs.md](./specs.md)). Timebox: 1 día. Prima un alcance chico bien resuelto.
 
-Estado: marcar `[x]` al cerrar cada fase.
+Estado: todas las fases implementadas (ver README para el resultado final).
 
 ## 1. Decisiones
 
@@ -70,7 +70,7 @@ test/             espejo de lib/ + helpers/
 ### Estado (Cubit)
 - `PokemonListState`: `status {initial, loading, success, failure}`, `items`, `hasMore`, `isLoadingMore`, `loadMoreFailure?`, `failure?`, `isFromCache`. Un único estado con `copyWith` (fallar `loadMore` no pierde la lista).
 - `PokemonDetailState`: `loading | success(detail, isFromCache) | failure(Failure)`.
-- Guardas contra requests duplicados, `refresh()`, `retry()`, chequeo `isClosed` antes de `emit`, `CancelToken` de Dio cancelado al cerrar.
+- Guardas contra requests duplicados, `refresh()`, `retry()`, chequeo `isClosed` antes de `emit`.
 
 ### Errores
 1. **Excepciones (solo data)**: `sealed AppException` → `NetworkException`, `ServerException(statusCode)`, `NotFoundException`, `CacheException`, `ParsingException`. Datasources lanzan solo estas; `DioException` se convierte ahí.
@@ -96,7 +96,7 @@ Tablas:
 Política (network-first, write-through):
 1. Pedir al remoto → upsert transaccional → devolver datos frescos.
 2. Si falla por red/timeout → leer de Drift por rango `position`. Sin datos → `Failure` real (no lista vacía silenciosa). `isFromCache = true` → banner.
-3. Detalle igual, por id. Opcional si alcanza el tiempo: servir caché fresca (< 24 h) y refrescar en background.
+3. Detalle: cache-first mientras está fresco (< 24 h); si no, network-first con fallback al dato viejo marcado como offline. La escritura al caché no bloquea la respuesta y las lecturas tienen timeout (3 s).
 - **Conflictos**: el remoto siempre gana (upsert por PK).
 - **Versionado/invalidación**: `schemaVersion` + `MigrationStrategy`, TTL por `cached_at`, `clearCache()`.
 - **Riesgo web**: setup de Drift con wasm (`sqlite3.wasm`, `drift_worker.js`). Se valida en Fase 1; fallback IndexedDB; último recurso otra persistencia.
@@ -112,15 +112,15 @@ Política (network-first, write-through):
 
 ## 8. Fases
 
-- [ ] **0 Bootstrap** — `flutter create` (ios/android/web), `analysis_options`, deps, estructura, `AppConfig`, tema, Makefile. `pub get` + `build_runner` limpios con todas las deps (riesgo: `analyzer` compartido entre `drift_dev`, `freezed`, `injectable_generator`, `json_serializable`).
-- [ ] **1 Core** — `Failure`/`Result`/excepciones, Dio, DI, observabilidad, Drift + validar web wasm.
-- [ ] **2 Data/Domain** — DTOs, mappers, entidades, datasources, repository con política de caché, use cases + sus tests.
-- [ ] **3 Cubits** — list y detail + tests `bloc_test`.
-- [ ] **4 UI lista** — grid responsive, paginación, estados, skeleton, banner offline, hover.
-- [ ] **5 UI detalle + navegación** — go_router, deep link, landscape, master-detail.
-- [ ] **6 Pulido** — scrollbar, teclado, tema oscuro, overflow en varios tamaños, prueba en Chrome + 1 dispositivo.
-- [ ] **7 Tests restantes + CI** — widget tests (400/800/1280 px), GitHub Actions (`analyze`, `test`, `build web`).
-- [ ] **8 README** + capturas + limpieza.
+- [x] **0 Bootstrap** — `flutter create` (ios/android/web), `analysis_options`, deps, estructura, `AppConfig`, tema, Makefile. `pub get` + `build_runner` limpios con todas las deps (riesgo: `analyzer` compartido entre `drift_dev`, `freezed`, `injectable_generator`, `json_serializable`).
+- [x] **1 Core** — `Failure`/`Result`/excepciones, Dio, DI, observabilidad, Drift + validar web wasm.
+- [x] **2 Data/Domain** — DTOs, mappers, entidades, datasources, repository con política de caché, use cases + sus tests.
+- [x] **3 Cubits** — list y detail + tests `bloc_test`.
+- [x] **4 UI lista** — grid responsive, paginación, estados, skeleton, banner offline, hover.
+- [x] **5 UI detalle + navegación** — go_router, deep link, landscape, master-detail.
+- [x] **6 Pulido** — scrollbar, teclado, tema oscuro, overflow en varios tamaños, prueba en Chrome + 1 dispositivo.
+- [x] **7 Tests restantes + CI** — widget tests (400/800/1280 px), GitHub Actions (`analyze`, `test`, `build web`).
+- [x] **8 README** + capturas + limpieza.
 
 Si aprieta el tiempo se recorta en este orden: master-detail, skeletons, tema oscuro, CI. Nunca los tests de repository/cubit ni el offline.
 
@@ -138,3 +138,9 @@ Rama `feature/pokedex` desde `develop`, PR a `main`. Conventional Commits (`feat
 - `flutter run -d chrome` y en un emulador: paginar (20 en 20), abrir detalle, rotar, redimensionar web (400/800/1280), abrir `/pokemon/25` directo.
 - Offline: cargar 2–3 páginas → modo offline (DevTools o modo avión) → reiniciar → lista y detalles visitados visibles con banner; un detalle no visitado muestra error con retry.
 - `flutter build web` y build Android debug OK.
+
+## 12. Desviaciones respecto del plan original
+- `bloc_test` no resuelve versiones con `drift_dev`/`build_runner`: los cubits se testean con `mocktail` y streams.
+- Sin `connectivity_plus`: el estado offline se infiere del resultado del request.
+- Una sola página sirve `/` y `/pokemon/:id` (rutas hermanas con la misma page key) para conservar scroll y paginación; el layout se decide por ancho.
+- Notas del README (`readme-notes.md`) se volcaron directamente en el README final.
