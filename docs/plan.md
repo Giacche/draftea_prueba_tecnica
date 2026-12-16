@@ -115,7 +115,7 @@ Política (network-first, write-through):
 - [x] **0 Bootstrap** — `flutter create` (ios/android/web), `analysis_options`, deps, estructura, `AppConfig`, tema, Makefile. `pub get` + `build_runner` limpios con todas las deps (riesgo: `analyzer` compartido entre `drift_dev`, `freezed`, `injectable_generator`, `json_serializable`).
 - [x] **1 Core** — `Failure`/`Result`/excepciones, Dio, DI, observabilidad, Drift + validar web wasm.
 - [x] **2 Data/Domain** — DTOs, mappers, entidades, datasources, repository con política de caché, use cases + sus tests.
-- [x] **3 Cubits** — list y detail + tests `bloc_test`.
+- [x] **3 Cubits** — list y detail + tests con `mocktail`.
 - [x] **4 UI lista** — grid responsive, paginación, estados, skeleton, banner offline, hover.
 - [x] **5 UI detalle + navegación** — go_router, deep link, landscape, master-detail.
 - [x] **6 Pulido** — scrollbar, teclado, tema oscuro, overflow en varios tamaños, prueba en Chrome + 1 dispositivo.
