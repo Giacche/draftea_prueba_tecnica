@@ -3,7 +3,10 @@
 Pokédex sobre [PokéAPI](https://pokeapi.co/) con listado paginado, detalle, soporte offline, estado con **Cubit**, layouts responsive (mobile / tablet / desktop), landscape y Flutter Web.
 
 - Listado con scroll infinito, skeletons y estados loading / error / empty.
-- Detalle (arte oficial, tipos, altura, peso, habilidades, stats base).
+- Detalle (arte oficial, tipos, altura, peso, habilidades, stats base) con descripción de la Pokédex, categoría, rareza y **cadena evolutiva** navegable.
+- **Búsqueda** por nombre o número y **filtros** por tipo y favoritos, todo local y disponible offline.
+- **Favoritos** guardados en SQLite.
+- Cards teñidas con los colores del arte de cada Pokémon y detalle coloreado por tipo.
 - Offline: lo ya visto se guarda en SQLite (Drift) y se muestra sin conexión con un aviso.
 - URLs reales en web: `/` y `/pokemon/25` (deep link).
 - Español e inglés (`gen-l10n`) y tema claro/oscuro.
@@ -79,7 +82,8 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
 - **Sin dependencia de conectividad.** El estado offline se infiere del resultado del request, no de un plugin de red: es lo único que dice si la API realmente responde.
-- **Sin búsqueda ni filtros**, y sin `pokemon-species` (descripción). Ver pendientes.
+- **La búsqueda es local**: PokéAPI no tiene endpoint de búsqueda, así que se descarga una vez el catálogo (id y nombre, ~1.000 Pokémon) y se filtra en memoria. Es instantáneo y funciona offline, a costa de una descarga inicial de ~90 KB.
+- **Los filtros por tipo piden `/type/{name}` la primera vez**: hasta que se usó cada tipo online no se puede filtrar por él sin conexión.
 - **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
 - **Master-detail por URL** en lugar de un router con shells anidados: una sola página sirve `/` y `/pokemon/:id` y decide el layout por ancho.
 - Imágenes: se arma la URL del arte oficial desde el id; no se verifica que exista antes de pedirla (hay placeholder y fallback de error).
@@ -105,15 +109,18 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
 | `pokemon_summaries` | id, nombre, imagen, `position` (offset global), `cached_at` |
 | `pokemon_details` | detalle completo, `cached_at` |
 | `cache_meta` | `total_count` |
+| `json_cache` | Recursos que se leen enteros: especie con su cadena evolutiva, catálogo para la búsqueda y miembros de cada tipo |
+| `favorites` | Favoritos del usuario (dato propio, no caché) |
 
 **Política**
 - **Páginas: network-first con escritura al caché.** Si el remoto responde, se devuelve y se persiste sin bloquear la UI. Si falla, se lee la misma ventana por `position`, de modo que cada página offline es exactamente la que correspondía y no se duplican ítems. Si no hay nada guardado, se muestra el error real (no una lista vacía).
 - **Detalle: cache-first mientras está fresco (< 24 h)**, si no network-first y, si la red falla, se muestra el dato viejo marcado como offline.
+- **Especie, evoluciones, catálogo y tipos** comparten una misma política (`CachedResource`): caché fresco < 24 h, si no red y, si falla, dato viejo marcado como offline. Una entrada corrupta cuenta como miss.
 - Un 404 nunca se tapa con caché.
 
 **Conflictos dato cacheado vs remoto:** el remoto siempre gana (upsert por id y `cached_at` actualizado); el caché solo se usa cuando el remoto no está disponible.
 
-**Versionado e invalidación:** `schemaVersion` con `MigrationStrategy` (como el caché es descartable, al migrar se recrean las tablas), TTL por `cached_at` y `clearCache()`. Las lecturas de caché tienen timeout para que una base trabada nunca congele la UI.
+**Versionado e invalidación:** `schemaVersion` con `MigrationStrategy` (las migraciones son aditivas: los favoritos son datos del usuario y no se pueden regenerar, a diferencia del caché), TTL por `cached_at` y `clearCache()`. Las lecturas de caché tienen timeout para que una base trabada nunca congele la UI.
 
 ### 5. Flutter Web
 
@@ -144,7 +151,7 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 7. Testing
 
-**85 tests, ~88 % de cobertura de líneas** sobre código no generado.
+**150 tests** sobre código no generado.
 
 | Qué | Por qué |
 |---|---|
@@ -152,6 +159,8 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 | Cubits | Paginación, no duplicar requests, error en `loadMore` conserva ítems, refresh, retry, cierre del cubit |
 | Datasources | DAO Drift en memoria (rango por posición, upsert, clear) y Dio con adapter falso (params, 404/500, payload inválido) |
 | DTOs y mappers | Round-trip JSON, extracción de id desde la URL, fallbacks de imagen; también verificados contra respuestas reales de la API |
+| Búsqueda y favoritos | Filtro puro por nombre/número/tipo, `PokemonSearchCubit` (catálogo una sola vez, tipo cacheado, favoritos sin red, fallo y reintento), favoritos en Drift |
+| Especie y evoluciones | Mappers contra payloads reales, política de caché compartida, cadena que falla sin romper el texto, layouts lineal y en abanico |
 | Widgets | loading/error/empty/success, banner offline, layouts a 360 / 740×360 / 820 / 1440 px sin overflow, master-detail, deep links, id inválido, botón atrás, redimensionar de desktop a phone |
 
 **Qué agregaría primero**, en orden:
@@ -169,8 +178,8 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 9. Pendientes (priorizados)
 
-1. **Búsqueda por nombre.** PokéAPI no tiene endpoint de búsqueda: descargar el índice liviano (`?limit=2000`), guardarlo en Drift y filtrar localmente con debounce.
-2. **Filtro por tipo** usando `/type/{name}` y el mismo caché.
-3. **Descripción y evoluciones** desde `/pokemon-species` y `/evolution-chain`, con la misma política de caché que el detalle.
-4. **Precache de imágenes offline en web** con service worker y limpieza/limit de caché (hoy el TTL solo cubre datos).
+1. **Estadísticas comparativas y matchups de tipos** (fortalezas/debilidades) desde `/type/{name}`, que ya está cacheado.
+2. **Tests de integración y golden** del flujo offline con base real y red cortada.
+3. **Precache de imágenes offline en web** con service worker y límite de caché (hoy el TTL solo cubre datos).
+4. **Persistir el tema** (claro/oscuro/sistema) y el último filtro usado.
 5. **Observabilidad real**: reemplazar `ErrorReporter` por Crashlytics/Sentry y agregar métricas de cache hit/miss.
