@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
+import 'package:pokedex_app/core/ui/widgets/centered_scroll.dart';
 
 class EmptyView extends StatelessWidget {
   const new({required this.icon, required this.title, this.message, super.key});
@@ -11,7 +12,7 @@ class EmptyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Center(
+    return CenteredScroll(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(

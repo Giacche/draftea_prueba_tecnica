@@ -58,6 +58,19 @@ void main() {
       expect(search.calls, ['query:pika', 'favorites', 'type:normal']);
     });
 
+    testWidgets('the search bar spans the whole width on wide screens', (
+      tester,
+    ) async {
+      setScreenSize(tester, const Size(1200, 600));
+      await pumpApp(
+        tester,
+        Scaffold(body: PokemonBrowser(onSelect: (_) {})),
+        list: list,
+      );
+
+      expect(tester.getSize(find.byType(SearchBar)).width, 1200 - 32);
+    });
+
     testWidgets('shows the results grid and the empty state', (tester) async {
       setScreenSize(tester, const Size(400, 800));
       final search = FakePokemonSearchCubit(

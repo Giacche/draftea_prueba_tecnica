@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/error/failures.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
+import 'package:pokedex_app/core/ui/widgets/centered_scroll.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 extension FailureMessage on Failure {
@@ -35,7 +36,7 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Center(
+    return CenteredScroll(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(

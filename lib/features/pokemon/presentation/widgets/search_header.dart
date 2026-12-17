@@ -59,6 +59,9 @@ class _SearchHeaderState extends State<SearchHeader> {
               child: SearchBar(
                 controller: _controller,
                 hintText: l10n.searchHint,
+                // The default caps the width at 800, leaving it short on wide
+                // screens such as a landscape phone.
+                constraints: const BoxConstraints(minHeight: 56),
                 elevation: const WidgetStatePropertyAll(0),
                 leading: const Icon(Icons.search_rounded),
                 trailing: [
