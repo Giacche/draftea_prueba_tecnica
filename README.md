@@ -50,7 +50,7 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 | Área | Qué hace |
 |---|---|
 | 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y botón «Cargar más» en desktop |
-| 🔍 **Búsqueda** | Por nombre o número, local y offline: el catálogo (~1.025 Pokémon) se descarga una vez y se filtra en memoria |
+| 🔍 **Búsqueda** | Por nombre o número, local y offline: el catálogo (~1.025 Pokémon) se descarga la primera vez que se busca o se filtra por tipo, y luego se filtra en memoria |
 | 🏷️ **Filtros** | Por tipo o por favoritos (mutuamente excluyentes), combinables con el texto de búsqueda |
 | ❤️ **Favoritos** | Persistidos en SQLite, con corazón en cards y detalle |
 | 🧬 **Detalle** | Arte oficial, tipos, altura, peso, habilidades, stats base con total, descripción de la Pokédex, categoría y hábitat |
@@ -406,7 +406,7 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
 - **Sin dependencia de conectividad.** El estado offline se infiere del resultado del request, no de un plugin de red: es lo único que dice si la API realmente responde.
-- **La búsqueda es local**: PokéAPI no tiene endpoint de búsqueda, así que se descarga una vez el catálogo (id y nombre, ~1.000 Pokémon) y se filtra en memoria. Es instantáneo y funciona offline, a costa de una descarga inicial de ~90 KB.
+- **La búsqueda es local**: PokéAPI no tiene endpoint de búsqueda, así que el catálogo (id y nombre, ~1.000 Pokémon) se descarga **bajo demanda**, la primera vez que el usuario escribe en el buscador o filtra por tipo (no al abrir la app), se guarda 24 h y se filtra en memoria. Es instantáneo y funciona offline, a costa de una descarga única de ~93 KB (~12 KB con gzip).
 - **Los filtros por tipo piden `/type/{name}` la primera vez**: hasta que se usó cada tipo online no se puede filtrar por él sin conexión.
 - **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
 - **Master-detail por URL** en lugar de un router con shells anidados: una sola página sirve `/` y `/pokemon/:id` y decide el layout por ancho.
