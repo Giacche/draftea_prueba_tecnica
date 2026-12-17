@@ -346,6 +346,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// No description provided for @typeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get typeNormal;
+
+  /// No description provided for @typeFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get typeFire;
+
+  /// No description provided for @typeWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get typeWater;
+
+  /// No description provided for @typeElectric.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric'**
+  String get typeElectric;
+
+  /// No description provided for @typeGrass.
+  ///
+  /// In en, this message translates to:
+  /// **'Grass'**
+  String get typeGrass;
+
+  /// No description provided for @typeIce.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice'**
+  String get typeIce;
+
+  /// No description provided for @typeFighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fighting'**
+  String get typeFighting;
+
+  /// No description provided for @typePoison.
+  ///
+  /// In en, this message translates to:
+  /// **'Poison'**
+  String get typePoison;
+
+  /// No description provided for @typeGround.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground'**
+  String get typeGround;
+
+  /// No description provided for @typeFlying.
+  ///
+  /// In en, this message translates to:
+  /// **'Flying'**
+  String get typeFlying;
+
+  /// No description provided for @typePsychic.
+  ///
+  /// In en, this message translates to:
+  /// **'Psychic'**
+  String get typePsychic;
+
+  /// No description provided for @typeBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug'**
+  String get typeBug;
+
+  /// No description provided for @typeRock.
+  ///
+  /// In en, this message translates to:
+  /// **'Rock'**
+  String get typeRock;
+
+  /// No description provided for @typeGhost.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghost'**
+  String get typeGhost;
+
+  /// No description provided for @typeDragon.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon'**
+  String get typeDragon;
+
+  /// No description provided for @typeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get typeDark;
+
+  /// No description provided for @typeSteel.
+  ///
+  /// In en, this message translates to:
+  /// **'Steel'**
+  String get typeSteel;
+
+  /// No description provided for @typeFairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairy'**
+  String get typeFairy;
+
+  /// No description provided for @statHp.
+  ///
+  /// In en, this message translates to:
+  /// **'HP'**
+  String get statHp;
+
+  /// No description provided for @statAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack'**
+  String get statAttack;
+
+  /// No description provided for @statDefense.
+  ///
+  /// In en, this message translates to:
+  /// **'Defense'**
+  String get statDefense;
+
+  /// No description provided for @statSpecialAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Special Attack'**
+  String get statSpecialAttack;
+
+  /// No description provided for @statSpecialDefense.
+  ///
+  /// In en, this message translates to:
+  /// **'Special Defense'**
+  String get statSpecialDefense;
+
+  /// No description provided for @statSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get statSpeed;
+
+  /// No description provided for @habitatCave.
+  ///
+  /// In en, this message translates to:
+  /// **'Cave'**
+  String get habitatCave;
+
+  /// No description provided for @habitatForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get habitatForest;
+
+  /// No description provided for @habitatGrassland.
+  ///
+  /// In en, this message translates to:
+  /// **'Grassland'**
+  String get habitatGrassland;
+
+  /// No description provided for @habitatMountain.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain'**
+  String get habitatMountain;
+
+  /// No description provided for @habitatRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare'**
+  String get habitatRare;
+
+  /// No description provided for @habitatRoughTerrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rough terrain'**
+  String get habitatRoughTerrain;
+
+  /// No description provided for @habitatSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get habitatSea;
+
+  /// No description provided for @habitatUrban.
+  ///
+  /// In en, this message translates to:
+  /// **'Urban'**
+  String get habitatUrban;
+
+  /// No description provided for @habitatWatersEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Water\'s edge'**
+  String get habitatWatersEdge;
 }
 
 class _AppLocalizationsDelegate

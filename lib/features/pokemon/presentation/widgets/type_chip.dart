@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_colors.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
+import 'package:pokedex_app/l10n/l10n.dart';
 
 class TypeChip extends StatelessWidget {
   const new({required this.type, this.onHero = false, super.key});
@@ -31,7 +32,7 @@ class TypeChip extends StatelessWidget {
           vertical: AppSpacing.xs + 1,
         ),
         child: Text(
-          formatName(type),
+          typeLabel(context.l10n, type),
           style: Theme.of(context).textTheme.labelLarge
               ?.copyWith(color: foreground),
         ),

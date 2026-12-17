@@ -8,7 +8,7 @@
 ![Dart](https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white)
 ![State](https://img.shields.io/badge/estado-Cubit-5C6BC0)
 ![DB](https://img.shields.io/badge/offline-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-183%20passing-2E7D32)
+![Tests](https://img.shields.io/badge/tests-192%20passing-2E7D32)
 ![Lint](https://img.shields.io/badge/lint-very__good__analysis-1E88E5)
 
 <img src="docs/screenshots/android-list-light.png" width="23%" alt="Listado en modo claro" />
@@ -398,7 +398,7 @@ La lista no trae imágenes: se arma la URL del arte oficial desde el `id`, sin r
 
 ## ✅ Calidad, tests y CI
 
-- **183 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
+- **192 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
 - Hay tests de regresión para cada bug de layout corregido (overflow en landscape, barra de búsqueda a ancho completo, vistas de error/vacío con scroll).
 - Un `flutter_test_config.dart` global anula la extracción de paleta de imágenes para que los tests sean determinísticos.
 - Detalle de qué se testea y por qué en la [pregunta 7](#7-testing).
@@ -479,7 +479,7 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 ### 2. Trade-offs por el timebox de 1 día
 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
-- **La conectividad es una pista, no la verdad.** El estado offline se infiere del resultado de cada request (es lo único que dice si la API responde). `connectivity_plus` se usa solo para reaccionar al volver la red, y el listado repite únicamente lo que falló: la carga inicial, la página que no llegó (sin perder las ya cargadas) o la actualización. Si solo mostraba datos guardados, los revalida en el lugar, sin cambiar el contenido ni la posición del scroll.
+- **La conectividad es una pista, no la verdad.** El estado offline se infiere del resultado de cada request (es lo único que dice si la API responde). `connectivity_plus` se usa solo para reaccionar al volver la red, y el listado repite únicamente lo que falló: la carga inicial, la página que no llegó (sin perder las ya cargadas) o la actualización. Si quedó una actualización fallida o solo se mostraban datos guardados, vuelve a pedir las páginas ya cargadas y reemplaza ese rango en el lugar, sin cambiar el contenido ni la posición del scroll; si alguna página falla o vuelve de caché, no cambia nada. Si el catálogo terminó antes de lo esperado, descarta lo que sobraba.
 - **La búsqueda es local y solo cubre lo ya descargado**: PokéAPI no tiene endpoint de búsqueda y traer los ~1.000 Pokémon solo para buscar es un costo que no se justifica, así que se filtran los resúmenes que ya están en SQLite (los de las páginas que el usuario fue cargando). Es instantánea y offline y no hace ningún request; el costo es que no encuentra un Pokémon que todavía no se cargó. La pantalla de «sin resultados» lo explica y el usuario puede seguir scrolleando el listado. Se aplica un *debounce* de 500 ms para no filtrar en cada tecla.
 - **Los filtros por tipo piden `/type/{name}` la primera vez**: hasta que se usó cada tipo online no se puede filtrar por él sin conexión.
 - **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
@@ -550,7 +550,7 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 7. Testing
 
-**183 tests** sobre código no generado.
+**192 tests** sobre código no generado.
 
 | Qué | Por qué |
 |---|---|
@@ -581,7 +581,7 @@ Primero lo que da más confianza en lo que ya existe y después las funciones nu
 
 1. **Probar el flujo offline completo con persistencia real.** Hoy la caché se prueba con una base en memoria. Cómo: un integration test que cargue varias páginas con una base en disco, cierre la app, corte la red y verifique que listado, detalle y favoritos sigan disponibles al reabrir.
 2. **Imágenes offline en web con caché limitada y versionada.** Hoy dependen de la caché HTTP del navegador y no hay garantía de que sigan disponibles. Cómo: un service worker que precachee el arte de lo ya visto con un tope de tamaño y un número de versión para invalidarlo.
-3. **Medir lo que hoy solo se loguea.** Cómo: reemplazar `ErrorReporter` por Crashlytics o Sentry y agregar métricas de latencia, errores de persistencia y aciertos y fallos de caché, que ya se distinguen con `isFromCache`.
+3. **Medir lo que hoy solo se loguea.** Cómo: reemplazar `ErrorReporter` por Crashlytics o Sentry y agregar métricas de latencia y de errores de persistencia. En los repositorios, registrar cuándo se reutiliza un dato vigente, cuándo falta o venció y cuándo se recurre a datos guardados porque falló el remoto; `isFromCache` por sí solo no alcanza, porque un detalle vigente leído de caché sale como no cacheado.
 4. **Búsqueda sobre todos los Pokémon.** Hoy solo cubre los ya cargados. Cómo: un índice local liviano con nombre e id (~12 KB con gzip), descargado una vez en segundo plano y guardado en `json_cache` con el mismo TTL que el resto.
 5. **Matchups de tipos.** Cómo: ampliar el mapper de `/type/{name}` para guardar `damage_relations`, hoy solo se guardan los ids, y mostrar fortalezas y debilidades en el detalle.
 

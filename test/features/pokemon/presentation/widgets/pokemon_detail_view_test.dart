@@ -61,7 +61,7 @@ void main() {
     expect(find.text('0.4 m'), findsOneWidget);
     expect(find.text('6.0 kg'), findsOneWidget);
     expect(find.text('Lightning Rod'), findsOneWidget);
-    expect(find.text('Hp'), findsOneWidget);
+    expect(find.text('HP'), findsOneWidget);
     expect(find.text('35'), findsOneWidget);
   });
 

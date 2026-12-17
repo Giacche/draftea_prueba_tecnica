@@ -3,6 +3,7 @@ import 'package:pokedex_app/core/ui/theme/app_colors.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_detail.dart';
 import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
+import 'package:pokedex_app/l10n/l10n.dart';
 
 class StatBar extends StatelessWidget {
   const new({required this.stat, super.key});
@@ -15,7 +16,7 @@ class StatBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = formatName(stat.name);
+    final label = statLabel(context.l10n, stat.name);
     final color = AppColors.forStat(stat.value);
 
     return Semantics(

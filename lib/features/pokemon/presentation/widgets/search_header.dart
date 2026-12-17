@@ -94,7 +94,7 @@ class _SearchHeaderState extends State<SearchHeader> {
                   ),
                   for (final type in AppColors.types)
                     _FilterPill(
-                      label: formatName(type),
+                      label: typeLabel(l10n, type),
                       color: AppColors.forType(type),
                       selected: state.type == type,
                       onSelected: () => cubit.selectType(type),

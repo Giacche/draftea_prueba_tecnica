@@ -73,7 +73,7 @@ class _IntroContent extends StatelessWidget {
                 _Badge(label: l10n.mythical, icon: Icons.auto_awesome_rounded),
               if (habitat != null)
                 _Badge(
-                  label: '${l10n.habitat}: ${formatName(habitat)}',
+                  label: '${l10n.habitat}: ${habitatLabel(l10n, habitat)}',
                   icon: Icons.landscape_rounded,
                 ),
             ],

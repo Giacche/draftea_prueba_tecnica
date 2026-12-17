@@ -145,4 +145,103 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeDark => 'Oscuro';
+
+  @override
+  String get typeNormal => 'Normal';
+
+  @override
+  String get typeFire => 'Fuego';
+
+  @override
+  String get typeWater => 'Agua';
+
+  @override
+  String get typeElectric => 'Eléctrico';
+
+  @override
+  String get typeGrass => 'Planta';
+
+  @override
+  String get typeIce => 'Hielo';
+
+  @override
+  String get typeFighting => 'Lucha';
+
+  @override
+  String get typePoison => 'Veneno';
+
+  @override
+  String get typeGround => 'Tierra';
+
+  @override
+  String get typeFlying => 'Volador';
+
+  @override
+  String get typePsychic => 'Psíquico';
+
+  @override
+  String get typeBug => 'Bicho';
+
+  @override
+  String get typeRock => 'Roca';
+
+  @override
+  String get typeGhost => 'Fantasma';
+
+  @override
+  String get typeDragon => 'Dragón';
+
+  @override
+  String get typeDark => 'Siniestro';
+
+  @override
+  String get typeSteel => 'Acero';
+
+  @override
+  String get typeFairy => 'Hada';
+
+  @override
+  String get statHp => 'PS';
+
+  @override
+  String get statAttack => 'Ataque';
+
+  @override
+  String get statDefense => 'Defensa';
+
+  @override
+  String get statSpecialAttack => 'Ataque especial';
+
+  @override
+  String get statSpecialDefense => 'Defensa especial';
+
+  @override
+  String get statSpeed => 'Velocidad';
+
+  @override
+  String get habitatCave => 'Cueva';
+
+  @override
+  String get habitatForest => 'Bosque';
+
+  @override
+  String get habitatGrassland => 'Pradera';
+
+  @override
+  String get habitatMountain => 'Montaña';
+
+  @override
+  String get habitatRare => 'Raro';
+
+  @override
+  String get habitatRoughTerrain => 'Terreno accidentado';
+
+  @override
+  String get habitatSea => 'Mar';
+
+  @override
+  String get habitatUrban => 'Urbano';
+
+  @override
+  String get habitatWatersEdge => 'Orilla del agua';
 }

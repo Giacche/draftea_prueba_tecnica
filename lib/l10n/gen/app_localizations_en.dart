@@ -145,4 +145,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeDark => 'Dark';
+
+  @override
+  String get typeNormal => 'Normal';
+
+  @override
+  String get typeFire => 'Fire';
+
+  @override
+  String get typeWater => 'Water';
+
+  @override
+  String get typeElectric => 'Electric';
+
+  @override
+  String get typeGrass => 'Grass';
+
+  @override
+  String get typeIce => 'Ice';
+
+  @override
+  String get typeFighting => 'Fighting';
+
+  @override
+  String get typePoison => 'Poison';
+
+  @override
+  String get typeGround => 'Ground';
+
+  @override
+  String get typeFlying => 'Flying';
+
+  @override
+  String get typePsychic => 'Psychic';
+
+  @override
+  String get typeBug => 'Bug';
+
+  @override
+  String get typeRock => 'Rock';
+
+  @override
+  String get typeGhost => 'Ghost';
+
+  @override
+  String get typeDragon => 'Dragon';
+
+  @override
+  String get typeDark => 'Dark';
+
+  @override
+  String get typeSteel => 'Steel';
+
+  @override
+  String get typeFairy => 'Fairy';
+
+  @override
+  String get statHp => 'HP';
+
+  @override
+  String get statAttack => 'Attack';
+
+  @override
+  String get statDefense => 'Defense';
+
+  @override
+  String get statSpecialAttack => 'Special Attack';
+
+  @override
+  String get statSpecialDefense => 'Special Defense';
+
+  @override
+  String get statSpeed => 'Speed';
+
+  @override
+  String get habitatCave => 'Cave';
+
+  @override
+  String get habitatForest => 'Forest';
+
+  @override
+  String get habitatGrassland => 'Grassland';
+
+  @override
+  String get habitatMountain => 'Mountain';
+
+  @override
+  String get habitatRare => 'Rare';
+
+  @override
+  String get habitatRoughTerrain => 'Rough terrain';
+
+  @override
+  String get habitatSea => 'Sea';
+
+  @override
+  String get habitatUrban => 'Urban';
+
+  @override
+  String get habitatWatersEdge => 'Water\'s edge';
 }
