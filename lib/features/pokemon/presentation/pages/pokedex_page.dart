@@ -7,6 +7,7 @@ import 'package:pokedex_app/features/pokemon/presentation/navigation.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_page.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_pane.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_browser.dart';
+import 'package:pokedex_app/features/settings/presentation/theme_menu.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 /// Single page behind `/` and `/pokemon/:id`.
@@ -60,6 +61,10 @@ class PokedexPage extends StatelessWidget {
                 ),
               ],
             ),
+            actions: const [
+              ThemeMenu(),
+              SizedBox(width: AppSpacing.sm),
+            ],
           ),
           body: SafeArea(
             child: isExpanded

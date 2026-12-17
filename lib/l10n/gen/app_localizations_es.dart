@@ -132,4 +132,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get speciesError => 'No se pudo cargar la entrada de la Pokédex.';
+
+  @override
+  String get themeTooltip => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
 }

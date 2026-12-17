@@ -53,6 +53,15 @@ class JsonCache extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// Small user preferences (theme, ...), stored as text.
+class Settings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 /// User data, unlike the caches: it must survive every migration.
 @DataClassName('FavoriteRow')
 class Favorites extends Table {
@@ -66,7 +75,14 @@ class Favorites extends Table {
 }
 
 @DriftDatabase(
-  tables: [PokemonSummaries, PokemonDetails, CacheMeta, JsonCache, Favorites],
+  tables: [
+    PokemonSummaries,
+    PokemonDetails,
+    CacheMeta,
+    JsonCache,
+    Favorites,
+    Settings,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   new() : super(_openConnection());
@@ -77,7 +93,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump together with a [MigrationStrategy] step when a table changes.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -88,6 +104,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(jsonCache);
         await m.createTable(favorites);
       }
+      if (from < 3) await m.createTable(settings);
     },
   );
 

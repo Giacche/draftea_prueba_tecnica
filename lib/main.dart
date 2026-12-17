@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:pokedex_app/app/app.dart';
 import 'package:pokedex_app/bootstrap.dart';
 
-void main() {
-  bootstrap();
+Future<void> main() async {
+  await bootstrap();
   runApp(const PokedexApp());
 }

@@ -9,7 +9,7 @@ Pokédex sobre [PokéAPI](https://pokeapi.co/) con listado paginado, detalle, so
 - Cards teñidas con los colores del arte de cada Pokémon y detalle coloreado por tipo.
 - Offline: lo ya visto se guarda en SQLite (Drift) y se muestra sin conexión con un aviso.
 - URLs reales en web: `/` y `/pokemon/25` (deep link).
-- Español e inglés (`gen-l10n`) y tema claro/oscuro.
+- Español e inglés (`gen-l10n`) y tema claro/oscuro/sistema con selector en la barra superior, guardado en SQLite.
 
 ## Cómo correr
 
@@ -111,6 +111,7 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
 | `cache_meta` | `total_count` |
 | `json_cache` | Recursos que se leen enteros: especie con su cadena evolutiva, catálogo para la búsqueda y miembros de cada tipo |
 | `favorites` | Favoritos del usuario (dato propio, no caché) |
+| `settings` | Preferencias del usuario (tema) |
 
 **Política**
 - **Páginas: network-first con escritura al caché.** Si el remoto responde, se devuelve y se persiste sin bloquear la UI. Si falla, se lee la misma ventana por `position`, de modo que cada página offline es exactamente la que correspondía y no se duplican ítems. Si no hay nada guardado, se muestra el error real (no una lista vacía).
@@ -151,7 +152,7 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 7. Testing
 
-**150 tests** sobre código no generado.
+**163 tests** sobre código no generado.
 
 | Qué | Por qué |
 |---|---|
@@ -181,5 +182,5 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 1. **Estadísticas comparativas y matchups de tipos** (fortalezas/debilidades) desde `/type/{name}`, que ya está cacheado.
 2. **Tests de integración y golden** del flujo offline con base real y red cortada.
 3. **Precache de imágenes offline en web** con service worker y límite de caché (hoy el TTL solo cubre datos).
-4. **Persistir el tema** (claro/oscuro/sistema) y el último filtro usado.
+4. **Persistir el último filtro usado** (hoy solo el tema se guarda).
 5. **Observabilidad real**: reemplazar `ErrorReporter` por Crashlytics/Sentry y agregar métricas de cache hit/miss.

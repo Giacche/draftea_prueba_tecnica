@@ -11,6 +11,7 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_c
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_state.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_state.dart';
+import 'package:pokedex_app/features/settings/presentation/theme_cubit.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 import 'fakes.dart';
@@ -37,6 +38,7 @@ Future<void> registerFakeCubits({
     ..registerSingleton<PokemonListCubit>(list)
     ..registerSingleton<FavoritesCubit>(FakeFavoritesCubit(favorites))
     ..registerSingleton<PokemonSearchCubit>(FakePokemonSearchCubit(search))
+    ..registerSingleton<ThemeCubit>(FakeThemeCubit())
     ..registerFactory<PokemonSpeciesCubit>(
       () => FakePokemonSpeciesCubit(species),
     )
@@ -58,6 +60,7 @@ Future<void> pumpApp(
   FavoritesCubit? favorites,
   PokemonSearchCubit? search,
   PokemonSpeciesCubit? species,
+  ThemeCubit? themeCubit,
 }) async {
   await tester.pumpWidget(
     MultiBlocProvider(
@@ -69,6 +72,7 @@ Future<void> pumpApp(
         BlocProvider<PokemonSearchCubit>.value(
           value: search ?? FakePokemonSearchCubit(),
         ),
+        BlocProvider<ThemeCubit>.value(value: themeCubit ?? FakeThemeCubit()),
         BlocProvider<PokemonSpeciesCubit>.value(
           value: species ?? FakePokemonSpeciesCubit(),
         ),

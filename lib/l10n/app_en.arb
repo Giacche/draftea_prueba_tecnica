@@ -41,5 +41,9 @@
   "habitat": "Habitat",
   "levelShort": "Lv. {level}",
   "@levelShort": {"placeholders": {"level": {"type": "int"}}},
-  "speciesError": "Could not load the Pokédex entry."
+  "speciesError": "Could not load the Pokédex entry.",
+  "themeTooltip": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark"
 }

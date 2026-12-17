@@ -9,6 +9,8 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_c
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_state.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_state.dart';
+import 'package:pokedex_app/features/settings/domain/app_theme_mode.dart';
+import 'package:pokedex_app/features/settings/presentation/theme_cubit.dart';
 
 /// Cubit whose state is set by the test; records the calls it receives.
 class FakePokemonListCubit extends Cubit<PokemonListState>
@@ -80,4 +82,19 @@ class FakePokemonSpeciesCubit extends Cubit<PokemonSpeciesState>
 
   @override
   Future<void> load(int id) async => loaded.add(id);
+}
+
+class FakeThemeCubit extends Cubit<AppThemeMode> implements ThemeCubit {
+  new([super.initialState = AppThemeMode.system]);
+
+  final selected = <AppThemeMode>[];
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> select(AppThemeMode mode) async {
+    selected.add(mode);
+    emit(mode);
+  }
 }

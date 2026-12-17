@@ -322,6 +322,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load the Pokédex entry.'**
   String get speciesError;
+
+  /// No description provided for @themeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeTooltip;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
 }
 
 class _AppLocalizationsDelegate

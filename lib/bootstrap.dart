@@ -5,8 +5,9 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:pokedex_app/core/di/injection.dart';
 import 'package:pokedex_app/core/observability/app_bloc_observer.dart';
 import 'package:pokedex_app/core/observability/error_reporter.dart';
+import 'package:pokedex_app/features/settings/presentation/theme_cubit.dart';
 
-void bootstrap() {
+Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
   configureDependencies();
@@ -20,4 +21,7 @@ void bootstrap() {
     reporter.report('Uncaught error', error, stack);
     return true;
   };
+
+  // Before the first frame, so a saved theme never flashes the wrong one.
+  await getIt<ThemeCubit>().load();
 }

@@ -61,6 +61,14 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_c
     as _i734;
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_cubit.dart'
     as _i825;
+import 'package:pokedex_app/features/settings/data/settings_local_data_source.dart'
+    as _i289;
+import 'package:pokedex_app/features/settings/data/settings_repository_impl.dart'
+    as _i118;
+import 'package:pokedex_app/features/settings/domain/settings_repository.dart'
+    as _i669;
+import 'package:pokedex_app/features/settings/presentation/theme_cubit.dart'
+    as _i894;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -78,11 +86,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i775.PokemonRemoteDataSource>(
       () => _i775.PokemonRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i289.SettingsLocalDataSource>(
+      () => _i289.SettingsLocalDataSourceImpl(gh<_i733.AppDatabase>()),
+    );
+    gh.lazySingleton<_i669.SettingsRepository>(
+      () => _i118.SettingsRepositoryImpl(
+        gh<_i289.SettingsLocalDataSource>(),
+        gh<_i517.ErrorReporter>(),
+      ),
+    );
     gh.lazySingleton<_i243.FavoritesLocalDataSource>(
       () => _i243.FavoritesLocalDataSourceImpl(gh<_i733.AppDatabase>()),
     );
     gh.lazySingleton<_i385.JsonCacheDataSource>(
       () => _i385.JsonCacheDataSourceImpl(gh<_i733.AppDatabase>()),
+    );
+    gh.lazySingleton<_i894.ThemeCubit>(
+      () => _i894.ThemeCubit(gh<_i669.SettingsRepository>()),
     );
     gh.lazySingleton<_i623.PokemonLocalDataSource>(
       () => _i623.PokemonLocalDataSourceImpl(gh<_i733.AppDatabase>()),

@@ -10,6 +10,8 @@ import 'package:pokedex_app/core/ui/theme/app_theme.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/favorites_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_cubit.dart';
+import 'package:pokedex_app/features/settings/domain/app_theme_mode.dart';
+import 'package:pokedex_app/features/settings/presentation/theme_cubit.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 class PokedexApp extends StatefulWidget {
@@ -47,15 +49,23 @@ class _PokedexAppState extends State<PokedexApp> {
         ),
         BlocProvider.value(value: getIt<FavoritesCubit>()),
         BlocProvider.value(value: getIt<PokemonSearchCubit>()),
+        BlocProvider.value(value: getIt<ThemeCubit>()),
       ],
-      child: MaterialApp.router(
-        onGenerateTitle: (context) => context.l10n.appTitle,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        scrollBehavior: const AppScrollBehavior(),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        routerConfig: _router,
+      child: BlocBuilder<ThemeCubit, AppThemeMode>(
+        builder: (context, mode) => MaterialApp.router(
+          onGenerateTitle: (context) => context.l10n.appTitle,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: switch (mode) {
+            AppThemeMode.system => ThemeMode.system,
+            AppThemeMode.light => ThemeMode.light,
+            AppThemeMode.dark => ThemeMode.dark,
+          },
+          scrollBehavior: const AppScrollBehavior(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: _router,
+        ),
       ),
     );
   }

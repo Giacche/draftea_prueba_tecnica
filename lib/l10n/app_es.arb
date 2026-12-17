@@ -37,5 +37,9 @@
   "mythical": "Mítico",
   "habitat": "Hábitat",
   "levelShort": "Nv. {level}",
-  "speciesError": "No se pudo cargar la entrada de la Pokédex."
+  "speciesError": "No se pudo cargar la entrada de la Pokédex.",
+  "themeTooltip": "Tema",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro"
 }
