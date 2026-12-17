@@ -112,6 +112,8 @@ El código generado (`*.g.dart`, `*.freezed.dart`, `injection.config.dart`, l10n
 | `make web` | `flutter run -d chrome` |
 | `make clean` | limpia y vuelve a bajar dependencias |
 
+Con fvm, pasar los ejecutables: `make gen FLUTTER="fvm flutter" DART="fvm dart"`.
+
 ### Configuración por `--dart-define`
 
 Todas son opcionales y tienen valor por defecto:
@@ -232,7 +234,7 @@ lib/
 │   ├── config/                     AppConfig (dart-define con defaults)
 │   ├── di/                         get_it + injectable
 │   ├── error/                      AppException (data) · Failure (domain/UI) · Result<T>
-│   ├── network/                    Dio + conversión de errores
+│   ├── network/                    Dio, conversión de errores y ConnectivityService
 │   ├── database/                   Drift: tablas y migraciones
 │   ├── observability/              ErrorReporter, BlocObserver
 │   └── ui/                         tema, breakpoints, paleta desde imagen, widgets compartidos
@@ -265,7 +267,12 @@ erDiagram
     pokemon_details {
         int id PK
         text name
-        text payload
+        text image_url
+        int height
+        int weight
+        text types_json
+        text stats_json
+        text abilities_json
         datetime cached_at
     }
     cache_meta {
@@ -274,12 +281,14 @@ erDiagram
     }
     json_cache {
         text key PK
-        text payload
+        text json
         datetime cached_at
     }
     favorites {
         int id PK
-        datetime created_at
+        text name
+        text image_url
+        datetime added_at
     }
     settings {
         text key PK
@@ -323,7 +332,7 @@ Detalles que evitan bugs clásicos:
 - El layout se decide con `LayoutBuilder` (ancho disponible), no con la plataforma. Una sola `PokedexPage` sirve `/` y `/pokemon/:id`.
 - En el detalle, el panel hero pasa a scroll en pantallas bajas para evitar overflow en landscape.
 - **Tema**: `ColorScheme.fromSeed` claro/oscuro, tipografía Poppins y colores por tipo en `core/ui/theme`. Las cards usan `ColorScheme.fromImageProvider` sobre el arte (memoizado por URL y brillo).
-- Animaciones: entrada escalonada de cards, hover en desktop, skeletons animados propios.
+- Animaciones: fade y desplazamiento de entrada en cada card, hover en desktop, skeletons animados propios.
 - Sin colores, spacing ni textos sueltos en los widgets: tokens de tema y ARB.
 
 ---
@@ -503,11 +512,12 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 9. Pendientes (priorizados)
 
-1. **Estadísticas comparativas y matchups de tipos** (fortalezas/debilidades) desde `/type/{name}`, que ya está cacheado.
+1. **Estadísticas comparativas y matchups de tipos** (fortalezas/debilidades) con `damage_relations` de `/type/{name}`; hoy de ese endpoint solo se guardan los ids de cada tipo, así que habría que ampliar el mapper y el caché.
 2. **Tests de integración y golden** del flujo offline con base real y red cortada.
 3. **Precache de imágenes offline en web** con service worker y límite de caché (hoy el TTL solo cubre datos).
 4. **Persistir el último filtro usado** (hoy solo el tema se guarda).
-5. **Observabilidad real**: reemplazar `ErrorReporter` por Crashlytics/Sentry y agregar métricas de cache hit/miss.
+5. **Búsqueda sobre todos los Pokémon**, no solo los ya cargados, por ejemplo precargando el catálogo (~12 KB con gzip) en segundo plano cuando la app esté ociosa.
+6. **Observabilidad real**: reemplazar `ErrorReporter` por Crashlytics/Sentry y agregar métricas de cache hit/miss.
 
 ---
 

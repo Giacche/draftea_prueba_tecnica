@@ -1,23 +1,26 @@
 .PHONY: get gen analyze test web clean format
 
+FLUTTER ?= flutter
+DART ?= dart
+
 get:
-	flutter pub get
+	$(FLUTTER) pub get
 
 gen:
-	flutter pub run build_runner build --delete-conflicting-outputs
-	flutter gen-l10n
+	$(FLUTTER) pub run build_runner build --delete-conflicting-outputs
+	$(FLUTTER) gen-l10n
 
 analyze:
-	flutter analyze
+	$(FLUTTER) analyze
 
 format:
-	dart format lib test
+	$(DART) format lib test
 
 test:
-	flutter test --coverage
+	$(FLUTTER) test --coverage
 
 web:
-	flutter run -d chrome
+	$(FLUTTER) run -d chrome
 
 clean:
-	flutter clean && flutter pub get
+	$(FLUTTER) clean && $(FLUTTER) pub get

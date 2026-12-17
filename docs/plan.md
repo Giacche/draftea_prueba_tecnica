@@ -18,7 +18,7 @@ Estado: todas las fases implementadas (ver README para el resultado final).
 | Lints | `very_good_analysis` |
 | Testing | Híbrido: repository + cubits (`mocktail` + expectativas sobre el stream) + widget tests de estados/responsive |
 
-Otras dependencias: `cached_network_image`, `connectivity_plus` (solo banner; la verdad es el resultado del request), `equatable`. Dev: `mocktail`, `build_runner`, `drift_dev`, `injectable_generator`.
+Otras dependencias: `cached_network_image`, `connectivity_plus` (solo recuperación al volver la red; la verdad es el resultado del request), `equatable`. Dev: `mocktail`, `build_runner`, `drift_dev`, `injectable_generator`.
 
 ## 2. Principios de diseño
 
@@ -143,6 +143,6 @@ Rama `feature/pokedex` desde `develop`, PR a `main`. Conventional Commits (`feat
 ## 12. Desviaciones respecto del plan original
 - Sin `bloc_test`: los cubits se testean con `mocktail` y expectativas sobre el stream.
 - Stack final: Flutter 3.50.3 / Dart 3.14.3 (fvm). Se migró de `package:flutter/material.dart` a `material_ui` (deprecación de la 3.50) y se actualizaron Gradle 9.5 / AGP 9.3.1 / Kotlin 2.4.
-- Sin `connectivity_plus`: el estado offline se infiere del resultado del request.
+- `connectivity_plus` solo como pista: el estado offline sigue saliendo del resultado del request y el plugin únicamente dispara el reintento del listado al volver la conexión.
 - Una sola página sirve `/` y `/pokemon/:id` (rutas hermanas con la misma page key) para conservar scroll y paginación; el layout se decide por ancho.
 - Notas del README (`readme-notes.md`) se volcaron directamente en el README final.
