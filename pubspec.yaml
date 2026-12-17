@@ -51,6 +51,8 @@ dependencies:
 dev_dependencies:
   build_runner: ^2.15.1
   drift_dev: ^2.31.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
   flutter_test:
     sdk: flutter
   freezed: ^4.0.3
@@ -97,3 +99,29 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Source images live in assets/icon and assets/splash. Regenerate the native
+# files with: dart run flutter_launcher_icons && dart run flutter_native_splash:create
+# (then delete the ios/Podfile and the Pods includes it re-creates: the project uses SwiftPM only).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#FFEBEE"
+  adaptive_icon_foreground: assets/icon/icon_foreground.png
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: assets/icon/icon.png
+    background_color: "#FFEBEE"
+    theme_color: "#E53935"
+
+flutter_native_splash:
+  color: "#FFEBEE"
+  color_dark: "#1B1112"
+  image: assets/splash/splash_logo.png
+  android_12:
+    color: "#FFEBEE"
+    color_dark: "#1B1112"
+    image: assets/splash/splash_logo.png
+  web: false
