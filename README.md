@@ -8,7 +8,7 @@
 ![Dart](https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white)
 ![State](https://img.shields.io/badge/estado-Cubit-5C6BC0)
 ![DB](https://img.shields.io/badge/offline-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-172%20passing-2E7D32)
+![Tests](https://img.shields.io/badge/tests-183%20passing-2E7D32)
 ![Lint](https://img.shields.io/badge/lint-very__good__analysis-1E88E5)
 
 <img src="docs/screenshots/android-list-light.png" width="23%" alt="Listado en modo claro" />
@@ -66,7 +66,7 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 | ❤️ **Favoritos** | Persistidos en SQLite, con corazón en cards y detalle |
 | 🧬 **Detalle** | Arte oficial, tipos, altura, peso, habilidades, stats base con total, descripción de la Pokédex, categoría y hábitat |
 | 🔗 **Evoluciones** | Cadena evolutiva navegable (lineal o en abanico para casos como Eevee) con el nivel o condición de cada paso |
-| 📶 **Offline** | Lo ya visto se guarda en Drift y se sirve sin red con un aviso; al volver la conexión el listado se recupera solo; nunca se tapa un 404 con caché |
+| 📶 **Offline** | Lo ya visto se guarda en Drift y se sirve sin red con un aviso; al volver la conexión el listado se recupera solo sin perder las páginas cargadas; nunca se tapa un 404 con caché |
 | 🎨 **Color dinámico** | Las cards se tiñen con la paleta del arte de cada Pokémon; el detalle usa un degradé por tipo |
 | 🌗 **Tema** | Claro, oscuro o del sistema, con selector en la barra y preferencia persistida |
 | 🌍 **Idiomas** | Español e inglés con `gen-l10n` |
@@ -392,7 +392,7 @@ La lista no trae imágenes: se arma la URL del arte oficial desde el `id`, sin r
 
 ## ✅ Calidad, tests y CI
 
-- **172 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
+- **183 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
 - Hay tests de regresión para cada bug de layout corregido (overflow en landscape, barra de búsqueda a ancho completo, vistas de error/vacío con scroll).
 - Un `flutter_test_config.dart` global anula la extracción de paleta de imágenes para que los tests sean determinísticos.
 - Detalle de qué se testea y por qué en la [pregunta 7](#7-testing).
@@ -473,7 +473,7 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 ### 2. Trade-offs por el timebox de 1 día
 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
-- **La conectividad es una pista, no la verdad.** El estado offline se infiere del resultado de cada request (es lo único que dice si la API responde). `connectivity_plus` se usa solo para reaccionar al volver la red: el listado reintenta solo si había fallado, si mostraba datos guardados o si falló una página.
+- **La conectividad es una pista, no la verdad.** El estado offline se infiere del resultado de cada request (es lo único que dice si la API responde). `connectivity_plus` se usa solo para reaccionar al volver la red, y el listado repite únicamente lo que falló: la carga inicial, la página que no llegó (sin perder las ya cargadas) o la actualización. Si solo mostraba datos guardados, los revalida en el lugar, sin cambiar el contenido ni la posición del scroll.
 - **La búsqueda es local y solo cubre lo ya descargado**: PokéAPI no tiene endpoint de búsqueda y traer los ~1.000 Pokémon solo para buscar es un costo que no se justifica, así que se filtran los resúmenes que ya están en SQLite (los de las páginas que el usuario fue cargando). Es instantánea y offline y no hace ningún request; el costo es que no encuentra un Pokémon que todavía no se cargó. La pantalla de «sin resultados» lo explica y el usuario puede seguir scrolleando el listado. Se aplica un *debounce* de 500 ms para no filtrar en cada tecla.
 - **Los filtros por tipo piden `/type/{name}` la primera vez**: hasta que se usó cada tipo online no se puede filtrar por él sin conexión.
 - **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
@@ -544,12 +544,12 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 7. Testing
 
-**172 tests** sobre código no generado.
+**183 tests** sobre código no generado.
 
 | Qué | Por qué |
 |---|---|
 | `PokemonRepositoryImpl` | Es donde vive la política de caché: remoto OK, fallback por ventana, sin datos, 404, TTL, remoto gana, fallo de escritura/lectura de caché |
-| Cubits | Paginación, no duplicar requests, error en `loadMore` conserva ítems, refresh, retry, recuperación al volver la conexión, cierre del cubit |
+| Cubits | Paginación, no duplicar requests, error en `loadMore` conserva ítems, refresh, retry, errores de actualización y de paginación separados, recuperación al volver la conexión (sin perder páginas ni duplicar requests), cierre del cubit |
 | Datasources | DAO Drift en memoria (rango por posición, upsert, clear) y Dio con adapter falso (params, 404/500, payload inválido) |
 | DTOs y mappers | Round-trip JSON, extracción de id desde la URL, fallbacks de imagen; también verificados contra respuestas reales de la API |
 | Búsqueda y favoritos | Filtro puro por nombre/número/tipo, `PokemonSearchCubit` (debounce, ráfagas de teclas con una sola búsqueda, solo lo descargado, tipo cacheado, favoritos sin red, fallo y reintento), favoritos en Drift |
@@ -571,12 +571,13 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 9. Pendientes (priorizados)
 
-1. **Estadísticas comparativas y matchups de tipos** (fortalezas/debilidades) con `damage_relations` de `/type/{name}`; hoy de ese endpoint solo se guardan los ids de cada tipo, así que habría que ampliar el mapper y el caché.
-2. **Tests de integración y golden** del flujo offline con base real y red cortada.
-3. **Precache de imágenes offline en web** con service worker y límite de caché (hoy el TTL solo cubre datos).
-4. **Persistir el último filtro usado** (hoy solo el tema se guarda).
-5. **Búsqueda sobre todos los Pokémon**, no solo los ya cargados, por ejemplo precargando el catálogo (~12 KB con gzip) en segundo plano cuando la app esté ociosa.
-6. **Observabilidad real**: reemplazar `ErrorReporter` por Crashlytics/Sentry y agregar métricas de cache hit/miss.
+Primero lo que da más confianza en lo que ya existe y después las funciones nuevas.
+
+1. **Probar el flujo offline completo con persistencia real.** Hoy la caché se prueba con una base en memoria. Cómo: un integration test que cargue varias páginas con una base en disco, cierre la app, corte la red y verifique que listado, detalle y favoritos sigan disponibles al reabrir.
+2. **Imágenes offline en web con caché limitada y versionada.** Hoy dependen de la caché HTTP del navegador y no hay garantía de que sigan disponibles. Cómo: un service worker que precachee el arte de lo ya visto con un tope de tamaño y un número de versión para invalidarlo.
+3. **Medir lo que hoy solo se loguea.** Cómo: reemplazar `ErrorReporter` por Crashlytics o Sentry y agregar métricas de latencia, errores de persistencia y aciertos y fallos de caché, que ya se distinguen con `isFromCache`.
+4. **Búsqueda sobre todos los Pokémon.** Hoy solo cubre los ya cargados. Cómo: un índice local liviano con nombre e id (~12 KB con gzip), descargado una vez en segundo plano y guardado en `json_cache` con el mismo TTL que el resto.
+5. **Matchups de tipos.** Cómo: ampliar el mapper de `/type/{name}` para guardar `damage_relations`, hoy solo se guardan los ids, y mostrar fortalezas y debilidades en el detalle.
 
 ---
 
