@@ -1,65 +1,389 @@
-# Pokédex — Flutter (iOS · Android · Web)
+<div align="center">
 
-Pokédex sobre [PokéAPI](https://pokeapi.co/) con listado paginado, detalle, soporte offline, estado con **Cubit**, layouts responsive (mobile / tablet / desktop), landscape y Flutter Web.
+# 🎴 Pokédex
 
-- Listado con scroll infinito, skeletons y estados loading / error / empty.
-- Detalle (arte oficial, tipos, altura, peso, habilidades, stats base) con descripción de la Pokédex, categoría, rareza y **cadena evolutiva** navegable.
-- **Búsqueda** por nombre o número y **filtros** por tipo y favoritos, todo local y disponible offline.
-- **Favoritos** guardados en SQLite.
-- Cards teñidas con los colores del arte de cada Pokémon y detalle coloreado por tipo.
-- Offline: lo ya visto se guarda en SQLite (Drift) y se muestra sin conexión con un aviso.
-- URLs reales en web: `/` y `/pokemon/25` (deep link).
-- Español e inglés (`gen-l10n`) y tema claro/oscuro/sistema con selector en la barra superior, guardado en SQLite.
+**Flutter · iOS · Android · Web** — una Pokédex sobre [PokéAPI](https://pokeapi.co/) pensada para funcionar bien sin conexión.
 
-## Cómo correr
+![Flutter](https://img.shields.io/badge/Flutter-3.50.3-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white)
+![State](https://img.shields.io/badge/estado-Cubit-5C6BC0)
+![DB](https://img.shields.io/badge/offline-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-163%20passing-2E7D32)
+![Lint](https://img.shields.io/badge/lint-very__good__analysis-1E88E5)
 
-Requisitos: Flutter `3.50.3` (Dart `3.14.3`); el repo trae `.fvmrc` para quien use [fvm](https://fvm.app). No hace falta ninguna variable de entorno.
+<img src="docs/screenshots/android-list-light.png" width="23%" alt="Listado en modo claro" />
+<img src="docs/screenshots/android-detail-light.png" width="23%" alt="Detalle de Charizard" />
+<img src="docs/screenshots/android-detail-evolution-light.png" width="23%" alt="Stats y cadena evolutiva" />
+<img src="docs/screenshots/android-search-dark.png" width="23%" alt="Búsqueda en modo oscuro" />
+
+</div>
+
+---
+
+## 📑 Índice
+
+1. [Qué es](#-qué-es)
+2. [Funcionalidades](#-funcionalidades)
+3. [Capturas](#-capturas)
+4. [Cómo correr](#-cómo-correr)
+5. [Arquitectura](#-arquitectura)
+6. [Offline y caché](#-offline-y-caché-en-detalle)
+7. [UI, responsive y tema](#-ui-responsive-y-tema)
+8. [Stack y decisiones](#-stack-y-decisiones)
+9. [Endpoints de PokéAPI](#-endpoints-de-pokéapi)
+10. [Calidad, tests y CI](#-calidad-tests-y-ci)
+11. [Preguntas de la prueba (1–9)](#preguntas)
+12. [Créditos](#-créditos)
+
+---
+
+## 🧭 Qué es
+
+Resolución de la prueba técnica de **Senior Mobile Engineer Flutter**: una app que lista los Pokémon de PokéAPI con paginación, muestra su detalle y sigue siendo usable sin conexión, con **Cubit** como gestor de estado, layouts adaptables por ancho, soporte de landscape y despliegue en iOS, Android y Web desde un único código.
+
+El foco está puesto en el criterio de ingeniería más que en la cantidad de pantallas: capas con responsabilidades claras, errores tipados, una política de caché explícita y tests donde está el riesgo. Las decisiones y sus trade-offs están razonados al final, en las [9 preguntas](#preguntas).
+
+---
+
+## ✨ Funcionalidades
+
+| Área | Qué hace |
+|---|---|
+| 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y botón «Cargar más» en desktop |
+| 🔍 **Búsqueda** | Por nombre o número, local y offline: el catálogo (~1.025 Pokémon) se descarga una vez y se filtra en memoria |
+| 🏷️ **Filtros** | Por tipo o por favoritos (mutuamente excluyentes), combinables con el texto de búsqueda |
+| ❤️ **Favoritos** | Persistidos en SQLite, con corazón en cards y detalle |
+| 🧬 **Detalle** | Arte oficial, tipos, altura, peso, habilidades, stats base con total, descripción de la Pokédex, categoría y hábitat |
+| 🔗 **Evoluciones** | Cadena evolutiva navegable (lineal o en abanico para casos como Eevee) con el nivel o condición de cada paso |
+| 📶 **Offline** | Lo ya visto se guarda en Drift y se sirve sin red con un aviso; nunca se tapa un 404 con caché |
+| 🎨 **Color dinámico** | Las cards se tiñen con la paleta del arte de cada Pokémon; el detalle usa un degradé por tipo |
+| 🌗 **Tema** | Claro, oscuro o del sistema, con selector en la barra y preferencia persistida |
+| 🌍 **Idiomas** | Español e inglés con `gen-l10n` |
+| 🖥️ **Responsive** | 3 layouts por ancho (compact / medium / expanded con master-detail) y landscape sin overflow |
+| 🌐 **Web** | URLs reales (`/`, `/pokemon/25`), deep link, hover, teclado y arrastre con mouse |
+
+---
+
+## 📸 Capturas
+
+Tomadas en un emulador Android (Pixel 10 Pro).
+
+| Listado · claro | Listado · oscuro | Búsqueda · oscuro |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/android-list-light.png" width="240" /> | <img src="docs/screenshots/android-list-dark.png" width="240" /> | <img src="docs/screenshots/android-search-dark.png" width="240" /> |
+
+| Detalle · claro | Detalle · oscuro | Stats y evolución |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/android-detail-light.png" width="240" /> | <img src="docs/screenshots/android-detail-dark.png" width="240" /> | <img src="docs/screenshots/android-detail-evolution-light.png" width="240" /> |
+
+**Landscape** — el grid recalcula columnas y la búsqueda ocupa todo el ancho:
+
+<img src="docs/screenshots/android-landscape-light.png" width="640" alt="Listado en horizontal" />
+
+---
+
+## 🚀 Cómo correr
+
+### Requisitos
+
+- Flutter `3.50.3` / Dart `3.14.3`. El repo trae `.fvmrc`; con [fvm](https://fvm.app) alcanza con `fvm use` y anteponer `fvm` a los comandos.
+- No hace falta ninguna variable de entorno ni clave de API.
+
+### Comandos
 
 ```bash
 flutter pub get
 
-# mobile (simulador/emulador o dispositivo)
-flutter run
-
-# web
-flutter run -d chrome
-flutter build web --release
+flutter run                       # mobile (simulador, emulador o dispositivo)
+flutter run -d chrome             # web
+flutter build web --release       # build de producción para web
+flutter build apk --release       # APK
 ```
 
-El código generado (`*.g.dart`, `*.freezed.dart`, `injection.config.dart`, l10n) está versionado, así que se puede correr directo. Para regenerarlo:
+El código generado (`*.g.dart`, `*.freezed.dart`, `injection.config.dart`, l10n) **está versionado**, así que se puede correr directo. Para regenerarlo:
+
+| Comando | Qué hace |
+|---|---|
+| `make get` | `flutter pub get` |
+| `make gen` | `build_runner` + `gen-l10n` |
+| `make analyze` | `flutter analyze` |
+| `make format` | `dart format` sobre `lib` y `test` |
+| `make test` | `flutter test --coverage` |
+| `make web` | `flutter run -d chrome` |
+| `make clean` | limpia y vuelve a bajar dependencias |
+
+### Configuración por `--dart-define`
+
+Todas son opcionales y tienen valor por defecto:
+
+| Variable | Default | Para qué |
+|---|---|---|
+| `API_BASE_URL` | `https://pokeapi.co/api/v2` | Apuntar a otra instancia o a un host inalcanzable para probar offline |
+| `SPRITE_BASE_URL` | CDN de sprites de PokéAPI | Cambiar el origen de las imágenes |
+| `CONNECT_TIMEOUT` | `10` (s) | Timeout de conexión |
+| `RECEIVE_TIMEOUT` | `10` (s) | Timeout de respuesta |
+| `LOG_HTTP_BODY` | `true` | Loguea el cuerpo de las respuestas en debug; `false` lo silencia |
+
+Ejemplo para probar el modo sin conexión en Chrome:
 
 ```bash
-make gen        # build_runner + gen-l10n
-make analyze    # flutter analyze
-make test       # flutter test --coverage
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:1/api/v2
 ```
 
-Configuración opcional por `--dart-define`: `API_BASE_URL`, `SPRITE_BASE_URL`, `CONNECT_TIMEOUT`, `RECEIVE_TIMEOUT` (todas con valor por defecto).
+### Probar offline
+
+1. Abrir la app con red y recorrer 2–3 páginas del listado y algunos detalles.
+2. Cortar la red (modo avión, o *Offline* en las DevTools de Chrome) y reiniciar.
+3. El listado y los detalles ya visitados aparecen con el aviso «datos guardados»; un detalle nunca visitado muestra un error con reintento.
+
+### Íconos y splash
+
+Se generan desde `pubspec.yaml` con `flutter_launcher_icons` y `flutter_native_splash`:
+
+```bash
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
+```
+
+> El proyecto iOS usa solo Swift Package Manager. Después de regenerar el splash hay que borrar el `ios/Podfile` que vuelve a crear y las líneas de xcconfig de Pods que agrega.
 
 ### Web: assets de la base de datos
 
 Drift en web usa `web/sqlite3.wasm` y `web/drift_worker.js`, versionados junto al lockfile (`sqlite3 3.9.3`, `drift 2.36.0`). Si se actualizan esos paquetes hay que bajar los assets de la misma versión desde sus releases.
 
-## Estructura
+---
+
+## 🏗️ Arquitectura
+
+**Feature-first + Clean Architecture + MVVM**, con el Cubit como ViewModel. Las dependencias apuntan siempre hacia abajo y cada frontera es una interfaz inyectada.
+
+```mermaid
+flowchart TD
+    subgraph P[presentation]
+        W[Page / Widget] --> C[Cubit + State freezed]
+    end
+    subgraph D[domain · Dart puro]
+        U[UseCase] --> RI[[Repository interface]]
+    end
+    subgraph DA[data]
+        R[RepositoryImpl] --> RDS[RemoteDataSource · Dio]
+        R --> LDS[LocalDataSource · Drift]
+    end
+    C --> U
+    RI -.implementa.- R
+    RDS --> API[(PokéAPI)]
+    LDS --> DB[(SQLite)]
+```
+
+### Reglas de capas
+
+- `domain` no importa Flutter, Dio ni Drift: entidades, interfaces y casos de uso.
+- `data` es el único lugar que conoce Dio y Drift; sus datasources lanzan solo `AppException`.
+- `presentation` solo conoce casos de uso y estados; los widgets no tienen lógica, delegan en el Cubit.
+- Los repositorios son los únicos con `try/catch`: traducen excepciones a `Failure`, reportan y aplican la política de caché.
+
+### Modelo de errores
+
+Dos niveles, para que ninguna excepción cruce a la UI:
+
+```mermaid
+flowchart LR
+    DIO[DioException / Drift error] -->|datasource| AE[AppException<br/>Network · Server · NotFound · Cache · Parsing]
+    AE -->|repository| F[Failure<br/>Network · Server · NotFound · Cache · Unknown]
+    F --> RES[Result&lt;T&gt;]
+    RES --> CUBIT[Cubit] --> UI[switch exhaustivo en la UI]
+```
+
+### Flujo de la lista paginada
+
+```mermaid
+sequenceDiagram
+    participant UI
+    participant Cubit
+    participant Repo as RepositoryImpl
+    participant Net as Remote (Dio)
+    participant DB as Local (Drift)
+    UI->>Cubit: loadMore()
+    Cubit->>Repo: getPage(offset, limit)
+    Repo->>Net: GET /pokemon?limit&offset
+    alt respuesta OK
+        Net-->>Repo: página
+        Repo-->>DB: upsert (sin bloquear)
+        Repo-->>Cubit: Success(isFromCache: false)
+    else sin red / timeout
+        Repo->>DB: leer ventana por position
+        DB-->>Repo: ítems del rango
+        Repo-->>Cubit: Success(isFromCache: true)
+    end
+    Cubit-->>UI: nuevo State
+```
+
+### Inyección de dependencias
+
+`get_it` + `injectable` registran datasources, repositorios, casos de uso y cubits contra sus interfaces. Los cubits de lista, favoritos, búsqueda y tema viven **por encima del router**, así que la paginación, el scroll y los filtros sobreviven a la navegación.
+
+### Estructura del proyecto
 
 ```
 lib/
-  app/                 MaterialApp.router, rutas, scroll behavior
-  core/
-    config/            AppConfig (dart-define con defaults)
-    di/                get_it + injectable
-    error/             AppException (data) · Failure (domain/UI) · Result<T>
-    network/           Dio + conversión de errores
-    database/          Drift (tablas y migraciones)
-    observability/     ErrorReporter, BlocObserver
-    ui/                tema (colores, tipografía, spacing, radios), breakpoints, widgets compartidos
-  features/pokemon/
-    domain/            entidades, repositorio (interfaz), casos de uso
-    data/              DTOs, mappers, datasources remoto/local, repositorio
-    presentation/      cubits + states, páginas, widgets
-  l10n/                ARB en/es
-test/                  espejo de lib/ + helpers
+├── main.dart / bootstrap.dart      arranque, handlers globales de errores, carga del tema
+├── app/                            MaterialApp.router, rutas, scroll behavior
+├── core/
+│   ├── config/                     AppConfig (dart-define con defaults)
+│   ├── di/                         get_it + injectable
+│   ├── error/                      AppException (data) · Failure (domain/UI) · Result<T>
+│   ├── network/                    Dio + conversión de errores
+│   ├── database/                   Drift: tablas y migraciones
+│   ├── observability/              ErrorReporter, BlocObserver
+│   └── ui/                         tema, breakpoints, paleta desde imagen, widgets compartidos
+├── features/
+│   ├── pokemon/
+│   │   ├── domain/                 entidades, filtros, repositorios (interfaces), casos de uso
+│   │   ├── data/                   DTOs, mappers, datasources remoto/local, repositorios, CachedResource
+│   │   └── presentation/           cubits + states, páginas, widgets
+│   └── settings/                   preferencia de tema (domain · data · presentation)
+└── l10n/                           ARB en / es
+test/                               espejo de lib/ + helpers y fakes
+docs/                               specs, plan por fases, reglas de código, capturas
 ```
+
+---
+
+## 💾 Offline y caché en detalle
+
+El esquema de Drift (versión 3) separa **caché regenerable** de **datos del usuario**:
+
+```mermaid
+erDiagram
+    pokemon_summaries {
+        int id PK
+        text name
+        text image_url
+        int position
+        datetime cached_at
+    }
+    pokemon_details {
+        int id PK
+        text name
+        text payload
+        datetime cached_at
+    }
+    cache_meta {
+        text key PK
+        text value
+    }
+    json_cache {
+        text key PK
+        text payload
+        datetime cached_at
+    }
+    favorites {
+        int id PK
+        datetime created_at
+    }
+    settings {
+        text key PK
+        text value
+    }
+```
+
+> Las tres primeras tablas y `json_cache` son caché y se pueden regenerar. `favorites` y `settings` son datos del usuario, por eso las migraciones son **aditivas** (`onUpgrade` solo crea tablas nuevas).
+
+Política de lectura de un recurso con TTL (detalle, especie, evoluciones, catálogo y tipos):
+
+```mermaid
+flowchart TD
+    A[Pedido de recurso] --> B{¿Caché fresco<br/>menor a 24 h?}
+    B -- sí --> Z[Devolver caché]
+    B -- no --> C[Pedir a la red]
+    C -- OK --> D[Guardar sin bloquear] --> Y[Devolver dato fresco]
+    C -- 404 --> E[Failure NotFound<br/>nunca se tapa con caché]
+    C -- sin red --> F{¿Hay dato viejo?}
+    F -- sí --> G[Devolver viejo<br/>marcado isFromCache]
+    F -- no --> H[Failure real con reintento]
+```
+
+Detalles que evitan bugs clásicos:
+
+- **Páginas por `position`**: offline se lee exactamente la ventana pedida, sin duplicar ítems al paginar.
+- **Escrituras `unawaited`** y **lecturas con timeout de 3 s**: una base trabada nunca congela la UI.
+- **Entrada corrupta = miss**: se vuelve a pedir en lugar de romper.
+- **El remoto siempre gana**: upsert por id con `cached_at` actualizado.
+
+---
+
+## 🎨 UI, responsive y tema
+
+| Breakpoint | Ancho | Layout |
+|---|---|---|
+| **Compact** | < 600 | Grid de 2 columnas; el detalle es una pantalla aparte |
+| **Medium** | 600 – 1024 | Más columnas (`maxCrossAxisExtent`), landscape se adapta solo |
+| **Expanded** | ≥ 1024 | **Master-detail**: lista a la izquierda, detalle a la derecha, URL sincronizada |
+
+- El layout se decide con `LayoutBuilder` (ancho disponible), no con la plataforma. Una sola `PokedexPage` sirve `/` y `/pokemon/:id`.
+- En el detalle, el panel hero pasa a scroll en pantallas bajas para evitar overflow en landscape.
+- **Tema**: `ColorScheme.fromSeed` claro/oscuro, tipografía Poppins y colores por tipo en `core/ui/theme`. Las cards usan `ColorScheme.fromImageProvider` sobre el arte (memoizado por URL y brillo).
+- Animaciones: entrada escalonada de cards, hover en desktop, skeletons animados propios.
+- Sin colores, spacing ni textos sueltos en los widgets: tokens de tema y ARB.
+
+---
+
+## 🧰 Stack y decisiones
+
+| Necesidad | Elección | Por qué |
+|---|---|---|
+| Estado | `flutter_bloc` (Cubit) | Pedido por la prueba; el Cubit cumple el rol de ViewModel sin la ceremonia de eventos |
+| Persistencia | `drift` + `drift_flutter` | SQL tipado, rangos por posición y wasm en web con la misma API |
+| HTTP | `dio` | Timeouts, interceptors y adapter reemplazable en tests |
+| DI | `get_it` + `injectable` | Inyección contra interfaces sin boilerplate manual |
+| Modelos | `freezed` + `json_serializable` | Estados y DTOs inmutables, uniones exhaustivas |
+| Navegación | `go_router` | URLs profundas en web |
+| Imágenes | `cached_network_image` | Caché en disco en mobile y placeholder/fallback |
+| Lint | `very_good_analysis` | Reglas estrictas y consistentes |
+| Tests | `flutter_test` + `mocktail` | Mocks sin codegen |
+| i18n | `gen-l10n` (ARB en/es) | Sin strings hardcodeadas |
+
+### Decisiones clave
+
+| Decisión | Alternativa descartada | Motivo |
+|---|---|---|
+| Búsqueda local sobre catálogo cacheado | Buscar contra la API | PokéAPI no tiene búsqueda; así es instantánea y funciona offline |
+| Estado offline inferido del request | Plugin de conectividad | Solo el resultado real dice si la API responde |
+| Master-detail por ancho en una sola página | Router con shells anidados | Menos acoplamiento y el mismo árbol para todos los tamaños |
+| `PokemonSummary` y `PokemonDetail` separados | Una entidad con campos nulos | Evita `!` y estados imposibles |
+| Favoritos y tipo como filtros excluyentes | Combinarlos | Un único criterio visible a la vez, más fácil de entender |
+
+---
+
+## 🌐 Endpoints de PokéAPI
+
+| Endpoint | Uso |
+|---|---|
+| `GET /pokemon?limit&offset` | Páginas del listado |
+| `GET /pokemon?limit=2000` | Catálogo para búsqueda (se filtran ids ≥ 10000, quedan 1.025) |
+| `GET /pokemon/{id}/` | Detalle: tipos, stats, habilidades, medidas |
+| `GET /pokemon-species/{id}/` | Descripción, categoría, hábitat y referencia a la cadena evolutiva |
+| `GET /evolution-chain/{id}/` | Cadena evolutiva y condiciones |
+| `GET /type/{name}/` | Pokémon de cada tipo para el filtro |
+
+La lista no trae imágenes: se arma la URL del arte oficial desde el `id`, sin requests extra.
+
+---
+
+## ✅ Calidad, tests y CI
+
+- **163 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
+- Hay tests de regresión para cada bug de layout corregido (overflow en landscape, barra de búsqueda a ancho completo, vistas de error/vacío con scroll).
+- Un `flutter_test_config.dart` global anula la extracción de paleta de imágenes para que los tests sean determinísticos.
+- Detalle de qué se testea y por qué en la [pregunta 7](#7-testing).
+
+```bash
+make analyze && make test
+```
+
+**CI** (`.github/workflows/ci.yml`): formato → análisis → tests con cobertura → build web.
+
+**Git**: Conventional Commits, un commit por unidad revisable, trabajo en `feature/pokedex`.
 
 ---
 
@@ -184,3 +508,10 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 3. **Precache de imágenes offline en web** con service worker y límite de caché (hoy el TTL solo cubre datos).
 4. **Persistir el último filtro usado** (hoy solo el tema se guarda).
 5. **Observabilidad real**: reemplazar `ErrorReporter` por Crashlytics/Sentry y agregar métricas de cache hit/miss.
+
+---
+
+## 🙏 Créditos
+
+- Datos e imágenes: [PokéAPI](https://pokeapi.co/) y su repositorio de sprites. Pokémon y sus nombres son marcas de sus respectivos dueños; este proyecto es solo una demostración técnica sin fines comerciales.
+- Tipografía [Poppins](https://fonts.google.com/specimen/Poppins) bajo licencia OFL (`assets/fonts/OFL.txt`).
