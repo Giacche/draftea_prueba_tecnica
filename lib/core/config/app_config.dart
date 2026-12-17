@@ -28,6 +28,9 @@ abstract final class AppConfig {
     defaultValue: true,
   );
 
+  /// Shortest time the list shows its refreshing state.
+  static const minRefreshDuration = Duration(milliseconds: 700);
+
   static const pageSize = 20;
 
   /// How long cached details are considered fresh.

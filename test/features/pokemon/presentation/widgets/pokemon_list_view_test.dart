@@ -86,6 +86,7 @@ void main() {
 
     cubit.emit(_success());
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.byType(PokemonGridSkeleton), findsNothing);
     expect(find.text('Bulbasaur'), findsOneWidget);

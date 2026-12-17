@@ -28,7 +28,7 @@ void main() {
 
   setUp(() {
     getPage = _MockGetPokemonPage();
-    cubit = PokemonListCubit(getPage);
+    cubit = PokemonListCubit.withMinRefresh(getPage, Duration.zero);
   });
 
   tearDown(() => cubit.close());
@@ -193,6 +193,24 @@ void main() {
         expect(cubit.state.items.first.id, 101);
       },
     );
+
+    test('keeps the refreshing state for the minimum duration', () async {
+      cubit = PokemonListCubit.withMinRefresh(
+        getPage,
+        const Duration(milliseconds: 200),
+      );
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await cubit.load();
+
+      stubPage(0, ok(pageOf(summaries(101, 20))));
+      final future = cubit.refresh();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(cubit.state.isRefreshing, isTrue, reason: 'response was instant');
+
+      await future;
+      expect(cubit.state.isRefreshing, isFalse);
+      expect(cubit.state.items.first.id, 101);
+    });
 
     test(
       'stops refreshing and keeps the items when the refresh fails',

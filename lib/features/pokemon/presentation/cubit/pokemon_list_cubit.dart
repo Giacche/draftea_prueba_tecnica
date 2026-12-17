@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pokedex_app/core/config/app_config.dart';
@@ -7,9 +8,19 @@ import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_sta
 
 @lazySingleton
 class PokemonListCubit extends Cubit<PokemonListState> {
-  new(this._getPage) : super(const PokemonListState());
+  new(this._getPage)
+    : _minRefresh = AppConfig.minRefreshDuration,
+      super(const PokemonListState());
+
+  @visibleForTesting
+  new withMinRefresh(this._getPage, this._minRefresh)
+    : super(const PokemonListState());
 
   final GetPokemonPage _getPage;
+
+  /// A refresh keeps its loading state at least this long, otherwise a fast
+  /// response makes the skeleton flash for a couple of frames.
+  final Duration _minRefresh;
   bool _busy = false;
 
   /// Loads the first page. No-op once data was already requested.
@@ -30,7 +41,10 @@ class PokemonListCubit extends Cubit<PokemonListState> {
     }
     _busy = true;
     _emit(state.copyWith(isRefreshing: true, loadMoreFailure: null));
+    final stopwatch = Stopwatch()..start();
     final result = await _getPage(offset: 0, limit: AppConfig.pageSize);
+    final remaining = _minRefresh - stopwatch.elapsed;
+    if (remaining > Duration.zero) await Future<void>.delayed(remaining);
     _busy = false;
     result.when(
       success: (fetched) => _emit(
