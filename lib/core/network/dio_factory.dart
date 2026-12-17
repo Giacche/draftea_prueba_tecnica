@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pokedex_app/core/config/app_config.dart';
+import 'package:pokedex_app/core/network/http_log_interceptor.dart';
 
 Dio createDio() {
   final dio = Dio(
@@ -12,9 +13,7 @@ Dio createDio() {
     ),
   );
   if (kDebugMode) {
-    dio.interceptors.add(
-      LogInterceptor(requestHeader: false, responseHeader: false),
-    );
+    dio.interceptors.add(HttpLogInterceptor());
   }
   return dio;
 }

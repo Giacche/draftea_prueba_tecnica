@@ -21,6 +21,13 @@ abstract final class AppConfig {
     seconds: int.fromEnvironment('RECEIVE_TIMEOUT', defaultValue: 10),
   );
 
+  /// Debug builds print full response bodies; disable with
+  /// `--dart-define=LOG_HTTP_BODY=false`.
+  static const logHttpBody = bool.fromEnvironment(
+    'LOG_HTTP_BODY',
+    defaultValue: true,
+  );
+
   static const pageSize = 20;
 
   /// How long cached details are considered fresh.
