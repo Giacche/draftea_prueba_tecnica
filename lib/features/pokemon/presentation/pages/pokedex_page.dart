@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/breakpoints.dart';
+import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
+import 'package:pokedex_app/core/ui/widgets/pokeball_watermark.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_page.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_pane.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_list_view.dart';
@@ -41,7 +43,23 @@ class PokedexPage extends StatelessWidget {
         }
 
         return Scaffold(
-          appBar: AppBar(title: Text(context.l10n.appTitle)),
+          appBar: AppBar(
+            title: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.catching_pokemon_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 32,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Text(
+                  context.l10n.appTitle,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+              ],
+            ),
+          ),
           body: SafeArea(
             child: isExpanded
                 ? _MasterDetail(selectedId: selectedId)
@@ -74,10 +92,34 @@ class _MasterDetail extends StatelessWidget {
         Expanded(
           flex: 6,
           child: id == null
-              ? Center(child: Text(context.l10n.selectPokemon))
+              ? const _EmptyDetail()
               : PokemonDetailPane(pokemonId: id),
         ),
       ],
+    );
+  }
+}
+
+class _EmptyDetail extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          PokeballWatermark(size: 160, color: theme.colorScheme.outlineVariant),
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            context.l10n.selectPokemon,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -106,14 +106,10 @@ void main() {
         size: const Size(900, 400),
       );
 
-      final image = tester.getTopLeft(
-        find.byType(Image).first.evaluate().isEmpty
-            ? find.byType(DecoratedBox).first
-            : find.byType(Image).first,
-      );
-      final name = tester.getTopLeft(find.text('Pikachu'));
+      final hero = tester.getTopLeft(find.text('Pikachu'));
+      final data = tester.getTopLeft(find.text('Height'));
 
-      expect(name.dx, greaterThan(image.dx + 100));
+      expect(data.dx, greaterThan(hero.dx + 100));
     });
   });
 }

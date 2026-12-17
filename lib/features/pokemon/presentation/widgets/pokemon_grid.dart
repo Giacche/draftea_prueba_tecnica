@@ -8,10 +8,10 @@ import 'package:pokedex_app/l10n/l10n.dart';
 /// Columns adapt to the width available, so landscape and wide windows
 /// get more columns without extra breakpoints.
 const pokemonGridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
-  maxCrossAxisExtent: 180,
+  maxCrossAxisExtent: 200,
   mainAxisSpacing: AppSpacing.md,
   crossAxisSpacing: AppSpacing.md,
-  childAspectRatio: 0.85,
+  childAspectRatio: 0.82,
 );
 
 class PokemonGrid extends StatefulWidget {

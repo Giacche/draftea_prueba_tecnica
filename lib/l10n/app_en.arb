@@ -18,6 +18,7 @@
   "detailTypes": "Types",
   "detailAbilities": "Abilities",
   "detailBaseStats": "Base stats",
+  "detailTotal": "Total",
   "detailPhysical": "Physical",
   "selectPokemon": "Select a Pokémon",
   "heightValue": "{value} m",

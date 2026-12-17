@@ -64,6 +64,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailBaseStats => 'Base stats';
 
   @override
+  String get detailTotal => 'Total';
+
+  @override
   String get detailPhysical => 'Physical';
 
   @override

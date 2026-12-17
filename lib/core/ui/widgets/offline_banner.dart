@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/theme/app_colors.dart';
+import 'package:pokedex_app/core/ui/theme/app_radius.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
@@ -13,8 +14,17 @@ class OfflineBanner extends StatelessWidget {
     final colors = context.appColors;
     return Semantics(
       liveRegion: true,
-      child: Material(
-        color: colors.offlineBanner,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.xs,
+          AppSpacing.md,
+          0,
+        ),
+        decoration: BoxDecoration(
+          color: colors.offlineBanner,
+          borderRadius: AppRadius.borderLg,
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,

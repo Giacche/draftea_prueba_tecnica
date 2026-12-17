@@ -197,6 +197,12 @@ abstract class AppLocalizations {
   /// **'Base stats'**
   String get detailBaseStats;
 
+  /// No description provided for @detailTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get detailTotal;
+
   /// No description provided for @detailPhysical.
   ///
   /// In en, this message translates to:

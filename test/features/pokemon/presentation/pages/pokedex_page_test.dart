@@ -47,6 +47,17 @@ void main() {
       expect(find.byType(PokemonListView), findsNothing);
       expect(find.byType(PokemonDetailContent), findsOneWidget);
     });
+
+    testWidgets('the detail fills the screen under the back button', (
+      tester,
+    ) async {
+      await pump(tester, size: const Size(400, 800), selectedId: 25);
+
+      expect(
+        tester.getSize(find.byType(PokemonDetailContent)),
+        const Size(400, 800),
+      );
+    });
   });
 
   group('medium (tablet / landscape phone)', () {

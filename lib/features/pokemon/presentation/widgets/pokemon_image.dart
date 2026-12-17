@@ -7,6 +7,7 @@ class PokemonImage extends StatelessWidget {
     required this.url,
     this.cacheWidth = 300,
     this.fit = BoxFit.contain,
+    this.showPlaceholder = true,
     super.key,
   });
 
@@ -16,6 +17,9 @@ class PokemonImage extends StatelessWidget {
   final int cacheWidth;
   final BoxFit fit;
 
+  /// Heroes sit on a colored panel where a gray block would look broken.
+  final bool showPlaceholder;
+
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
@@ -23,7 +27,8 @@ class PokemonImage extends StatelessWidget {
       fit: fit,
       memCacheWidth: cacheWidth,
       fadeInDuration: const Duration(milliseconds: 150),
-      placeholder: (context, url) => const SkeletonBox(),
+      placeholder: (context, url) =>
+          showPlaceholder ? const SkeletonBox() : const SizedBox.shrink(),
       errorWidget: (context, url, error) => Icon(
         Icons.catching_pokemon_rounded,
         size: 48,

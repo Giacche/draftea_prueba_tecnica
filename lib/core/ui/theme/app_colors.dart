@@ -28,6 +28,20 @@ abstract final class AppColors {
   static const _fallbackType = Color(0xFF8D8D8D);
 
   static Color forType(String type) => _typeColors[type] ?? _fallbackType;
+
+  /// Readable foreground for text drawn over [background].
+  static Color onColor(Color background) =>
+      ThemeData.estimateBrightnessForColor(background) == Brightness.dark
+      ? Colors.white
+      : const Color(0xDD000000);
+
+  /// Traffic-light scale for base stats: weak is warm, strong is cool.
+  static Color forStat(int value) {
+    if (value < 40) return const Color(0xFFE5533D);
+    if (value < 70) return const Color(0xFFF5A623);
+    if (value < 100) return const Color(0xFF5DB354);
+    return const Color(0xFF1FA8A0);
+  }
 }
 
 /// Theme-aware colors that do not fit in [ColorScheme].

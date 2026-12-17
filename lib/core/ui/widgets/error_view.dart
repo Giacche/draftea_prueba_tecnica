@@ -41,7 +41,20 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(failure.icon, size: 56, color: theme.colorScheme.outline),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.errorContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Icon(
+                  failure.icon,
+                  size: 48,
+                  color: theme.colorScheme.onErrorContainer,
+                ),
+              ),
+            ),
             const SizedBox(height: AppSpacing.md),
             Text(
               failure.message(context),
