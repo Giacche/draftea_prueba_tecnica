@@ -78,6 +78,19 @@ void main() {
     expect(selected, 25);
   });
 
+  testWidgets('swaps the grid for a skeleton while refreshing', (tester) async {
+    await pump(tester, _success().copyWith(isRefreshing: true));
+
+    expect(find.byType(PokemonGridSkeleton), findsOneWidget);
+    expect(find.text('Bulbasaur'), findsNothing);
+
+    cubit.emit(_success());
+    await tester.pump();
+
+    expect(find.byType(PokemonGridSkeleton), findsNothing);
+    expect(find.text('Bulbasaur'), findsOneWidget);
+  });
+
   testWidgets('shows the offline banner only for cached data', (tester) async {
     await pump(tester, _success());
     expect(find.textContaining('Offline'), findsNothing);

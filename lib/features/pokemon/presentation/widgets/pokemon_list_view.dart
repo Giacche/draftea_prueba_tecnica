@@ -41,16 +41,18 @@ class PokemonListView extends StatelessWidget {
               children: [
                 if (state.isFromCache) OfflineBanner(onRetry: cubit.refresh),
                 Expanded(
-                  child: PokemonGrid(
-                    items: state.items,
-                    hasMore: state.hasMore,
-                    isLoadingMore: state.isLoadingMore,
-                    loadMoreFailed: state.loadMoreFailure != null,
-                    onLoadMore: cubit.loadMore,
-                    onRefresh: cubit.refresh,
-                    onSelect: onSelect,
-                    selectedId: selectedId,
-                  ),
+                  child: state.isRefreshing
+                      ? const PokemonGridSkeleton()
+                      : PokemonGrid(
+                          items: state.items,
+                          hasMore: state.hasMore,
+                          isLoadingMore: state.isLoadingMore,
+                          loadMoreFailed: state.loadMoreFailure != null,
+                          onLoadMore: cubit.loadMore,
+                          onRefresh: cubit.refresh,
+                          onSelect: onSelect,
+                          selectedId: selectedId,
+                        ),
                 ),
               ],
             );

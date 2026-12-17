@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PokemonListState {
 
- PokemonListStatus get status; List<PokemonSummary> get items; bool get hasMore; bool get isLoadingMore;/// True when the last page came from the local cache (offline).
+ PokemonListStatus get status; List<PokemonSummary> get items; bool get hasMore; bool get isLoadingMore;/// True while the first page is requested again (pull to refresh or the
+/// offline banner retry). The previous items are kept in the state.
+ bool get isRefreshing;/// True when the last page came from the local cache (offline).
  bool get isFromCache;/// Set when the first page failed and there is nothing to show.
  Failure? get failure;/// Set when a later page (or a refresh) failed; items are preserved.
  Failure? get loadMoreFailure;
@@ -30,20 +32,20 @@ $PokemonListStateCopyWith<PokemonListState> get copyWith => _$PokemonListStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as PokemonListState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonListState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.isFromCache, _this.isFromCache) || other.isFromCache == _this.isFromCache)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PokemonListState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.isRefreshing, _this.isRefreshing) || other.isRefreshing == _this.isRefreshing)&&(identical(other.isFromCache, _this.isFromCache) || other.isFromCache == _this.isFromCache)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PokemonListState;
-  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.items),_this.hasMore,_this.isLoadingMore,_this.isFromCache,_this.failure,_this.loadMoreFailure);
+  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.items),_this.hasMore,_this.isLoadingMore,_this.isRefreshing,_this.isFromCache,_this.failure,_this.loadMoreFailure);
 }
 
 @override
 String toString() {
   final _this = this as PokemonListState;
-  return 'PokemonListState(status: ${_this.status}, items: ${_this.items}, hasMore: ${_this.hasMore}, isLoadingMore: ${_this.isLoadingMore}, isFromCache: ${_this.isFromCache}, failure: ${_this.failure}, loadMoreFailure: ${_this.loadMoreFailure})';
+  return 'PokemonListState(status: ${_this.status}, items: ${_this.items}, hasMore: ${_this.hasMore}, isLoadingMore: ${_this.isLoadingMore}, isRefreshing: ${_this.isRefreshing}, isFromCache: ${_this.isFromCache}, failure: ${_this.failure}, loadMoreFailure: ${_this.loadMoreFailure})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $PokemonListStateCopyWith<$Res>  {
   factory $PokemonListStateCopyWith(PokemonListState value, $Res Function(PokemonListState) _then) = _$PokemonListStateCopyWithImpl;
 @useResult
 $Res call({
- PokemonListStatus status, List<PokemonSummary> items, bool hasMore, bool isLoadingMore, bool isFromCache, Failure? failure, Failure? loadMoreFailure
+ PokemonListStatus status, List<PokemonSummary> items, bool hasMore, bool isLoadingMore, bool isRefreshing, bool isFromCache, Failure? failure, Failure? loadMoreFailure
 });
 
 
@@ -71,12 +73,13 @@ class _$PokemonListStateCopyWithImpl<$Res>
 
 /// Create a copy of PokemonListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? items = null,Object? hasMore = null,Object? isLoadingMore = null,Object? isFromCache = null,Object? failure = freezed,Object? loadMoreFailure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? items = null,Object? hasMore = null,Object? isLoadingMore = null,Object? isRefreshing = null,Object? isFromCache = null,Object? failure = freezed,Object? loadMoreFailure = freezed,}) {
   return _then(PokemonListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as PokemonListStatus,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<PokemonSummary>,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
 as bool,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,loadMoreFailure: freezed == loadMoreFailure ? _self.loadMoreFailure : loadMoreFailure // ignore: cast_nullable_to_non_nullable
@@ -165,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PokemonListStatus status,  List<PokemonSummary> items,  bool hasMore,  bool isLoadingMore,  bool isFromCache,  Failure? failure,  Failure? loadMoreFailure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PokemonListStatus status,  List<PokemonSummary> items,  bool hasMore,  bool isLoadingMore,  bool isRefreshing,  bool isFromCache,  Failure? failure,  Failure? loadMoreFailure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PokemonListState() when $default != null:
-return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that.isFromCache,_that.failure,_that.loadMoreFailure);case _:
+return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that.isRefreshing,_that.isFromCache,_that.failure,_that.loadMoreFailure);case _:
   return orElse();
 
 }
@@ -186,10 +189,10 @@ return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PokemonListStatus status,  List<PokemonSummary> items,  bool hasMore,  bool isLoadingMore,  bool isFromCache,  Failure? failure,  Failure? loadMoreFailure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PokemonListStatus status,  List<PokemonSummary> items,  bool hasMore,  bool isLoadingMore,  bool isRefreshing,  bool isFromCache,  Failure? failure,  Failure? loadMoreFailure)  $default,) {final _that = this;
 switch (_that) {
 case _PokemonListState():
-return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that.isFromCache,_that.failure,_that.loadMoreFailure);case _:
+return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that.isRefreshing,_that.isFromCache,_that.failure,_that.loadMoreFailure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +209,10 @@ return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PokemonListStatus status,  List<PokemonSummary> items,  bool hasMore,  bool isLoadingMore,  bool isFromCache,  Failure? failure,  Failure? loadMoreFailure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PokemonListStatus status,  List<PokemonSummary> items,  bool hasMore,  bool isLoadingMore,  bool isRefreshing,  bool isFromCache,  Failure? failure,  Failure? loadMoreFailure)?  $default,) {final _that = this;
 switch (_that) {
 case _PokemonListState() when $default != null:
-return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that.isFromCache,_that.failure,_that.loadMoreFailure);case _:
+return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that.isRefreshing,_that.isFromCache,_that.failure,_that.loadMoreFailure);case _:
   return null;
 
 }
@@ -221,7 +224,7 @@ return $default(_that.status,_that.items,_that.hasMore,_that.isLoadingMore,_that
 
 
 class _PokemonListState implements PokemonListState {
-  const _PokemonListState({this.status = PokemonListStatus.initial,  List<PokemonSummary> items = const [], this.hasMore = false, this.isLoadingMore = false, this.isFromCache = false, this.failure, this.loadMoreFailure}): _items = items;
+  const _PokemonListState({this.status = PokemonListStatus.initial,  List<PokemonSummary> items = const [], this.hasMore = false, this.isLoadingMore = false, this.isRefreshing = false, this.isFromCache = false, this.failure, this.loadMoreFailure}): _items = items;
   
 
 @override@JsonKey() final  PokemonListStatus status;
@@ -234,6 +237,9 @@ class _PokemonListState implements PokemonListState {
 
 @override@JsonKey() final  bool hasMore;
 @override@JsonKey() final  bool isLoadingMore;
+/// True while the first page is requested again (pull to refresh or the
+/// offline banner retry). The previous items are kept in the state.
+@override@JsonKey() final  bool isRefreshing;
 /// True when the last page came from the local cache (offline).
 @override@JsonKey() final  bool isFromCache;
 /// Set when the first page failed and there is nothing to show.
@@ -251,18 +257,18 @@ _$PokemonListStateCopyWith<_PokemonListState> get copyWith => __$PokemonListStat
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokemonListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_items),hasMore,isLoadingMore,isFromCache,failure,loadMoreFailure);
+    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_items),hasMore,isLoadingMore,isRefreshing,isFromCache,failure,loadMoreFailure);
 }
 
 @override
 String toString() {
-    return 'PokemonListState(status: $status, items: $items, hasMore: $hasMore, isLoadingMore: $isLoadingMore, isFromCache: $isFromCache, failure: $failure, loadMoreFailure: $loadMoreFailure)';
+    return 'PokemonListState(status: $status, items: $items, hasMore: $hasMore, isLoadingMore: $isLoadingMore, isRefreshing: $isRefreshing, isFromCache: $isFromCache, failure: $failure, loadMoreFailure: $loadMoreFailure)';
 }
 
 
@@ -273,7 +279,7 @@ abstract mixin class _$PokemonListStateCopyWith<$Res> implements $PokemonListSta
   factory _$PokemonListStateCopyWith(_PokemonListState value, $Res Function(_PokemonListState) _then) = __$PokemonListStateCopyWithImpl;
 @override @useResult
 $Res call({
- PokemonListStatus status, List<PokemonSummary> items, bool hasMore, bool isLoadingMore, bool isFromCache, Failure? failure, Failure? loadMoreFailure
+ PokemonListStatus status, List<PokemonSummary> items, bool hasMore, bool isLoadingMore, bool isRefreshing, bool isFromCache, Failure? failure, Failure? loadMoreFailure
 });
 
 
@@ -290,12 +296,13 @@ class __$PokemonListStateCopyWithImpl<$Res>
 
 /// Create a copy of PokemonListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? items = null,Object? hasMore = null,Object? isLoadingMore = null,Object? isFromCache = null,Object? failure = freezed,Object? loadMoreFailure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? items = null,Object? hasMore = null,Object? isLoadingMore = null,Object? isRefreshing = null,Object? isFromCache = null,Object? failure = freezed,Object? loadMoreFailure = freezed,}) {
   return _then(_PokemonListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as PokemonListStatus,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<PokemonSummary>,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
 as bool,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,loadMoreFailure: freezed == loadMoreFailure ? _self.loadMoreFailure : loadMoreFailure // ignore: cast_nullable_to_non_nullable

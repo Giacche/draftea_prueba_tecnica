@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pokedex_app/core/error/failures.dart';
@@ -169,6 +171,42 @@ void main() {
       expect(cubit.state.items.first.id, 101);
       expect(cubit.state.isFromCache, isFalse);
     });
+
+    test(
+      'marks the state as refreshing while the request is in flight',
+      () async {
+        stubPage(0, ok(pageOf(summaries(1, 20))));
+        await cubit.load();
+
+        final completer = Completer<Result<Fetched<PokemonPage>>>();
+        when(() => getPage(offset: 0, limit: 20))
+            .thenAnswer((_) => completer.future);
+
+        final future = cubit.refresh();
+        expect(cubit.state.isRefreshing, isTrue);
+        expect(cubit.state.items, hasLength(20));
+
+        completer.complete(ok(pageOf(summaries(101, 20))));
+        await future;
+
+        expect(cubit.state.isRefreshing, isFalse);
+        expect(cubit.state.items.first.id, 101);
+      },
+    );
+
+    test(
+      'stops refreshing and keeps the items when the refresh fails',
+      () async {
+        stubPage(0, ok(pageOf(summaries(1, 20))));
+        await cubit.load();
+
+        stubPage(0, const Failed(NetworkFailure()));
+        await cubit.refresh();
+
+        expect(cubit.state.isRefreshing, isFalse);
+        expect(cubit.state.items, hasLength(20));
+      },
+    );
 
     test('keeps the items when the refresh fails', () async {
       stubPage(0, ok(pageOf(summaries(1, 20))));

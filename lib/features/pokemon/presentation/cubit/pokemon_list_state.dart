@@ -14,6 +14,10 @@ abstract class PokemonListState with _$PokemonListState {
     @Default(false) bool hasMore,
     @Default(false) bool isLoadingMore,
 
+    /// True while the first page is requested again (pull to refresh or the
+    /// offline banner retry). The previous items are kept in the state.
+    @Default(false) bool isRefreshing,
+
     /// True when the last page came from the local cache (offline).
     @Default(false) bool isFromCache,
 

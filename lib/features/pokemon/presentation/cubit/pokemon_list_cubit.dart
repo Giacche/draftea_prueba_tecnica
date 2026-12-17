@@ -29,6 +29,7 @@ class PokemonListCubit extends Cubit<PokemonListState> {
       return;
     }
     _busy = true;
+    _emit(state.copyWith(isRefreshing: true, loadMoreFailure: null));
     final result = await _getPage(offset: 0, limit: AppConfig.pageSize);
     _busy = false;
     result.when(
@@ -40,7 +41,8 @@ class PokemonListCubit extends Cubit<PokemonListState> {
           isFromCache: fetched.isFromCache,
         ),
       ),
-      failure: (failure) => _emit(state.copyWith(loadMoreFailure: failure)),
+      failure: (failure) =>
+          _emit(state.copyWith(isRefreshing: false, loadMoreFailure: failure)),
     );
   }
 
