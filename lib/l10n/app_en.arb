@@ -2,7 +2,6 @@
   "@@locale": "en",
   "appTitle": "Pokédex",
   "retry": "Retry",
-  "loadMore": "Load more",
   "emptyTitle": "No Pokémon yet",
   "emptyMessage": "Connect to the internet to load the Pokédex.",
   "offlineBanner": "Offline · showing saved data",

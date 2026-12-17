@@ -16,9 +16,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get retry => 'Reintentar';
 
   @override
-  String get loadMore => 'Cargar más';
-
-  @override
   String get emptyTitle => 'Aún no hay Pokémon';
 
   @override

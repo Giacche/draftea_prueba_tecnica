@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:pokedex_app/core/ui/breakpoints.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_card.dart';
@@ -82,9 +81,6 @@ class _PokemonGridState extends State<PokemonGrid> {
 
   @override
   Widget build(BuildContext context) {
-    final showButton =
-        Breakpoints.of(MediaQuery.sizeOf(context).width) != ScreenSize.compact;
-
     return RefreshIndicator(
       onRefresh: widget.onRefresh,
       child: CustomScrollView(
@@ -112,7 +108,6 @@ class _PokemonGridState extends State<PokemonGrid> {
             child: _Footer(
               isLoading: widget.isLoadingMore,
               failed: widget.loadMoreFailed,
-              showLoadMoreButton: showButton && widget.hasMore,
               onLoadMore: widget.onLoadMore,
             ),
           ),
@@ -126,13 +121,11 @@ class _Footer extends StatelessWidget {
   const new({
     required this.isLoading,
     required this.failed,
-    required this.showLoadMoreButton,
     required this.onLoadMore,
   });
 
   final bool isLoading;
   final bool failed;
-  final bool showLoadMoreButton;
   final VoidCallback onLoadMore;
 
   @override
@@ -150,8 +143,6 @@ class _Footer extends StatelessWidget {
           OutlinedButton(onPressed: onLoadMore, child: Text(l10n.retry)),
         ],
       );
-    } else if (showLoadMoreButton) {
-      child = OutlinedButton(onPressed: onLoadMore, child: Text(l10n.loadMore));
     } else {
       return const SizedBox(height: AppSpacing.lg);
     }

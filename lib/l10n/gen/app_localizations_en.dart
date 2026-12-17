@@ -16,9 +16,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get loadMore => 'Load more';
-
-  @override
   String get emptyTitle => 'No Pokémon yet';
 
   @override

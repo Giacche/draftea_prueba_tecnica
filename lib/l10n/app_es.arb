@@ -2,7 +2,6 @@
   "@@locale": "es",
   "appTitle": "Pokédex",
   "retry": "Reintentar",
-  "loadMore": "Cargar más",
   "emptyTitle": "Aún no hay Pokémon",
   "emptyMessage": "Conectate a internet para cargar la Pokédex.",
   "offlineBanner": "Sin conexión · mostrando datos guardados",
