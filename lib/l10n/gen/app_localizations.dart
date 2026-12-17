@@ -226,6 +226,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} kg'**
   String weightValue(String value);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or number'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSearch;
+
+  /// No description provided for @filterFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get filterFavorites;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @searchEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Pokémon found'**
+  String get searchEmptyTitle;
+
+  /// No description provided for @searchEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name, number or filter.'**
+  String get searchEmptyMessage;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on any Pokémon to save it here.'**
+  String get favoritesEmptyMessage;
+
+  /// No description provided for @detailEvolutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Evolution'**
+  String get detailEvolutions;
+
+  /// No description provided for @noEvolutions.
+  ///
+  /// In en, this message translates to:
+  /// **'This Pokémon does not evolve.'**
+  String get noEvolutions;
+
+  /// No description provided for @legendary.
+  ///
+  /// In en, this message translates to:
+  /// **'Legendary'**
+  String get legendary;
+
+  /// No description provided for @mythical.
+  ///
+  /// In en, this message translates to:
+  /// **'Mythical'**
+  String get mythical;
+
+  /// No description provided for @habitat.
+  ///
+  /// In en, this message translates to:
+  /// **'Habitat'**
+  String get habitat;
+
+  /// No description provided for @levelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv. {level}'**
+  String levelShort(int level);
+
+  /// No description provided for @speciesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the Pokédex entry.'**
+  String get speciesError;
 }
 
 class _AppLocalizationsDelegate

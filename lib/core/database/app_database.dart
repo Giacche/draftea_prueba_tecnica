@@ -41,7 +41,33 @@ class CacheMeta extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [PokemonSummaries, PokemonDetails, CacheMeta])
+/// Generic JSON cache for resources that are read whole (species, evolution
+/// chains, type members, the catalog).
+@DataClassName('JsonCacheRow')
+class JsonCache extends Table {
+  TextColumn get key => text()();
+  TextColumn get json => text()();
+  DateTimeColumn get cachedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+/// User data, unlike the caches: it must survive every migration.
+@DataClassName('FavoriteRow')
+class Favorites extends Table {
+  IntColumn get id => integer()();
+  TextColumn get name => text()();
+  TextColumn get imageUrl => text()();
+  DateTimeColumn get addedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [PokemonSummaries, PokemonDetails, CacheMeta, JsonCache, Favorites],
+)
 class AppDatabase extends _$AppDatabase {
   new() : super(_openConnection());
 
@@ -51,17 +77,17 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump together with a [MigrationStrategy] step when a table changes.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
-      // Cached data is disposable: rebuild on any schema change.
-      for (final table in allTables) {
-        await m.deleteTable(table.actualTableName);
+      // Only additive steps: favorites are user data and cannot be rebuilt.
+      if (from < 2) {
+        await m.createTable(jsonCache);
+        await m.createTable(favorites);
       }
-      await m.createAll();
     },
   );
 

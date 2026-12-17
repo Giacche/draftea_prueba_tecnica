@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:pokedex_app/core/config/app_config.dart';
+import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
 
 class PokemonStat extends Equatable {
   const new({required this.name, required this.value});
@@ -34,6 +36,13 @@ class PokemonDetail extends Equatable {
   final List<String> types;
   final List<PokemonStat> stats;
   final List<String> abilities;
+
+  /// Thumbnail form, used to save the Pokémon as a favorite.
+  PokemonSummary get summary => PokemonSummary(
+    id: id,
+    name: name,
+    imageUrl: '${AppConfig.spriteBaseUrl}/$id.png',
+  );
 
   double get heightMeters => heightDm / 10;
   double get weightKg => weightHg / 10;

@@ -24,5 +24,22 @@
   "heightValue": "{value} m",
   "@heightValue": {"placeholders": {"value": {"type": "String"}}},
   "weightValue": "{value} kg",
-  "@weightValue": {"placeholders": {"value": {"type": "String"}}}
+  "@weightValue": {"placeholders": {"value": {"type": "String"}}},
+  "searchHint": "Search by name or number",
+  "clearSearch": "Clear",
+  "filterFavorites": "Favorites",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "searchEmptyTitle": "No Pokémon found",
+  "searchEmptyMessage": "Try another name, number or filter.",
+  "favoritesEmptyTitle": "No favorites yet",
+  "favoritesEmptyMessage": "Tap the heart on any Pokémon to save it here.",
+  "detailEvolutions": "Evolution",
+  "noEvolutions": "This Pokémon does not evolve.",
+  "legendary": "Legendary",
+  "mythical": "Mythical",
+  "habitat": "Habitat",
+  "levelShort": "Lv. {level}",
+  "@levelShort": {"placeholders": {"level": {"type": "int"}}},
+  "speciesError": "Could not load the Pokédex entry."
 }

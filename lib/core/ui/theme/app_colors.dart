@@ -25,6 +25,9 @@ abstract final class AppColors {
     'fairy': Color(0xFFEE99AC),
   };
 
+  /// The 18 battle types, in the order used by the filter bar.
+  static List<String> get types => _typeColors.keys.toList();
+
   static const _fallbackType = Color(0xFF8D8D8D);
 
   static Color forType(String type) => _typeColors[type] ?? _fallbackType;

@@ -82,3 +82,99 @@ const detailJson = <String, dynamic>{
     },
   },
 };
+
+const speciesJson = <String, dynamic>{
+  'is_legendary': false,
+  'is_mythical': true,
+  'habitat': {'name': 'forest'},
+  'evolution_chain': {'url': 'https://pokeapi.co/api/v2/evolution-chain/10/'},
+  'flavor_text_entries': [
+    {
+      'flavor_text': 'Old\nentry',
+      'language': {'name': 'en'},
+    },
+    {
+      'flavor_text': 'When several\fof these gather.',
+      'language': {'name': 'en'},
+    },
+    {
+      'flavor_text': 'Cuando se juntan\nvarios.',
+      'language': {'name': 'es'},
+    },
+    {
+      'flavor_text': 'Quand plusieurs',
+      'language': {'name': 'fr'},
+    },
+  ],
+  'genera': [
+    {
+      'genus': 'Mouse Pokémon',
+      'language': {'name': 'en'},
+    },
+    {
+      'genus': 'Pokémon Ratón',
+      'language': {'name': 'es'},
+    },
+    {
+      'genus': 'Pokémon Souris',
+      'language': {'name': 'fr'},
+    },
+  ],
+};
+
+const evolutionChainJson = <String, dynamic>{
+  'chain': {
+    'species': {
+      'name': 'pichu',
+      'url': 'https://pokeapi.co/api/v2/pokemon-species/172/',
+    },
+    'evolution_details': <dynamic>[],
+    'evolves_to': [
+      {
+        'species': {
+          'name': 'pikachu',
+          'url': 'https://pokeapi.co/api/v2/pokemon-species/25/',
+        },
+        'evolution_details': [
+          {
+            'min_level': null,
+            'item': null,
+            'trigger': {'name': 'level-up'},
+          },
+        ],
+        'evolves_to': [
+          {
+            'species': {
+              'name': 'raichu',
+              'url': 'https://pokeapi.co/api/v2/pokemon-species/26/',
+            },
+            'evolution_details': [
+              {
+                'min_level': null,
+                'item': {'name': 'thunder-stone'},
+              },
+            ],
+            'evolves_to': <dynamic>[],
+          },
+        ],
+      },
+    ],
+  },
+};
+
+const typeJson = <String, dynamic>{
+  'pokemon': [
+    {
+      'pokemon': {
+        'name': 'pikachu',
+        'url': 'https://pokeapi.co/api/v2/pokemon/25/',
+      },
+    },
+    {
+      'pokemon': {
+        'name': 'pikachu-gmax',
+        'url': 'https://pokeapi.co/api/v2/pokemon/10199/',
+      },
+    },
+  ],
+};

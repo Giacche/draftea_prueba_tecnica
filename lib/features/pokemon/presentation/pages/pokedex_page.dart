@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/breakpoints.dart';
 import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/core/ui/widgets/pokeball_watermark.dart';
+import 'package:pokedex_app/features/pokemon/presentation/navigation.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_page.dart';
 import 'package:pokedex_app/features/pokemon/presentation/pages/pokemon_detail_pane.dart';
-import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_list_view.dart';
+import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_browser.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 /// Single page behind `/` and `/pokemon/:id`.
@@ -18,7 +19,7 @@ class PokedexPage extends StatelessWidget {
 
   final int? selectedId;
 
-  static void open(BuildContext context, int id) => context.go('/pokemon/$id');
+  static void open(BuildContext context, int id) => openPokemon(context, id);
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +64,7 @@ class PokedexPage extends StatelessWidget {
           body: SafeArea(
             child: isExpanded
                 ? _MasterDetail(selectedId: selectedId)
-                : PokemonListView(onSelect: (id) => open(context, id)),
+                : PokemonBrowser(onSelect: (id) => open(context, id)),
           ),
         );
       },
@@ -83,7 +84,7 @@ class _MasterDetail extends StatelessWidget {
       children: [
         Expanded(
           flex: 5,
-          child: PokemonListView(
+          child: PokemonBrowser(
             selectedId: id,
             onSelect: (id) => PokedexPage.open(context, id),
           ),

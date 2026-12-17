@@ -6,7 +6,9 @@ import 'package:pokedex_app/core/ui/theme/app_theme.dart';
 import 'package:pokedex_app/core/ui/widgets/pokeball_watermark.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_detail.dart';
 import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
+import 'package:pokedex_app/features/pokemon/presentation/widgets/favorite_button.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_image.dart';
+import 'package:pokedex_app/features/pokemon/presentation/widgets/species_section.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/stat_bar.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/type_chip.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
@@ -184,21 +186,26 @@ class _Hero extends StatelessWidget {
           Column(
             children: [
               if (compact) SizedBox(height: topInset),
-              if (onBack != null)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.sm,
-                      AppSpacing.sm,
-                      AppSpacing.sm,
-                      0,
-                    ),
-                    child: BackButton(color: onColor, onPressed: onBack),
-                  ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.sm,
+                  AppSpacing.sm,
+                  AppSpacing.sm,
+                  0,
                 ),
-              if (onBack == null && compact)
-                const SizedBox(height: AppSpacing.md),
+                child: Row(
+                  children: [
+                    if (onBack != null)
+                      BackButton(color: onColor, onPressed: onBack),
+                    const Spacer(),
+                    FavoriteButton(
+                      pokemon: detail.summary,
+                      color: onColor,
+                      size: 28,
+                    ),
+                  ],
+                ),
+              ),
               _padded(
                 compact: compact,
                 child: compact
@@ -248,6 +255,7 @@ class _Body extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        SpeciesIntro(pokemonId: detail.id),
         Row(
           children: [
             Expanded(
@@ -312,6 +320,7 @@ class _Body extends StatelessWidget {
             ),
           ),
         ),
+        EvolutionSection(currentId: detail.id),
       ],
     );
   }

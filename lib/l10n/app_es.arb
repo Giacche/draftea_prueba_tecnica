@@ -21,5 +21,21 @@
   "detailPhysical": "Físico",
   "selectPokemon": "Elegí un Pokémon",
   "heightValue": "{value} m",
-  "weightValue": "{value} kg"
+  "weightValue": "{value} kg",
+  "searchHint": "Buscá por nombre o número",
+  "clearSearch": "Limpiar",
+  "filterFavorites": "Favoritos",
+  "addFavorite": "Agregar a favoritos",
+  "removeFavorite": "Quitar de favoritos",
+  "searchEmptyTitle": "No encontramos Pokémon",
+  "searchEmptyMessage": "Probá con otro nombre, número o filtro.",
+  "favoritesEmptyTitle": "Todavía no tenés favoritos",
+  "favoritesEmptyMessage": "Tocá el corazón de cualquier Pokémon para guardarlo acá.",
+  "detailEvolutions": "Evolución",
+  "noEvolutions": "Este Pokémon no evoluciona.",
+  "legendary": "Legendario",
+  "mythical": "Mítico",
+  "habitat": "Hábitat",
+  "levelShort": "Nv. {level}",
+  "speciesError": "No se pudo cargar la entrada de la Pokédex."
 }

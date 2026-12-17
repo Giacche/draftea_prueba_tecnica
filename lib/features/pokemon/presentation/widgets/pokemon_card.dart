@@ -5,6 +5,7 @@ import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/core/ui/widgets/pokeball_watermark.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
 import 'package:pokedex_app/features/pokemon/presentation/formatters.dart';
+import 'package:pokedex_app/features/pokemon/presentation/widgets/favorite_button.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_image.dart';
 
 /// Card tinted with the dominant colors of the artwork. Lifts on hover so it
@@ -150,14 +151,17 @@ class _CardBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  formatNumber(pokemon.id),
-                  style: textTheme.labelLarge?.copyWith(
-                    color: foreground.withValues(alpha: 0.7),
+              Row(
+                children: [
+                  FavoriteButton(pokemon: pokemon, color: foreground, size: 20),
+                  const Spacer(),
+                  Text(
+                    formatNumber(pokemon.id),
+                    style: textTheme.labelLarge?.copyWith(
+                      color: foreground.withValues(alpha: 0.7),
+                    ),
                   ),
-                ),
+                ],
               ),
               Expanded(child: PokemonImage(url: pokemon.imageUrl)),
               const SizedBox(height: AppSpacing.xs),

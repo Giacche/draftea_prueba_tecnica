@@ -3,9 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/di/injection.dart';
 import 'package:pokedex_app/core/ui/theme/app_theme.dart';
+import 'package:pokedex_app/features/pokemon/presentation/cubit/favorites_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_state.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_cubit.dart';
+import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_cubit.dart';
+import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_search_state.dart';
+import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_cubit.dart';
+import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_species_state.dart';
 import 'package:pokedex_app/l10n/l10n.dart';
 
 import 'fakes.dart';
@@ -22,11 +27,19 @@ void setScreenSize(WidgetTester tester, Size size) {
 Future<void> registerFakeCubits({
   required FakePokemonListCubit list,
   PokemonDetailState detail = const PokemonDetailState.loading(),
+  PokemonSpeciesState species = const PokemonSpeciesState.loading(),
+  FavoritesState favorites = const FavoritesState(),
+  PokemonSearchState search = const PokemonSearchState(),
   void Function(FakePokemonDetailCubit cubit)? onDetailCreated,
 }) async {
   await getIt.reset();
   getIt
     ..registerSingleton<PokemonListCubit>(list)
+    ..registerSingleton<FavoritesCubit>(FakeFavoritesCubit(favorites))
+    ..registerSingleton<PokemonSearchCubit>(FakePokemonSearchCubit(search))
+    ..registerFactory<PokemonSpeciesCubit>(
+      () => FakePokemonSpeciesCubit(species),
+    )
     ..registerFactory<PokemonDetailCubit>(() {
       final cubit = FakePokemonDetailCubit(detail);
       onDetailCreated?.call(cubit);
@@ -42,10 +55,24 @@ Future<void> pumpApp(
   required FakePokemonListCubit list,
   Locale locale = const Locale('en'),
   ThemeData? theme,
+  FavoritesCubit? favorites,
+  PokemonSearchCubit? search,
+  PokemonSpeciesCubit? species,
 }) async {
   await tester.pumpWidget(
-    BlocProvider<PokemonListCubit>.value(
-      value: list,
+    MultiBlocProvider(
+      providers: [
+        BlocProvider<PokemonListCubit>.value(value: list),
+        BlocProvider<FavoritesCubit>.value(
+          value: favorites ?? FakeFavoritesCubit(),
+        ),
+        BlocProvider<PokemonSearchCubit>.value(
+          value: search ?? FakePokemonSearchCubit(),
+        ),
+        BlocProvider<PokemonSpeciesCubit>.value(
+          value: species ?? FakePokemonSpeciesCubit(),
+        ),
+      ],
       child: MaterialApp(
         theme: theme ?? AppTheme.light,
         locale: locale,

@@ -81,4 +81,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String weightValue(String value) {
     return '$value kg';
   }
+
+  @override
+  String get searchHint => 'Search by name or number';
+
+  @override
+  String get clearSearch => 'Clear';
+
+  @override
+  String get filterFavorites => 'Favorites';
+
+  @override
+  String get addFavorite => 'Add to favorites';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get searchEmptyTitle => 'No Pokémon found';
+
+  @override
+  String get searchEmptyMessage => 'Try another name, number or filter.';
+
+  @override
+  String get favoritesEmptyTitle => 'No favorites yet';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'Tap the heart on any Pokémon to save it here.';
+
+  @override
+  String get detailEvolutions => 'Evolution';
+
+  @override
+  String get noEvolutions => 'This Pokémon does not evolve.';
+
+  @override
+  String get legendary => 'Legendary';
+
+  @override
+  String get mythical => 'Mythical';
+
+  @override
+  String get habitat => 'Habitat';
+
+  @override
+  String levelShort(int level) {
+    return 'Lv. $level';
+  }
+
+  @override
+  String get speciesError => 'Could not load the Pokédex entry.';
 }
