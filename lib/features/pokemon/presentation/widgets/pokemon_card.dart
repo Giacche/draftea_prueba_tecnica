@@ -163,7 +163,14 @@ class _CardBody extends StatelessWidget {
                   ),
                 ],
               ),
-              Expanded(child: PokemonImage(url: pokemon.imageUrl)),
+              // Full width keeps the image centered like its placeholder;
+              // otherwise it shrinks to its aspect ratio and sticks left.
+              Expanded(
+                child: SizedBox(
+                  width: double.infinity,
+                  child: PokemonImage(url: pokemon.imageUrl),
+                ),
+              ),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 name,
