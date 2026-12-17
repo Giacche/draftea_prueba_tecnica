@@ -85,6 +85,20 @@ void main() {
     verify(() => idsByType('electric')).called(1);
   });
 
+  test('type and favorites are mutually exclusive', () async {
+    when(() => idsByType('electric'))
+        .thenAnswer((_) async => const Success(Fetched({25})));
+
+    await cubit.selectType('electric');
+    await cubit.toggleFavoritesOnly();
+    expect(cubit.state.favoritesOnly, isTrue);
+    expect(cubit.state.type, isNull);
+
+    await cubit.selectType('electric');
+    expect(cubit.state.favoritesOnly, isFalse);
+    expect(cubit.state.type, 'electric');
+  });
+
   test('combines query and type', () async {
     when(() => idsByType('grass'))
         .thenAnswer((_) async => const Success(Fetched({1})));

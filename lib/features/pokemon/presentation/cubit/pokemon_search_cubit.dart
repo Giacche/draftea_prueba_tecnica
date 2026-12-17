@@ -40,14 +40,21 @@ class PokemonSearchCubit extends Cubit<PokemonSearchState> {
     await _recompute();
   }
 
-  /// Selecting the active type again clears it.
+  /// Selecting the active type again clears it. Type and favorites are
+  /// mutually exclusive; the text query combines with either.
   Future<void> selectType(String? type) async {
-    emit(state.copyWith(type: state.type == type ? null : type));
+    // Filter chips are a single choice: picking a type drops favorites.
+    emit(
+      state.copyWith(
+        type: state.type == type ? null : type,
+        favoritesOnly: false,
+      ),
+    );
     await _recompute();
   }
 
   Future<void> toggleFavoritesOnly() async {
-    emit(state.copyWith(favoritesOnly: !state.favoritesOnly));
+    emit(state.copyWith(favoritesOnly: !state.favoritesOnly, type: null));
     await _recompute();
   }
 
