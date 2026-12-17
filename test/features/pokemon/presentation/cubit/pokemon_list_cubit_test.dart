@@ -249,7 +249,33 @@ void main() {
       await cubit.refresh();
 
       expect(cubit.state.items, hasLength(20));
-      expect(cubit.state.loadMoreFailure, const NetworkFailure());
+      expect(cubit.state.refreshFailure, const NetworkFailure());
+      expect(cubit.state.loadMoreFailure, isNull);
+    });
+
+    test('clears the refresh error when refreshing again', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await cubit.load();
+      stubPage(0, const Failed(NetworkFailure()));
+      await cubit.refresh();
+
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await cubit.refresh();
+
+      expect(cubit.state.refreshFailure, isNull);
+    });
+
+    test('keeps a pagination error apart from a refresh error', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await cubit.load();
+      stubPage(20, const Failed(NetworkFailure()));
+      await cubit.loadMore();
+
+      stubPage(0, const Failed(NetworkFailure()));
+      await cubit.refresh();
+
+      expect(cubit.state.loadMoreFailure, isNotNull);
+      expect(cubit.state.refreshFailure, isNotNull);
     });
   });
 
@@ -263,10 +289,25 @@ void main() {
   });
 
   group('connection restored', () {
+    Future<void> settle() async {
+      for (var i = 0; i < 4; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+
     Future<void> reconnect() async {
       connectivity.controller.add(true);
-      await Future<void>.delayed(Duration.zero);
-      await Future<void>.delayed(Duration.zero);
+      await settle();
+    }
+
+    /// Loads three pages from the network: 60 items, more available.
+    Future<void> loadSixty() async {
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      stubPage(20, ok(pageOf(summaries(21, 20))));
+      stubPage(40, ok(pageOf(summaries(41, 20))));
+      await cubit.load();
+      await cubit.loadMore();
+      await cubit.loadMore();
     }
 
     test('retries a failed first page', () async {
@@ -281,15 +322,95 @@ void main() {
       expect(cubit.state.items, hasLength(20));
     });
 
-    test('refreshes data that was served from the cache', () async {
-      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+    test('requests the missing page and keeps the loaded ones', () async {
+      await loadSixty();
+      stubPage(60, const Failed(NetworkFailure()));
+      await cubit.loadMore();
+      expect(cubit.state.loadMoreFailure, isNotNull);
+
+      stubPage(60, ok(pageOf(summaries(61, 20))));
+      await reconnect();
+
+      expect(cubit.state.items, hasLength(80));
+      expect(cubit.state.items.first.id, 1);
+      expect(cubit.state.loadMoreFailure, isNull);
+      verify(() => getPage(offset: 60, limit: 20)).called(2);
+      verify(() => getPage(offset: 0, limit: 20)).called(1);
+    });
+
+    test('keeps the error and the pages when the page fails again', () async {
+      await loadSixty();
+      stubPage(60, const Failed(NetworkFailure()));
+      await cubit.loadMore();
+
+      await reconnect();
+
+      expect(cubit.state.items, hasLength(60));
+      expect(cubit.state.loadMoreFailure, isNotNull);
+    });
+
+    test('overlapping reconnection events send a single request', () async {
+      await loadSixty();
+      stubPage(60, const Failed(NetworkFailure()));
+      await cubit.loadMore();
+
+      final completer = Completer<Result<Fetched<PokemonPage>>>();
+      when(() => getPage(offset: 60, limit: 20))
+          .thenAnswer((_) => completer.future);
+      connectivity.controller
+        ..add(true)
+        ..add(false)
+        ..add(true);
+      await settle();
+      completer.complete(ok(pageOf(summaries(61, 20))));
+      await settle();
+
+      // One failed attempt before the reconnection plus a single retry.
+      verify(() => getPage(offset: 60, limit: 20)).called(2);
+      expect(cubit.state.items, hasLength(80));
+    });
+
+    test('retries a failed refresh even without more pages', () async {
+      stubPage(0, ok(pageOf(summaries(1, 5), hasMore: false)));
       await cubit.load();
+      stubPage(0, const Failed(NetworkFailure()));
+      await cubit.refresh();
+      expect(cubit.state.refreshFailure, isNotNull);
+
+      stubPage(0, ok(pageOf(summaries(1, 5), hasMore: false)));
+      await reconnect();
+
+      expect(cubit.state.refreshFailure, isNull);
+      verify(() => getPage(offset: 0, limit: 20)).called(3);
+    });
+
+    test('revalidates cached pages in place keeping every item', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+      stubPage(20, ok(pageOf(summaries(21, 20)), fromCache: true));
+      await cubit.load();
+      await cubit.loadMore();
       expect(cubit.state.isFromCache, isTrue);
 
       stubPage(0, ok(pageOf(summaries(1, 20))));
+      stubPage(20, ok(pageOf(summaries(21, 20))));
       await reconnect();
 
       expect(cubit.state.isFromCache, isFalse);
+      expect(cubit.state.isRefreshing, isFalse);
+      expect(cubit.state.items.map((e) => e.id), [
+        for (var i = 1; i <= 40; i++) i,
+      ]);
+    });
+
+    test('keeps the cached content when revalidating still fails', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+      await cubit.load();
+
+      stubPage(0, const Failed(NetworkFailure()));
+      await reconnect();
+
+      expect(cubit.state.isFromCache, isTrue);
+      expect(cubit.state.items, hasLength(20));
     });
 
     test('does nothing when the data is already fresh', () async {
@@ -306,7 +427,7 @@ void main() {
       await cubit.load();
 
       connectivity.controller.add(false);
-      await Future<void>.delayed(Duration.zero);
+      await settle();
 
       verify(() => getPage(offset: 0, limit: 20)).called(1);
     });

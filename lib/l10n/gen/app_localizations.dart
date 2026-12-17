@@ -161,6 +161,12 @@ abstract class AppLocalizations {
   /// **'Could not load more Pokémon.'**
   String get loadMoreError;
 
+  /// No description provided for @refreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the list.'**
+  String get refreshError;
+
   /// No description provided for @detailHeight.
   ///
   /// In en, this message translates to:
@@ -224,7 +230,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search by name or number'**
+  /// **'Search loaded Pokémon'**
   String get searchHint;
 
   /// No description provided for @clearSearch.

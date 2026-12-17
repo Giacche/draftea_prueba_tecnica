@@ -122,4 +122,61 @@ void main() {
 
     expect(cubit.calls, contains('loadMore'));
   });
+
+  testWidgets('a refresh error shows a notice that retries the refresh', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      _success().copyWith(refreshFailure: const NetworkFailure()),
+    );
+
+    expect(find.text('Could not refresh the list.'), findsOneWidget);
+    expect(find.text('Could not load more Pokémon.'), findsNothing);
+    await tester.tap(find.text('Retry'));
+
+    expect(cubit.calls, ['refresh']);
+  });
+
+  testWidgets('with no more pages the refresh notice is the only retry', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      _success().copyWith(refreshFailure: const NetworkFailure()),
+    );
+
+    expect(find.text('Retry'), findsOneWidget);
+  });
+
+  testWidgets('keeps the card being read when more pages arrive', (
+    tester,
+  ) async {
+    setScreenSize(tester, const Size(400, 800));
+    final scrolled = PokemonListState(
+      status: PokemonListStatus.success,
+      items: summaries(1, 60),
+      hasMore: true,
+    );
+    cubit = FakePokemonListCubit(scrolled);
+    await pumpApp(
+      tester,
+      Scaffold(body: PokemonListView(onSelect: (_) {})),
+      list: cubit,
+    );
+    final reading = find.text('Pokemon 50');
+    await tester.scrollUntilVisible(
+      reading,
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    final before = tester.getTopLeft(find.byKey(const ValueKey(50)));
+
+    cubit.emit(scrolled.copyWith(items: summaries(1, 80)));
+    await tester.pump();
+
+    expect(tester.getTopLeft(find.byKey(const ValueKey(50))), before);
+    expect(reading, findsOneWidget);
+  });
 }

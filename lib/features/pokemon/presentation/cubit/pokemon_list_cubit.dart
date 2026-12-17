@@ -34,17 +34,60 @@ class PokemonListCubit extends Cubit<PokemonListState> {
   final Duration _minRefresh;
   bool _busy = false;
 
-  /// When the connection comes back, heals whatever the outage left behind:
-  /// a failed first page, a failed next page or data served from the cache.
   void _watchConnection(ConnectivityService connectivity) {
     _connection = connectivity.onlineChanges.listen((online) {
-      if (!online) return;
-      if (state.status == PokemonListStatus.failure) {
-        unawaited(retry());
-      } else if (state.isFromCache || state.loadMoreFailure != null) {
-        unawaited(refresh());
-      }
+      if (online) unawaited(_recover());
     });
+  }
+
+  /// When the connection comes back, repeats only what the outage broke and
+  /// never drops pages the user already loaded. Overlapping events are
+  /// ignored while a request is running.
+  Future<void> _recover() async {
+    if (_busy) return;
+    if (state.status == PokemonListStatus.failure) {
+      await retry();
+      return;
+    }
+    if (state.status != PokemonListStatus.success) return;
+
+    if (state.loadMoreFailure != null) {
+      final loaded = state.items.length;
+      await loadMore();
+      if (state.isFromCache && state.loadMoreFailure == null) {
+        await _revalidate(upTo: loaded);
+      }
+    } else if (state.refreshFailure != null) {
+      await refresh();
+    } else if (state.isFromCache) {
+      await _revalidate(upTo: state.items.length);
+    }
+  }
+
+  /// Requests again the first [upTo] items page by page and swaps them in
+  /// place, so the content and the scroll position stay. If any page still
+  /// comes from the cache or fails, nothing changes.
+  Future<void> _revalidate({required int upTo}) async {
+    if (_busy || upTo <= 0) return;
+    _busy = true;
+    final fresh = <PokemonSummary>[];
+    var complete = true;
+    for (var offset = 0; offset < upTo; offset += AppConfig.pageSize) {
+      final fetched = (await _getPage(
+        offset: offset,
+        limit: AppConfig.pageSize,
+      )).valueOrNull;
+      if (fetched == null || fetched.isFromCache) {
+        complete = false;
+        break;
+      }
+      fresh.addAll(fetched.data.items);
+    }
+    _busy = false;
+    if (!complete) return;
+    _emit(
+      state.copyWith(items: _merge(fresh, state.items), isFromCache: false),
+    );
   }
 
   /// Loads the first page. No-op once data was already requested.
@@ -64,7 +107,7 @@ class PokemonListCubit extends Cubit<PokemonListState> {
       return;
     }
     _busy = true;
-    _emit(state.copyWith(isRefreshing: true, loadMoreFailure: null));
+    _emit(state.copyWith(isRefreshing: true, refreshFailure: null));
     final stopwatch = Stopwatch()..start();
     final result = await _getPage(offset: 0, limit: AppConfig.pageSize);
     final remaining = _minRefresh - stopwatch.elapsed;
@@ -80,7 +123,7 @@ class PokemonListCubit extends Cubit<PokemonListState> {
         ),
       ),
       failure: (failure) =>
-          _emit(state.copyWith(isRefreshing: false, loadMoreFailure: failure)),
+          _emit(state.copyWith(isRefreshing: false, refreshFailure: failure)),
     );
   }
 
@@ -103,7 +146,9 @@ class PokemonListCubit extends Cubit<PokemonListState> {
           items: _merge(state.items, fetched.data.items),
           hasMore: fetched.data.hasMore,
           isLoadingMore: false,
-          isFromCache: fetched.isFromCache,
+          // Earlier pages served from the cache stay flagged until they are
+          // revalidated.
+          isFromCache: fetched.isFromCache || state.isFromCache,
         ),
       ),
       failure: (failure) =>

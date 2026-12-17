@@ -24,7 +24,12 @@ abstract class PokemonListState with _$PokemonListState {
     /// Set when the first page failed and there is nothing to show.
     Failure? failure,
 
-    /// Set when a later page (or a refresh) failed; items are preserved.
+    /// Set when a later page failed; items are preserved and the footer
+    /// offers to request that same page again.
     Failure? loadMoreFailure,
+
+    /// Set when refreshing the first page failed; items are preserved and a
+    /// notice offers to refresh again.
+    Failure? refreshFailure,
   }) = _PokemonListState;
 }

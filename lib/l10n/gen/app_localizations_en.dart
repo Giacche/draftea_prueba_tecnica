@@ -46,6 +46,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadMoreError => 'Could not load more Pokémon.';
 
   @override
+  String get refreshError => 'Could not refresh the list.';
+
+  @override
   String get detailHeight => 'Height';
 
   @override
@@ -80,7 +83,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get searchHint => 'Search by name or number';
+  String get searchHint => 'Search loaded Pokémon';
 
   @override
   String get clearSearch => 'Clear';

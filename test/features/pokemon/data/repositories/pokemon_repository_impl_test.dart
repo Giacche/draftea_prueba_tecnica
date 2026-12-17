@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pokedex_app/core/config/app_config.dart';
@@ -179,6 +182,35 @@ void main() {
 
       expect(result.failureOrNull, const UnknownFailure());
       verify(() => reporter.report(any(), any(), any())).called(1);
+    });
+  });
+
+  group('cache read budget', () {
+    test('gives up when the metadata read never finishes', () {
+      fakeAsync((async) {
+        when(
+          () => remote.fetchPage(
+            offset: any(named: 'offset'),
+            limit: any(named: 'limit'),
+          ),
+        ).thenThrow(const NetworkException());
+        when(() => local.getPage(offset: 0, limit: 20))
+            .thenAnswer((_) async => summaries(1, 20));
+        when(() => local.getTotalCount())
+            .thenAnswer((_) => Completer<int?>().future);
+
+        Object? failure;
+        unawaited(
+          repository
+              .getPage(offset: 0, limit: 20)
+              .then((r) => failure = r.failureOrNull),
+        );
+        async.elapse(const Duration(seconds: 2));
+        expect(failure, isNull, reason: 'still inside the limit');
+        async.elapse(const Duration(seconds: 2));
+
+        expect(failure, isA<NetworkFailure>());
+      });
     });
   });
 

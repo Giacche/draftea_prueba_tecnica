@@ -83,11 +83,13 @@ class PokemonRepositoryImpl implements PokemonRepository {
       return Failed(failureFromException(remoteError));
     }
     try {
-      final cached = await _local
-          .getPage(offset: offset, limit: limit)
-          .timeout(_cacheReadTimeout);
+      // One budget for the whole cache read, metadata included.
+      final (cached, total) = await (() async {
+        final items = await _local.getPage(offset: offset, limit: limit);
+        if (items.isEmpty) return (items, null);
+        return (items, await _local.getTotalCount());
+      })().timeout(_cacheReadTimeout);
       if (cached.isEmpty) return Failed(failureFromException(remoteError));
-      final total = await _local.getTotalCount();
       final hasMore = total != null && offset + cached.length < total;
       return Success(
         Fetched(

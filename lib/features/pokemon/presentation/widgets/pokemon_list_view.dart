@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/ui/widgets/empty_view.dart';
+import 'package:pokedex_app/core/ui/widgets/error_banner.dart';
 import 'package:pokedex_app/core/ui/widgets/error_view.dart';
 import 'package:pokedex_app/core/ui/widgets/offline_banner.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_cubit.dart';
@@ -39,7 +40,13 @@ class PokemonListView extends StatelessWidget {
             }
             return Column(
               children: [
-                if (state.isFromCache) OfflineBanner(onRetry: cubit.refresh),
+                if (state.refreshFailure != null)
+                  ErrorBanner(
+                    message: context.l10n.refreshError,
+                    onRetry: cubit.refresh,
+                  )
+                else if (state.isFromCache)
+                  OfflineBanner(onRetry: cubit.refresh),
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 250),
