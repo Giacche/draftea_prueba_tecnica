@@ -422,6 +422,129 @@ void main() {
       verify(() => getPage(offset: 0, limit: 20)).called(1);
     });
 
+    test('keeps 60 items after a failed refresh and a reconnection', () async {
+      await loadSixty();
+      stubPage(0, const Failed(NetworkFailure()));
+      await cubit.refresh();
+      expect(cubit.state.refreshFailure, isNotNull);
+      expect(cubit.state.items, hasLength(60));
+
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await reconnect();
+
+      expect(cubit.state.items.map((e) => e.id), [
+        for (var i = 1; i <= 60; i++) i,
+      ]);
+      expect(cubit.state.refreshFailure, isNull);
+      verify(() => getPage(offset: 0, limit: 20)).called(3);
+      verify(() => getPage(offset: 20, limit: 20)).called(2);
+      verify(() => getPage(offset: 40, limit: 20)).called(2);
+    });
+
+    test('replaces a shifted window and drops the id that left', () async {
+      stubPage(
+        0,
+        ok(pageOf(summaries(1, 20), hasMore: false), fromCache: true),
+      );
+      await cubit.load();
+      expect(cubit.state.hasMore, isFalse);
+
+      stubPage(0, ok(pageOf(summaries(2, 20))));
+      await reconnect();
+
+      expect(cubit.state.items.map((e) => e.id), [
+        for (var i = 2; i <= 21; i++) i,
+      ]);
+      expect(cubit.state.hasMore, isTrue);
+
+      stubPage(20, ok(pageOf(summaries(22, 20))));
+      await cubit.loadMore();
+      verify(() => getPage(offset: 20, limit: 20)).called(1);
+      expect(cubit.state.items, hasLength(40));
+    });
+
+    test('publishes nothing when a later window fails', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+      stubPage(20, ok(pageOf(summaries(21, 20)), fromCache: true));
+      await cubit.load();
+      await cubit.loadMore();
+
+      stubPage(0, ok(pageOf(summaries(2, 20))));
+      stubPage(20, const Failed(NetworkFailure()));
+      await reconnect();
+
+      expect(cubit.state.isFromCache, isTrue);
+      expect(cubit.state.items.map((e) => e.id), [
+        for (var i = 1; i <= 40; i++) i,
+      ]);
+
+      stubPage(20, ok(pageOf(summaries(22, 20))));
+      await reconnect();
+      expect(cubit.state.isFromCache, isFalse);
+      expect(cubit.state.items.first.id, 2);
+    });
+
+    test('keeps a page recovered before revalidating the older ones', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+      stubPage(20, ok(pageOf(summaries(21, 20)), fromCache: true));
+      stubPage(40, ok(pageOf(summaries(41, 20)), fromCache: true));
+      await cubit.load();
+      await cubit.loadMore();
+      await cubit.loadMore();
+      stubPage(60, const Failed(NetworkFailure()));
+      await cubit.loadMore();
+
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      stubPage(20, ok(pageOf(summaries(21, 20))));
+      stubPage(40, ok(pageOf(summaries(41, 20))));
+      stubPage(60, ok(pageOf(summaries(61, 20), hasMore: false)));
+      await reconnect();
+
+      expect(cubit.state.items, hasLength(80));
+      expect(cubit.state.hasMore, isFalse);
+      expect(cubit.state.isFromCache, isFalse);
+      expect(cubit.state.loadMoreFailure, isNull);
+    });
+
+    test(
+      'drops the stale tail when the catalog ends inside the range',
+      () async {
+        stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+        stubPage(20, ok(pageOf(summaries(21, 20)), fromCache: true));
+        await cubit.load();
+        await cubit.loadMore();
+
+        stubPage(0, ok(pageOf(summaries(1, 5), hasMore: false)));
+        await reconnect();
+
+        expect(cubit.state.items, hasLength(5));
+        expect(cubit.state.hasMore, isFalse);
+        verifyNever(() => getPage(offset: 40, limit: 20));
+        verify(() => getPage(offset: 20, limit: 20)).called(1);
+      },
+    );
+
+    test('each error is cleared only once its own retry succeeds', () async {
+      await loadSixty();
+      stubPage(0, const Failed(NetworkFailure()));
+      await cubit.refresh();
+      stubPage(60, const Failed(NetworkFailure()));
+      await cubit.loadMore();
+      expect(cubit.state.refreshFailure, isNotNull);
+      expect(cubit.state.loadMoreFailure, isNotNull);
+
+      stubPage(60, ok(pageOf(summaries(61, 20))));
+      await reconnect();
+      expect(cubit.state.loadMoreFailure, isNull);
+      expect(cubit.state.refreshFailure, isNotNull);
+      expect(cubit.state.items, hasLength(80));
+
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await reconnect();
+      expect(cubit.state.refreshFailure, isNull);
+      expect(cubit.state.items, hasLength(80));
+    });
+
     test('ignores the connection being lost', () async {
       stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
       await cubit.load();

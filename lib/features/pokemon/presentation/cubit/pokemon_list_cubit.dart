@@ -51,28 +51,31 @@ class PokemonListCubit extends Cubit<PokemonListState> {
     }
     if (state.status != PokemonListStatus.success) return;
 
+    final loaded = state.items.length;
     if (state.loadMoreFailure != null) {
-      final loaded = state.items.length;
       await loadMore();
-      if (state.isFromCache && state.loadMoreFailure == null) {
-        await _revalidate(upTo: loaded);
-      }
-    } else if (state.refreshFailure != null) {
-      await refresh();
-    } else if (state.isFromCache) {
-      await _revalidate(upTo: state.items.length);
+      if (state.loadMoreFailure != null) return;
+    }
+    if (state.refreshFailure != null || state.isFromCache) {
+      await _revalidate(upTo: loaded);
     }
   }
 
-  /// Requests again the first [upTo] items page by page and swaps them in
-  /// place, so the content and the scroll position stay. If any page still
-  /// comes from the cache or fails, nothing changes.
+  /// Requests again the first [upTo] items page by page and swaps that range
+  /// in place, so the content and the scroll position stay. Items past the
+  /// range are kept. If any page fails or still comes from the cache, nothing
+  /// changes.
   Future<void> _revalidate({required int upTo}) async {
     if (_busy || upTo <= 0) return;
     _busy = true;
     final fresh = <PokemonSummary>[];
+    var hasMore = true;
     var complete = true;
-    for (var offset = 0; offset < upTo; offset += AppConfig.pageSize) {
+    for (
+      var offset = 0;
+      offset < upTo && hasMore;
+      offset += AppConfig.pageSize
+    ) {
       final fetched = (await _getPage(
         offset: offset,
         limit: AppConfig.pageSize,
@@ -82,11 +85,23 @@ class PokemonListCubit extends Cubit<PokemonListState> {
         break;
       }
       fresh.addAll(fetched.data.items);
+      hasMore = fetched.data.hasMore;
     }
     _busy = false;
     if (!complete) return;
+
+    // When the server ends the catalog inside the range the old tail is stale.
+    final items = hasMore
+        ? _merge(fresh, state.items.skip(upTo).toList())
+        : fresh;
     _emit(
-      state.copyWith(items: _merge(fresh, state.items), isFromCache: false),
+      state.copyWith(
+        items: items,
+        hasMore: hasMore && (items.length == fresh.length || state.hasMore),
+        isFromCache: false,
+        isRefreshing: false,
+        refreshFailure: null,
+      ),
     );
   }
 
