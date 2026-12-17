@@ -1,27 +1,51 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pokedex_app/core/config/app_config.dart';
+import 'package:pokedex_app/core/network/connectivity_service.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
 import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_page.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_list_state.dart';
 
 @lazySingleton
 class PokemonListCubit extends Cubit<PokemonListState> {
-  new(this._getPage)
+  new(this._getPage, ConnectivityService connectivity)
     : _minRefresh = AppConfig.minRefreshDuration,
-      super(const PokemonListState());
+      super(const PokemonListState()) {
+    _watchConnection(connectivity);
+  }
 
   @visibleForTesting
-  new withMinRefresh(this._getPage, this._minRefresh)
-    : super(const PokemonListState());
+  new withMinRefresh(
+    this._getPage,
+    ConnectivityService connectivity,
+    this._minRefresh,
+  ) : super(const PokemonListState()) {
+    _watchConnection(connectivity);
+  }
 
   final GetPokemonPage _getPage;
+  StreamSubscription<bool>? _connection;
 
   /// A refresh keeps its loading state at least this long, otherwise a fast
   /// response makes the skeleton flash for a couple of frames.
   final Duration _minRefresh;
   bool _busy = false;
+
+  /// When the connection comes back, heals whatever the outage left behind:
+  /// a failed first page, a failed next page or data served from the cache.
+  void _watchConnection(ConnectivityService connectivity) {
+    _connection = connectivity.onlineChanges.listen((online) {
+      if (!online) return;
+      if (state.status == PokemonListStatus.failure) {
+        unawaited(retry());
+      } else if (state.isFromCache || state.loadMoreFailure != null) {
+        unawaited(refresh());
+      }
+    });
+  }
 
   /// Loads the first page. No-op once data was already requested.
   Future<void> load() async {
@@ -120,5 +144,11 @@ class PokemonListCubit extends Cubit<PokemonListState> {
 
   void _emit(PokemonListState next) {
     if (!isClosed) emit(next);
+  }
+
+  @override
+  Future<void> close() async {
+    await _connection?.cancel();
+    await super.close();
   }
 }

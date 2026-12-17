@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pokedex_app/core/error/failures.dart';
 import 'package:pokedex_app/core/error/result.dart';
+import 'package:pokedex_app/core/network/connectivity_service.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/fetched.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_page.dart';
 import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_page.dart';
@@ -14,8 +15,16 @@ import '../../../../helpers/pokemon_mocks.dart';
 
 class _MockGetPokemonPage extends Mock implements GetPokemonPage;
 
+class _FakeConnectivity implements ConnectivityService {
+  final controller = StreamController<bool>.broadcast();
+
+  @override
+  Stream<bool> get onlineChanges => controller.stream;
+}
+
 void main() {
   late _MockGetPokemonPage getPage;
+  late _FakeConnectivity connectivity;
   late PokemonListCubit cubit;
 
   Result<Fetched<PokemonPage>> ok(PokemonPage page, {bool fromCache = false}) =>
@@ -28,7 +37,12 @@ void main() {
 
   setUp(() {
     getPage = _MockGetPokemonPage();
-    cubit = PokemonListCubit.withMinRefresh(getPage, Duration.zero);
+    connectivity = _FakeConnectivity();
+    cubit = PokemonListCubit.withMinRefresh(
+      getPage,
+      connectivity,
+      Duration.zero,
+    );
   });
 
   tearDown(() => cubit.close());
@@ -197,6 +211,7 @@ void main() {
     test('keeps the refreshing state for the minimum duration', () async {
       cubit = PokemonListCubit.withMinRefresh(
         getPage,
+        connectivity,
         const Duration(milliseconds: 200),
       );
       stubPage(0, ok(pageOf(summaries(1, 20))));
@@ -245,5 +260,55 @@ void main() {
     await cubit.close();
 
     await expectLater(future, completes);
+  });
+
+  group('connection restored', () {
+    Future<void> reconnect() async {
+      connectivity.controller.add(true);
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+    }
+
+    test('retries a failed first page', () async {
+      stubPage(0, const Failed(NetworkFailure()));
+      await cubit.load();
+      expect(cubit.state.status, PokemonListStatus.failure);
+
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await reconnect();
+
+      expect(cubit.state.status, PokemonListStatus.success);
+      expect(cubit.state.items, hasLength(20));
+    });
+
+    test('refreshes data that was served from the cache', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+      await cubit.load();
+      expect(cubit.state.isFromCache, isTrue);
+
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await reconnect();
+
+      expect(cubit.state.isFromCache, isFalse);
+    });
+
+    test('does nothing when the data is already fresh', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20))));
+      await cubit.load();
+
+      await reconnect();
+
+      verify(() => getPage(offset: 0, limit: 20)).called(1);
+    });
+
+    test('ignores the connection being lost', () async {
+      stubPage(0, ok(pageOf(summaries(1, 20)), fromCache: true));
+      await cubit.load();
+
+      connectivity.controller.add(false);
+      await Future<void>.delayed(Duration.zero);
+
+      verify(() => getPage(offset: 0, limit: 20)).called(1);
+    });
   });
 }

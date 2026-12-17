@@ -14,6 +14,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:pokedex_app/core/database/app_database.dart' as _i733;
 import 'package:pokedex_app/core/di/injection.dart' as _i745;
+import 'package:pokedex_app/core/network/connectivity_service.dart' as _i898;
 import 'package:pokedex_app/core/observability/error_reporter.dart' as _i517;
 import 'package:pokedex_app/features/pokemon/data/datasources/favorites_local_data_source.dart'
     as _i243;
@@ -82,6 +83,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i733.AppDatabase>(() => coreModule.database);
     gh.lazySingleton<_i517.ErrorReporter>(
       () => _i517.DeveloperLogErrorReporter(),
+    );
+    gh.lazySingleton<_i898.ConnectivityService>(
+      () => _i898.ConnectivityPlusService(),
     );
     gh.lazySingleton<_i775.PokemonRemoteDataSource>(
       () => _i775.PokemonRemoteDataSourceImpl(gh<_i361.Dio>()),
@@ -159,11 +163,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i374.GetPokemonPage>(
       () => _i374.GetPokemonPage(gh<_i214.PokemonRepository>()),
     );
-    gh.lazySingleton<_i573.PokemonListCubit>(
-      () => _i573.PokemonListCubit(gh<_i374.GetPokemonPage>()),
-    );
     gh.factory<_i825.PokemonSpeciesCubit>(
       () => _i825.PokemonSpeciesCubit(gh<_i322.GetPokemonSpecies>()),
+    );
+    gh.lazySingleton<_i573.PokemonListCubit>(
+      () => _i573.PokemonListCubit(
+        gh<_i374.GetPokemonPage>(),
+        gh<_i898.ConnectivityService>(),
+      ),
     );
     gh.lazySingleton<_i734.PokemonSearchCubit>(
       () => _i734.PokemonSearchCubit(
