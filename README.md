@@ -91,6 +91,12 @@ Tomadas en un emulador Android (Pixel 10 Pro).
 
 <img src="docs/screenshots/android-landscape-light.png" width="640" alt="Listado en horizontal" />
 
+**Web** — en pantallas anchas (≥ 1024 px) el layout pasa a master-detail y la URL queda sincronizada con el Pokémon elegido; en tablet la grilla suma columnas:
+
+<img src="docs/screenshots/web-desktop-detail.png" width="720" alt="Master-detail en escritorio" />
+
+<img src="docs/screenshots/web-tablet-list.png" width="360" alt="Listado en tablet" />
+
 ---
 
 ## 🚀 Cómo correr
