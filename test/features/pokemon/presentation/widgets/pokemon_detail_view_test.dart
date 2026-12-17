@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/core/error/failures.dart';
+import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_detail.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_cubit.dart';
 import 'package:pokedex_app/features/pokemon/presentation/cubit/pokemon_detail_state.dart';
 import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_detail_skeleton.dart';
@@ -96,6 +97,30 @@ void main() {
         expect(find.text('Pikachu'), findsOneWidget);
       });
     }
+
+    testWidgets(
+      'a short landscape phone scrolls the hero instead of overflowing',
+      (tester) async {
+        await pump(
+          tester,
+          const PokemonDetailState.success(
+            detail: PokemonDetail(
+              id: 757,
+              name: 'crabominable-extra-long',
+              imageUrl: 'https://img.test/757.png',
+              heightDm: 17,
+              weightHg: 1800,
+              types: ['fighting', 'ice', 'water'],
+              stats: [PokemonStat(name: 'hp', value: 97)],
+              abilities: ['hyper-cutter'],
+            ),
+          ),
+          size: const Size(700, 300),
+        );
+
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('puts the image beside the data when there is room', (
       tester,

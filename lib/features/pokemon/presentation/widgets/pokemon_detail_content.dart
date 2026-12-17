@@ -114,6 +114,9 @@ class _Hero extends StatelessWidget {
     this.topInset = 0,
   });
 
+  /// The side panel never squeezes the image below this height; it scrolls.
+  static const _minImageHeight = 180.0;
+
   final PokemonDetail detail;
   final Color color;
   final bool compact;
@@ -159,6 +162,75 @@ class _Hero extends StatelessWidget {
       ],
     );
 
+    final topBar = Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.sm,
+        0,
+      ),
+      child: Row(
+        children: [
+          if (onBack != null) BackButton(color: onColor, onPressed: onBack),
+          const Spacer(),
+          FavoriteButton(pokemon: detail.summary, color: onColor, size: 28),
+        ],
+      ),
+    );
+
+    final content = compact
+        ? Column(
+            children: [
+              SizedBox(height: topInset),
+              topBar,
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  children: [
+                    Align(alignment: Alignment.centerLeft, child: header),
+                    const SizedBox(height: AppSpacing.md),
+                    SizedBox(height: 240, child: image),
+                  ],
+                ),
+              ),
+            ],
+          )
+        // On short landscape screens the header and the image do not fit:
+        // the panel scrolls instead of overflowing.
+        : CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    topBar,
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: header,
+                    ),
+                    Expanded(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minHeight: _minImageHeight,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.lg,
+                            0,
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                          ),
+                          child: Center(child: image),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+
     return Container(
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
@@ -183,62 +255,11 @@ class _Hero extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.16),
             ),
           ),
-          Column(
-            children: [
-              if (compact) SizedBox(height: topInset),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.sm,
-                  AppSpacing.sm,
-                  AppSpacing.sm,
-                  0,
-                ),
-                child: Row(
-                  children: [
-                    if (onBack != null)
-                      BackButton(color: onColor, onPressed: onBack),
-                    const Spacer(),
-                    FavoriteButton(
-                      pokemon: detail.summary,
-                      color: onColor,
-                      size: 28,
-                    ),
-                  ],
-                ),
-              ),
-              _padded(
-                compact: compact,
-                child: compact
-                    ? Column(
-                        children: [
-                          Align(alignment: Alignment.centerLeft, child: header),
-                          const SizedBox(height: AppSpacing.md),
-                          SizedBox(height: 240, child: image),
-                        ],
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          header,
-                          const SizedBox(height: AppSpacing.md),
-                          Expanded(child: Center(child: image)),
-                        ],
-                      ),
-              ),
-            ],
-          ),
+          if (compact) content else Positioned.fill(child: content),
         ],
       ),
     );
   }
-}
-
-Widget _padded({required bool compact, required Widget child}) {
-  final padded = Padding(
-    padding: const EdgeInsets.all(AppSpacing.lg),
-    child: child,
-  );
-  return compact ? padded : Expanded(child: padded);
 }
 
 class _Body extends StatelessWidget {
