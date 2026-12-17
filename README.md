@@ -49,7 +49,7 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 
 | Área | Qué hace |
 |---|---|
-| 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y botón «Cargar más» en desktop |
+| 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y precarga de la página siguiente antes de llegar al final |
 | 🔍 **Búsqueda** | Por nombre o número, sobre los Pokémon ya descargados (se leen de SQLite, sin red), instantánea y offline; espera 500 ms de pausa al escribir |
 | 🏷️ **Filtros** | Por tipo o por favoritos (mutuamente excluyentes), combinables con el texto de búsqueda |
 | ❤️ **Favoritos** | Persistidos en SQLite, con corazón en cards y detalle |
@@ -456,7 +456,7 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
   - Expanded: **master-detail** (lista a la izquierda, detalle a la derecha).
 - Landscape: el detalle pasa a imagen al costado de los datos cuando hay ancho.
 - Navegación con **URLs reales** (`usePathUrlStrategy`), deep link a `/pokemon/25`, botón atrás del navegador/sistema que vuelve al listado.
-- Interacción tipo desktop: cursor y hover en cards (`InkWell`), foco y teclado, arrastre con mouse/trackpad (`ScrollBehavior`), botón «Cargar más» visible además del scroll infinito, ancho máximo del contenido del detalle.
+- Interacción tipo desktop: cursor y hover en cards (`InkWell`), foco y teclado, arrastre con mouse/trackpad (`ScrollBehavior`), botón «Cargar más» de respaldo en el pie del grid (el scroll infinito precarga antes de que se vea), ancho máximo del contenido del detalle.
 - Performance: miniaturas decodificadas a tamaño chico (`memCacheWidth`), `SliverGrid.builder`, skeletons en vez de spinners.
 
 **Limitaciones y mitigación**
