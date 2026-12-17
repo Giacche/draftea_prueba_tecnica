@@ -7,7 +7,7 @@
 ![Flutter](https://img.shields.io/badge/Flutter-3.50.3-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white)
 ![State](https://img.shields.io/badge/estado-Cubit-5C6BC0)
-![DB](https://img.shields.io/badge/offline-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white)
+![DB](<https://img.shields.io/badge/offline-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white>)
 ![Tests](https://img.shields.io/badge/tests-192%20passing-2E7D32)
 ![Lint](https://img.shields.io/badge/lint-very__good__analysis-1E88E5)
 
@@ -34,7 +34,6 @@
 10. [Calidad, tests y CI](#-calidad-tests-y-ci)
 11. [Cómo usé IA](#-cómo-usé-ia-en-esta-prueba)
 12. [Preguntas de la prueba (1–9)](#preguntas)
-13. [Créditos](#-créditos)
 
 ---
 
@@ -58,20 +57,20 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 >
 > Lo agregado no desplazó lo pedido: cada extra tiene tests, respeta las mismas reglas de capas y sus trade-offs están razonados en las [preguntas](#preguntas) (por ejemplo, por qué la búsqueda solo cubre lo ya descargado).
 
-| Área | Qué hace |
-|---|---|
-| 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y precarga de la página siguiente antes de llegar al final |
-| 🔍 **Búsqueda** | Por nombre o número, sobre los Pokémon ya descargados (se leen de SQLite, sin red), instantánea y offline; espera 500 ms de pausa al escribir |
-| 🏷️ **Filtros** | Por tipo o por favoritos (mutuamente excluyentes), combinables con el texto de búsqueda |
-| ❤️ **Favoritos** | Persistidos en SQLite, con corazón en cards y detalle |
-| 🧬 **Detalle** | Arte oficial, tipos, altura, peso, habilidades, stats base con total, descripción de la Pokédex, categoría y hábitat |
-| 🔗 **Evoluciones** | Cadena evolutiva navegable (lineal o en abanico para casos como Eevee) con el nivel o condición de cada paso |
-| 📶 **Offline** | Lo ya visto se guarda en Drift y se sirve sin red con un aviso; al volver la conexión el listado se recupera solo sin perder las páginas cargadas; nunca se tapa un 404 con caché |
-| 🎨 **Color dinámico** | Las cards se tiñen con la paleta del arte de cada Pokémon; el detalle usa un degradé por tipo |
-| 🌗 **Tema** | Claro, oscuro o del sistema, con selector en la barra y preferencia persistida |
-| 🌍 **Idiomas** | Español e inglés con `gen-l10n` |
-| 🖥️ **Responsive** | 3 layouts por ancho (compact / medium / expanded con master-detail) y landscape sin overflow |
-| 🌐 **Web** | URLs reales (`/`, `/pokemon/25`), deep link, hover, teclado y arrastre con mouse |
+| Área                  | Qué hace                                                                                                                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📜 **Listado**        | Scroll infinito de a 20, skeletons, estados _loading / error / empty_, pull-to-refresh y precarga de la página siguiente antes de llegar al final                                 |
+| 🔍 **Búsqueda**       | Por nombre o número, sobre los Pokémon ya descargados (se leen de SQLite, sin red), instantánea y offline; espera 500 ms de pausa al escribir                                     |
+| 🏷️ **Filtros**        | Por tipo o por favoritos (mutuamente excluyentes), combinables con el texto de búsqueda                                                                                           |
+| ❤️ **Favoritos**      | Persistidos en SQLite, con corazón en cards y detalle                                                                                                                             |
+| 🧬 **Detalle**        | Arte oficial, tipos, altura, peso, habilidades, stats base con total, descripción de la Pokédex, categoría y hábitat                                                              |
+| 🔗 **Evoluciones**    | Cadena evolutiva navegable (lineal o en abanico para casos como Eevee) con el nivel o condición de cada paso                                                                      |
+| 📶 **Offline**        | Lo ya visto se guarda en Drift y se sirve sin red con un aviso; al volver la conexión el listado se recupera solo sin perder las páginas cargadas; nunca se tapa un 404 con caché |
+| 🎨 **Color dinámico** | Las cards se tiñen con la paleta del arte de cada Pokémon; el detalle usa un degradé por tipo                                                                                     |
+| 🌗 **Tema**           | Claro, oscuro o del sistema, con selector en la barra y preferencia persistida                                                                                                    |
+| 🌍 **Idiomas**        | Español e inglés con `gen-l10n`                                                                                                                                                   |
+| 🖥️ **Responsive**     | 3 layouts por ancho (compact / medium / expanded con master-detail) y landscape sin overflow                                                                                      |
+| 🌐 **Web**            | URLs reales (`/`, `/pokemon/25`), deep link, hover, teclado y arrastre con mouse                                                                                                  |
 
 ---
 
@@ -79,12 +78,12 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 
 Tomadas en un emulador Android (Pixel 10 Pro).
 
-| Listado · claro | Listado · oscuro | Búsqueda · oscuro |
-|:---:|:---:|:---:|
+|                          Listado · claro                          |                         Listado · oscuro                         |                         Búsqueda · oscuro                          |
+| :---------------------------------------------------------------: | :--------------------------------------------------------------: | :----------------------------------------------------------------: |
 | <img src="docs/screenshots/android-list-light.png" width="240" /> | <img src="docs/screenshots/android-list-dark.png" width="240" /> | <img src="docs/screenshots/android-search-dark.png" width="240" /> |
 
-| Detalle · claro | Detalle · oscuro | Stats y evolución |
-|:---:|:---:|:---:|
+|                           Detalle · claro                           |                          Detalle · oscuro                          |                               Stats y evolución                               |
+| :-----------------------------------------------------------------: | :----------------------------------------------------------------: | :---------------------------------------------------------------------------: |
 | <img src="docs/screenshots/android-detail-light.png" width="240" /> | <img src="docs/screenshots/android-detail-dark.png" width="240" /> | <img src="docs/screenshots/android-detail-evolution-light.png" width="240" /> |
 
 **Landscape** — el grid recalcula columnas y la búsqueda ocupa todo el ancho:
@@ -119,15 +118,15 @@ flutter build apk --release       # APK
 
 El código generado (`*.g.dart`, `*.freezed.dart`, `injection.config.dart`, l10n) **está versionado**, así que se puede correr directo. Para regenerarlo:
 
-| Comando | Qué hace |
-|---|---|
-| `make get` | `flutter pub get` |
-| `make gen` | `build_runner` + `gen-l10n` |
-| `make analyze` | `flutter analyze` |
-| `make format` | `dart format` sobre `lib` y `test` |
-| `make test` | `flutter test --coverage` |
-| `make web` | `flutter run -d chrome` |
-| `make clean` | limpia y vuelve a bajar dependencias |
+| Comando        | Qué hace                             |
+| -------------- | ------------------------------------ |
+| `make get`     | `flutter pub get`                    |
+| `make gen`     | `build_runner` + `gen-l10n`          |
+| `make analyze` | `flutter analyze`                    |
+| `make format`  | `dart format` sobre `lib` y `test`   |
+| `make test`    | `flutter test --coverage`            |
+| `make web`     | `flutter run -d chrome`              |
+| `make clean`   | limpia y vuelve a bajar dependencias |
 
 Con fvm, pasar los ejecutables: `make gen FLUTTER="fvm flutter" DART="fvm dart"`.
 
@@ -135,13 +134,13 @@ Con fvm, pasar los ejecutables: `make gen FLUTTER="fvm flutter" DART="fvm dart"`
 
 Todas son opcionales y tienen valor por defecto:
 
-| Variable | Default | Para qué |
-|---|---|---|
-| `API_BASE_URL` | `https://pokeapi.co/api/v2` | Apuntar a otra instancia o a un host inalcanzable para probar offline |
-| `SPRITE_BASE_URL` | CDN de sprites de PokéAPI | Cambiar el origen de las imágenes |
-| `CONNECT_TIMEOUT` | `10` (s) | Timeout de conexión |
-| `RECEIVE_TIMEOUT` | `10` (s) | Timeout de respuesta |
-| `LOG_HTTP_BODY` | `true` | Loguea el cuerpo de las respuestas en debug; `false` lo silencia |
+| Variable          | Default                     | Para qué                                                              |
+| ----------------- | --------------------------- | --------------------------------------------------------------------- |
+| `API_BASE_URL`    | `https://pokeapi.co/api/v2` | Apuntar a otra instancia o a un host inalcanzable para probar offline |
+| `SPRITE_BASE_URL` | CDN de sprites de PokéAPI   | Cambiar el origen de las imágenes                                     |
+| `CONNECT_TIMEOUT` | `10` (s)                    | Timeout de conexión                                                   |
+| `RECEIVE_TIMEOUT` | `10` (s)                    | Timeout de respuesta                                                  |
+| `LOG_HTTP_BODY`   | `true`                      | Loguea el cuerpo de las respuestas en debug; `false` lo silencia      |
 
 Ejemplo para probar el modo sin conexión en Chrome:
 
@@ -152,7 +151,7 @@ flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:1/api/v2
 ### Probar offline
 
 1. Abrir la app con red y recorrer 2–3 páginas del listado y algunos detalles.
-2. Cortar la red (modo avión, o *Offline* en las DevTools de Chrome) y reiniciar.
+2. Cortar la red (modo avión, o _Offline_ en las DevTools de Chrome) y reiniciar.
 3. El listado y los detalles ya visitados aparecen con el aviso «datos guardados»; un detalle nunca visitado muestra un error con reintento.
 
 ### Íconos y splash
@@ -340,11 +339,11 @@ Detalles que evitan bugs clásicos:
 
 ## 🎨 UI, responsive y tema
 
-| Breakpoint | Ancho | Layout |
-|---|---|---|
-| **Compact** | < 600 | Grid de 2 columnas; el detalle es una pantalla aparte |
-| **Medium** | 600 – 1024 | Más columnas (`maxCrossAxisExtent`), landscape se adapta solo |
-| **Expanded** | ≥ 1024 | **Master-detail**: lista a la izquierda, detalle a la derecha, URL sincronizada |
+| Breakpoint   | Ancho      | Layout                                                                          |
+| ------------ | ---------- | ------------------------------------------------------------------------------- |
+| **Compact**  | < 600      | Grid de 2 columnas; el detalle es una pantalla aparte                           |
+| **Medium**   | 600 – 1024 | Más columnas (`maxCrossAxisExtent`), landscape se adapta solo                   |
+| **Expanded** | ≥ 1024     | **Master-detail**: lista a la izquierda, detalle a la derecha, URL sincronizada |
 
 - El layout se decide con `LayoutBuilder` (ancho disponible), no con la plataforma. Una sola `PokedexPage` sirve `/` y `/pokemon/:id`.
 - En el detalle, el panel hero pasa a scroll en pantallas bajas para evitar overflow en landscape.
@@ -356,41 +355,41 @@ Detalles que evitan bugs clásicos:
 
 ## 🧰 Stack y decisiones
 
-| Necesidad | Elección | Por qué |
-|---|---|---|
-| Estado | `flutter_bloc` (Cubit) | Pedido por la prueba; el Cubit cumple el rol de ViewModel sin la ceremonia de eventos |
-| Persistencia | `drift` + `drift_flutter` | SQL tipado, rangos por posición y wasm en web con la misma API |
-| HTTP | `dio` | Timeouts, interceptors y adapter reemplazable en tests |
-| Red | `connectivity_plus` | Aviso de que volvió la conexión para recargar solo |
-| DI | `get_it` + `injectable` | Inyección contra interfaces sin boilerplate manual |
-| Modelos | `freezed` + `json_serializable` | Estados y DTOs inmutables, uniones exhaustivas |
-| Navegación | `go_router` | URLs profundas en web |
-| Imágenes | `cached_network_image` | Caché en disco en mobile y placeholder/fallback |
-| Lint | `very_good_analysis` | Reglas estrictas y consistentes |
-| Tests | `flutter_test` + `mocktail` | Mocks sin codegen |
-| i18n | `gen-l10n` (ARB en/es) | Sin strings hardcodeadas |
+| Necesidad    | Elección                        | Por qué                                                                               |
+| ------------ | ------------------------------- | ------------------------------------------------------------------------------------- |
+| Estado       | `flutter_bloc` (Cubit)          | Pedido por la prueba; el Cubit cumple el rol de ViewModel sin la ceremonia de eventos |
+| Persistencia | `drift` + `drift_flutter`       | SQL tipado, rangos por posición y wasm en web con la misma API                        |
+| HTTP         | `dio`                           | Timeouts, interceptors y adapter reemplazable en tests                                |
+| Red          | `connectivity_plus`             | Aviso de que volvió la conexión para recargar solo                                    |
+| DI           | `get_it` + `injectable`         | Inyección contra interfaces sin boilerplate manual                                    |
+| Modelos      | `freezed` + `json_serializable` | Estados y DTOs inmutables, uniones exhaustivas                                        |
+| Navegación   | `go_router`                     | URLs profundas en web                                                                 |
+| Imágenes     | `cached_network_image`          | Caché en disco en mobile y placeholder/fallback                                       |
+| Lint         | `very_good_analysis`            | Reglas estrictas y consistentes                                                       |
+| Tests        | `flutter_test` + `mocktail`     | Mocks sin codegen                                                                     |
+| i18n         | `gen-l10n` (ARB en/es)          | Sin strings hardcodeadas                                                              |
 
 ### Decisiones clave
 
-| Decisión | Alternativa descartada | Motivo |
-|---|---|---|
-| Búsqueda sobre lo ya descargado, con debounce de 500 ms | Descargar el catálogo completo o buscar contra la API | PokéAPI no tiene búsqueda; así no hay requests extra, es instantánea y funciona offline. A cambio, solo encuentra lo ya cargado |
-| El resultado del request manda; `connectivity_plus` solo avisa | Decidir el estado offline con el plugin | El plugin dice que hay red, no que la API responde; se usa solo para recuperarse al volver la conexión |
-| Master-detail por ancho en una sola página | Router con shells anidados | Menos acoplamiento y el mismo árbol para todos los tamaños |
-| `PokemonSummary` y `PokemonDetail` separados | Una entidad con campos nulos | Evita `!` y estados imposibles |
-| Favoritos y tipo como filtros excluyentes | Combinarlos | Un único criterio visible a la vez, más fácil de entender |
+| Decisión                                                       | Alternativa descartada                                | Motivo                                                                                                                          |
+| -------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Búsqueda sobre lo ya descargado, con debounce de 500 ms        | Descargar el catálogo completo o buscar contra la API | PokéAPI no tiene búsqueda; así no hay requests extra, es instantánea y funciona offline. A cambio, solo encuentra lo ya cargado |
+| El resultado del request manda; `connectivity_plus` solo avisa | Decidir el estado offline con el plugin               | El plugin dice que hay red, no que la API responde; se usa solo para recuperarse al volver la conexión                          |
+| Master-detail por ancho en una sola página                     | Router con shells anidados                            | Menos acoplamiento y el mismo árbol para todos los tamaños                                                                      |
+| `PokemonSummary` y `PokemonDetail` separados                   | Una entidad con campos nulos                          | Evita `!` y estados imposibles                                                                                                  |
+| Favoritos y tipo como filtros excluyentes                      | Combinarlos                                           | Un único criterio visible a la vez, más fácil de entender                                                                       |
 
 ---
 
 ## 🌐 Endpoints de PokéAPI
 
-| Endpoint | Uso |
-|---|---|
-| `GET /pokemon?limit&offset` | Páginas del listado |
-| `GET /pokemon/{id}/` | Detalle: tipos, stats, habilidades, medidas |
-| `GET /pokemon-species/{id}/` | Descripción, categoría, hábitat y referencia a la cadena evolutiva |
-| `GET /evolution-chain/{id}/` | Cadena evolutiva y condiciones |
-| `GET /type/{name}/` | Ids de cada tipo para el filtro, que se cruzan con lo ya descargado (un request chico por tipo, la primera vez) |
+| Endpoint                     | Uso                                                                                                             |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `GET /pokemon?limit&offset`  | Páginas del listado                                                                                             |
+| `GET /pokemon/{id}/`         | Detalle: tipos, stats, habilidades, medidas                                                                     |
+| `GET /pokemon-species/{id}/` | Descripción, categoría, hábitat y referencia a la cadena evolutiva                                              |
+| `GET /evolution-chain/{id}/` | Cadena evolutiva y condiciones                                                                                  |
+| `GET /type/{name}/`          | Ids de cada tipo para el filtro, que se cruzan con lo ya descargado (un request chico por tipo, la primera vez) |
 
 La lista no trae imágenes: se arma la URL del arte oficial desde el `id`, sin requests extra.
 
@@ -429,13 +428,13 @@ flowchart LR
 
 ### Qué hice yo y qué hizo el agente
 
-| Etapa | Qué se hizo |
-|---|---|
-| **Contexto** | Escribí (con el agente) el plan y las reglas antes de programar: arquitectura, convenciones, idioma de código y commits, y qué no hacer. Así el agente parte de las mismas convenciones que tendría una persona nueva en el equipo |
-| **Implementación** | El agente implementó fase por fase, con tests en la misma entrega que el código y checkboxes del plan marcados al cerrar cada fase |
-| **Verificación** | Cada cambio pasó por `flutter analyze`, los tests y los builds de web, Android e iOS, y por pruebas en emulador. No se dio por terminado nada solo porque «compilaba» |
-| **Decisiones de producto** | Las tomé yo mirando la app corriendo: filtros de tipo y favoritos excluyentes, búsqueda solo sobre lo ya descargado con debounce, selector de tema, scroll infinito sin botón «Cargar más» |
-| **Detección de bugs** | La encontré yo con capturas y logs: botón de volver flotando, imágenes que se movían al cargar, overflow en landscape, barra de búsqueda corta en pantallas anchas. Cada uno quedó con un test de regresión |
+| Etapa                      | Qué se hizo                                                                                                                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Contexto**               | Escribí (con el agente) el plan y las reglas antes de programar: arquitectura, convenciones, idioma de código y commits, y qué no hacer. Así el agente parte de las mismas convenciones que tendría una persona nueva en el equipo |
+| **Implementación**         | El agente implementó fase por fase, con tests en la misma entrega que el código y checkboxes del plan marcados al cerrar cada fase                                                                                                 |
+| **Verificación**           | Cada cambio pasó por `flutter analyze`, los tests y los builds de web, Android e iOS, y por pruebas en emulador. No se dio por terminado nada solo porque «compilaba»                                                              |
+| **Decisiones de producto** | Las tomé yo mirando la app corriendo: filtros de tipo y favoritos excluyentes, búsqueda solo sobre lo ya descargado con debounce, selector de tema, scroll infinito sin botón «Cargar más»                                         |
+| **Detección de bugs**      | La encontré yo con capturas y logs: botón de volver flotando, imágenes que se movían al cargar, overflow en landscape, barra de búsqueda corta en pantallas anchas. Cada uno quedó con un test de regresión                        |
 
 ### Reglas que le di al agente
 
@@ -480,7 +479,7 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
 - **La conectividad es una pista, no la verdad.** El estado offline se infiere del resultado de cada request (es lo único que dice si la API responde). `connectivity_plus` se usa solo para reaccionar al volver la red, y el listado repite únicamente lo que falló: la carga inicial, la página que no llegó (sin perder las ya cargadas) o la actualización. Si quedó una actualización fallida o solo se mostraban datos guardados, vuelve a pedir las páginas ya cargadas y reemplaza ese rango en el lugar, sin cambiar el contenido ni la posición del scroll; si alguna página falla o vuelve de caché, no cambia nada. Si el catálogo terminó antes de lo esperado, descarta lo que sobraba.
-- **La búsqueda es local y solo cubre lo ya descargado**: PokéAPI no tiene endpoint de búsqueda y traer los ~1.000 Pokémon solo para buscar es un costo que no se justifica, así que se filtran los resúmenes que ya están en SQLite (los de las páginas que el usuario fue cargando). Es instantánea y offline y no hace ningún request; el costo es que no encuentra un Pokémon que todavía no se cargó. La pantalla de «sin resultados» lo explica y el usuario puede seguir scrolleando el listado. Se aplica un *debounce* de 500 ms para no filtrar en cada tecla.
+- **La búsqueda es local y solo cubre lo ya descargado**: PokéAPI no tiene endpoint de búsqueda y traer los ~1.000 Pokémon solo para buscar es un costo que no se justifica, así que se filtran los resúmenes que ya están en SQLite (los de las páginas que el usuario fue cargando). Es instantánea y offline y no hace ningún request; el costo es que no encuentra un Pokémon que todavía no se cargó. La pantalla de «sin resultados» lo explica y el usuario puede seguir scrolleando el listado. Se aplica un _debounce_ de 500 ms para no filtrar en cada tecla.
 - **Los filtros por tipo piden `/type/{name}` la primera vez**: hasta que se usó cada tipo online no se puede filtrar por él sin conexión.
 - **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
 - **Master-detail por URL** en lugar de un router con shells anidados: una sola página sirve `/` y `/pokemon/:id` y decide el layout por ancho.
@@ -502,16 +501,17 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
 
 **Qué se guarda** (Drift/SQLite, funciona en mobile y web):
 
-| Tabla | Contenido |
-|---|---|
-| `pokemon_summaries` | id, nombre, imagen, `position` (offset global), `cached_at` |
-| `pokemon_details` | detalle completo, `cached_at` |
-| `cache_meta` | `total_count` |
-| `json_cache` | Recursos que se leen enteros: especie con su cadena evolutiva y miembros de cada tipo |
-| `favorites` | Favoritos del usuario (dato propio, no caché) |
-| `settings` | Preferencias del usuario (tema) |
+| Tabla               | Contenido                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| `pokemon_summaries` | id, nombre, imagen, `position` (offset global), `cached_at`                           |
+| `pokemon_details`   | detalle completo, `cached_at`                                                         |
+| `cache_meta`        | `total_count`                                                                         |
+| `json_cache`        | Recursos que se leen enteros: especie con su cadena evolutiva y miembros de cada tipo |
+| `favorites`         | Favoritos del usuario (dato propio, no caché)                                         |
+| `settings`          | Preferencias del usuario (tema)                                                       |
 
 **Política**
+
 - **Páginas: network-first con escritura al caché.** Si el remoto responde, se devuelve y se persiste sin bloquear la UI. Si falla, se lee la misma ventana por `position`, de modo que cada página offline es exactamente la que correspondía y no se duplican ítems. Si no hay nada guardado, se muestra el error real (no una lista vacía).
 - **Detalle: cache-first mientras está fresco (< 24 h)**, si no network-first y, si la red falla, se muestra el dato viejo marcado como offline.
 - **Especie, evoluciones y tipos** comparten una misma política (`CachedResource`): caché fresco < 24 h, si no red y, si falla, dato viejo marcado como offline. Una entrada corrupta cuenta como miss.
@@ -524,6 +524,7 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
 ### 5. Flutter Web
 
 **Decisiones**
+
 - Responsive por **ancho disponible** (`LayoutBuilder`), no por plataforma: compact < 600, medium 600–1024, expanded ≥ 1024.
   - Compact: grid de 2 columnas y detalle a pantalla completa.
   - Medium: más columnas (el grid usa `maxCrossAxisExtent`), así landscape se adapta solo.
@@ -534,6 +535,7 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
 - Performance: miniaturas decodificadas a tamaño chico (`memCacheWidth`), `SliverGrid.builder`, skeletons en vez de spinners.
 
 **Limitaciones y mitigación**
+
 - **Drift en web** necesita `sqlite3.wasm` y `drift_worker.js` versionados con las dependencias; sin cross-origin isolation usa IndexedDB (más lento que OPFS). Mitigación: documentado, y las lecturas de caché tienen timeout.
 - **Imágenes offline en web** dependen de la caché HTTP del navegador, no de disco propio. Mitigación futura: service worker con precache de sprites.
 - **CORS:** PokéAPI y el CDN de sprites responden `Access-Control-Allow-Origin: *`; si se cambia `SPRITE_BASE_URL` hay que verificarlo.
@@ -552,17 +554,18 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 **192 tests** sobre código no generado.
 
-| Qué | Por qué |
-|---|---|
-| `PokemonRepositoryImpl` | Es donde vive la política de caché: remoto OK, fallback por ventana, sin datos, 404, TTL, remoto gana, fallo de escritura/lectura de caché |
-| Cubits | Paginación, no duplicar requests, error en `loadMore` conserva ítems, refresh, retry, errores de actualización y de paginación separados, recuperación al volver la conexión (sin perder páginas ni duplicar requests), cierre del cubit |
-| Datasources | DAO Drift en memoria (rango por posición, upsert, clear) y Dio con adapter falso (params, 404/500, payload inválido) |
-| DTOs y mappers | Round-trip JSON, extracción de id desde la URL, fallbacks de imagen; también verificados contra respuestas reales de la API |
-| Búsqueda y favoritos | Filtro puro por nombre/número/tipo, `PokemonSearchCubit` (debounce, ráfagas de teclas con una sola búsqueda, solo lo descargado, tipo cacheado, favoritos sin red, fallo y reintento), favoritos en Drift |
-| Especie y evoluciones | Mappers contra payloads reales, política de caché compartida, cadena que falla sin romper el texto, layouts lineal y en abanico |
-| Widgets | loading/error/empty/success, banner offline, layouts a 360 / 740×360 / 820 / 1440 px sin overflow, master-detail, deep links, id inválido, botón atrás, redimensionar de desktop a phone |
+| Qué                     | Por qué                                                                                                                                                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PokemonRepositoryImpl` | Es donde vive la política de caché: remoto OK, fallback por ventana, sin datos, 404, TTL, remoto gana, fallo de escritura/lectura de caché                                                                                               |
+| Cubits                  | Paginación, no duplicar requests, error en `loadMore` conserva ítems, refresh, retry, errores de actualización y de paginación separados, recuperación al volver la conexión (sin perder páginas ni duplicar requests), cierre del cubit |
+| Datasources             | DAO Drift en memoria (rango por posición, upsert, clear) y Dio con adapter falso (params, 404/500, payload inválido)                                                                                                                     |
+| DTOs y mappers          | Round-trip JSON, extracción de id desde la URL, fallbacks de imagen; también verificados contra respuestas reales de la API                                                                                                              |
+| Búsqueda y favoritos    | Filtro puro por nombre/número/tipo, `PokemonSearchCubit` (debounce, ráfagas de teclas con una sola búsqueda, solo lo descargado, tipo cacheado, favoritos sin red, fallo y reintento), favoritos en Drift                                |
+| Especie y evoluciones   | Mappers contra payloads reales, política de caché compartida, cadena que falla sin romper el texto, layouts lineal y en abanico                                                                                                          |
+| Widgets                 | loading/error/empty/success, banner offline, layouts a 360 / 740×360 / 820 / 1440 px sin overflow, master-detail, deep links, id inválido, botón atrás, redimensionar de desktop a phone                                                 |
 
 **Qué agregaría primero**, en orden:
+
 1. Integration test del flujo offline completo con base real y red cortada.
 2. Golden tests de card y detalle (light/dark) para detectar regresiones visuales.
 3. Test de migración de esquema de Drift al subir `schemaVersion`.
@@ -572,7 +575,7 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 - **Conventional Commits** (`feat(scope):`, `test:`, `chore:`, `docs:`), en inglés y en imperativo.
 - **Un commit por unidad revisable**, siguiendo las capas: bootstrap → core → dominio y datos → cubits → UI → tests → docs. Cada commit compila y deja los tests en verde.
 - Los tests van en el mismo commit que el código que cubren en las capas de datos y cubits.
-- El cuerpo del commit explica el *por qué* de decisiones no obvias (política de caché, rutas hermanas).
+- El cuerpo del commit explica el _por qué_ de decisiones no obvias (política de caché, rutas hermanas).
 - Trabajo en la rama `feature/pokedex`; la CI (`.github/workflows/ci.yml`) corre formato, análisis, tests y build web.
 
 ### 9. Pendientes (priorizados)
@@ -584,10 +587,3 @@ Primero lo que da más confianza en lo que ya existe y después las funciones nu
 3. **Medir lo que hoy solo se loguea.** Cómo: reemplazar `ErrorReporter` por Crashlytics o Sentry y agregar métricas de latencia y de errores de persistencia. En los repositorios, registrar cuándo se reutiliza un dato vigente, cuándo falta o venció y cuándo se recurre a datos guardados porque falló el remoto; `isFromCache` por sí solo no alcanza, porque un detalle vigente leído de caché sale como no cacheado.
 4. **Búsqueda sobre todos los Pokémon.** Hoy solo cubre los ya cargados. Cómo: un índice local liviano con nombre e id (~12 KB con gzip), descargado una vez en segundo plano y guardado en `json_cache` con el mismo TTL que el resto.
 5. **Matchups de tipos.** Cómo: ampliar el mapper de `/type/{name}` para guardar `damage_relations`, hoy solo se guardan los ids, y mostrar fortalezas y debilidades en el detalle.
-
----
-
-## 🙏 Créditos
-
-- Datos e imágenes: [PokéAPI](https://pokeapi.co/) y su repositorio de sprites. Pokémon y sus nombres son marcas de sus respectivos dueños; este proyecto es solo una demostración técnica sin fines comerciales.
-- Tipografía [Poppins](https://fonts.google.com/specimen/Poppins) bajo licencia OFL (`assets/fonts/OFL.txt`).
