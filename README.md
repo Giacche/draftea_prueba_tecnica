@@ -32,8 +32,9 @@
 8. [Stack y decisiones](#-stack-y-decisiones)
 9. [Endpoints de PokéAPI](#-endpoints-de-pokéapi)
 10. [Calidad, tests y CI](#-calidad-tests-y-ci)
-11. [Preguntas de la prueba (1–9)](#preguntas)
-12. [Créditos](#-créditos)
+11. [Cómo usé IA](#-cómo-usé-ia-en-esta-prueba)
+12. [Preguntas de la prueba (1–9)](#preguntas)
+13. [Créditos](#-créditos)
 
 ---
 
@@ -403,6 +404,54 @@ make analyze && make test
 **CI** (`.github/workflows/ci.yml`): formato → análisis → tests con cobertura → build web.
 
 **Git**: Conventional Commits, un commit por unidad revisable, trabajo en `feature/pokedex`.
+
+---
+
+## 🤖 Cómo usé IA en esta prueba
+
+No usé la IA como un chat suelto que devuelve código para copiar. La traté como un agente de desarrollo (Claude Code) trabajando dentro del repo, con un contexto escrito, un plan por fases y una persona que decide y revisa. El código lo escribió el agente; las decisiones, la revisión y las pruebas en dispositivos fueron mías.
+
+```mermaid
+flowchart LR
+    A["1 · Especificación<br/>docs/specs.md"] --> B["2 · Plan por fases<br/>docs/plan.md con checkboxes"]
+    B --> C["3 · Reglas para el agente<br/>CLAUDE.md + docs/golden-rules.md"]
+    C --> D["4 · Implementación por fase<br/>código + tests + commit"]
+    D --> E["5 · Verificación<br/>analyze · tests · builds · emulador"]
+    E --> F["6 · Revisión humana<br/>capturas, bugs, decisiones"]
+    F -.corrige.-> D
+```
+
+### Qué hice yo y qué hizo el agente
+
+| Etapa | Qué se hizo |
+|---|---|
+| **Contexto** | Escribí (con el agente) el plan y las reglas antes de programar: arquitectura, convenciones, idioma de código y commits, y qué no hacer. Así el agente parte de las mismas convenciones que tendría una persona nueva en el equipo |
+| **Implementación** | El agente implementó fase por fase, con tests en la misma entrega que el código y checkboxes del plan marcados al cerrar cada fase |
+| **Verificación** | Cada cambio pasó por `flutter analyze`, los tests y los builds de web, Android e iOS, y por pruebas en emulador. No se dio por terminado nada solo porque «compilaba» |
+| **Decisiones de producto** | Las tomé yo mirando la app corriendo: filtros de tipo y favoritos excluyentes, búsqueda solo sobre lo ya descargado con debounce, selector de tema, scroll infinito sin botón «Cargar más» |
+| **Detección de bugs** | La encontré yo con capturas y logs: botón de volver flotando, imágenes que se movían al cargar, overflow en landscape, barra de búsqueda corta en pantallas anchas. Cada uno quedó con un test de regresión |
+
+### Reglas que le di al agente
+
+- Seguir `docs/golden-rules.md` y la arquitectura del plan; nada de lógica en los widgets ni valores de UI sueltos.
+- Código, comentarios y commits en inglés; README en español.
+- Comentarios solo cuando el código no puede explicar el porqué, en una línea.
+- No hacer commit ni push sin que yo lo pida.
+- Actualizar el plan al cerrar cada fase.
+
+### Dónde la IA se equivocó y cómo se corrigió
+
+Dejar esto por escrito es parte del método: la IA acelera, pero hay que auditarla.
+
+- **Documentación que exageraba.** El README prometía un botón «Cargar más» en desktop que en la práctica no se llegaba a ver, porque el scroll infinito precarga antes. Lo detecté al probar y terminamos quitando el botón. Más tarde, una revisión del README contra el código encontró el diagrama de la base con columnas incorrectas y una nota sobre tipos que daba por guardado un dato que no se guardaba.
+- **Una solución que creó otro bug.** Un arreglo para que el detalle ocupara toda la pantalla estiró el botón de volver. Se rediseñó como una barra superior dentro del hero.
+- **Una búsqueda que descargaba de más.** La primera versión pedía el catálogo completo de ~1.000 Pokémon al primer uso. Lo cuestioné y la cambiamos para que filtre lo ya descargado, sin requests extra.
+
+### Qué me llevo
+
+- El agente rinde en proporción al contexto que se le da: reglas explícitas, un plan verificable y tests que digan si algo se rompió.
+- Revisar lo escrito importa tanto como revisar el código: la documentación también se desactualiza y también hay que probarla.
+- Delegar la escritura no es delegar el criterio. Las decisiones de arquitectura y de producto siguen siendo de quien firma el trabajo.
 
 ---
 
