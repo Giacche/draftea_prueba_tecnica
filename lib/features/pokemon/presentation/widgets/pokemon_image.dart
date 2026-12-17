@@ -17,7 +17,8 @@ class PokemonImage extends StatelessWidget {
   final int cacheWidth;
   final BoxFit fit;
 
-  /// Heroes sit on a colored panel where a gray block would look broken.
+  /// Colored panels (cards, hero) already give feedback, and a gray block on
+  /// top of them looks broken.
   final bool showPlaceholder;
 
   @override
@@ -27,6 +28,8 @@ class PokemonImage extends StatelessWidget {
       fit: fit,
       memCacheWidth: cacheWidth,
       fadeInDuration: const Duration(milliseconds: 150),
+      // The default 1s fade-out keeps the placeholder visible behind the image.
+      fadeOutDuration: Duration.zero,
       placeholder: (context, url) =>
           showPlaceholder ? const SkeletonBox() : const SizedBox.shrink(),
       errorWidget: (context, url, error) => Icon(

@@ -168,7 +168,10 @@ class _CardBody extends StatelessWidget {
               Expanded(
                 child: SizedBox(
                   width: double.infinity,
-                  child: PokemonImage(url: pokemon.imageUrl),
+                  child: PokemonImage(
+                    url: pokemon.imageUrl,
+                    showPlaceholder: false,
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.xs),
