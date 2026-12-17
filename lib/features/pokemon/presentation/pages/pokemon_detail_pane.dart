@@ -9,10 +9,10 @@ import 'package:pokedex_app/features/pokemon/presentation/widgets/pokemon_detail
 /// Detail content bound to its own cubit. Re-created when [pokemonId]
 /// changes, so master-detail layouts reload on every selection.
 class PokemonDetailPane extends StatelessWidget {
-  const new({required this.pokemonId, this.hasBackButton = false, super.key});
+  const new({required this.pokemonId, this.onBack, super.key});
 
   final int pokemonId;
-  final bool hasBackButton;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +23,7 @@ class PokemonDetailPane extends StatelessWidget {
         unawaited(cubit.load(pokemonId));
         return cubit;
       },
-      child: PokemonDetailView(
-        pokemonId: pokemonId,
-        hasBackButton: hasBackButton,
-      ),
+      child: PokemonDetailView(pokemonId: pokemonId, onBack: onBack),
     );
   }
 }

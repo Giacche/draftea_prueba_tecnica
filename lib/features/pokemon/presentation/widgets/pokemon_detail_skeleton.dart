@@ -4,21 +4,13 @@ import 'package:pokedex_app/core/ui/theme/app_spacing.dart';
 import 'package:pokedex_app/core/ui/widgets/skeleton.dart';
 
 class PokemonDetailSkeleton extends StatelessWidget {
-  const new({this.hasBackButton = false, super.key});
-
-  final bool hasBackButton;
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final top = MediaQuery.paddingOf(context).top;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        hasBackButton ? top + 56 : AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.md,
-      ),
-      child: const Column(
+    return const Padding(
+      padding: EdgeInsets.all(AppSpacing.md),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(

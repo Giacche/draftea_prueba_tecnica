@@ -15,16 +15,15 @@ import 'package:pokedex_app/l10n/l10n.dart';
 /// header as a side panel when there is room (landscape, tablet, desktop).
 /// The whole screen is re-seeded with the primary type color.
 class PokemonDetailContent extends StatelessWidget {
-  const new({required this.detail, this.hasBackButton = false, super.key});
+  const new({required this.detail, this.onBack, super.key});
 
   static const _sideBySideMinWidth = 600.0;
   static const _maxContentWidth = 1100.0;
-  static const _backButtonInset = 56.0;
 
   final PokemonDetail detail;
 
-  /// Reserves room for the back button the page floats over the header.
-  final bool hasBackButton;
+  /// Shows a top bar with a back button inside the header when set.
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +37,8 @@ class PokemonDetailContent extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final sideBySide = constraints.maxWidth >= _sideBySideMinWidth;
-          final topInset =
-              MediaQuery.paddingOf(context).top +
-              (hasBackButton ? _backButtonInset : AppSpacing.md);
+          final statusInset = MediaQuery.paddingOf(context).top;
+          final topInset = statusInset + AppSpacing.md;
 
           return Center(
             child: ConstrainedBox(
@@ -62,6 +60,7 @@ class PokemonDetailContent extends StatelessWidget {
                               detail: detail,
                               color: color,
                               compact: false,
+                              onBack: onBack,
                             ),
                           ),
                         ),
@@ -86,7 +85,8 @@ class PokemonDetailContent extends StatelessWidget {
                             detail: detail,
                             color: color,
                             compact: true,
-                            topInset: topInset,
+                            topInset: statusInset,
+                            onBack: onBack,
                           ),
                           Padding(
                             padding: const EdgeInsets.all(AppSpacing.md),
@@ -108,6 +108,7 @@ class _Hero extends StatelessWidget {
     required this.detail,
     required this.color,
     required this.compact,
+    required this.onBack,
     this.topInset = 0,
   });
 
@@ -115,6 +116,7 @@ class _Hero extends StatelessWidget {
   final Color color;
   final bool compact;
   final double topInset;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -179,34 +181,57 @@ class _Hero extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.16),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              compact ? topInset : AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.lg,
-            ),
-            child: compact
-                ? Column(
-                    children: [
-                      Align(alignment: Alignment.centerLeft, child: header),
-                      const SizedBox(height: AppSpacing.md),
-                      SizedBox(height: 240, child: image),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      header,
-                      const SizedBox(height: AppSpacing.md),
-                      Expanded(child: Center(child: image)),
-                    ],
+          Column(
+            children: [
+              if (compact) SizedBox(height: topInset),
+              if (onBack != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.sm,
+                      AppSpacing.sm,
+                      AppSpacing.sm,
+                      0,
+                    ),
+                    child: BackButton(color: onColor, onPressed: onBack),
                   ),
+                ),
+              if (onBack == null && compact)
+                const SizedBox(height: AppSpacing.md),
+              _padded(
+                compact: compact,
+                child: compact
+                    ? Column(
+                        children: [
+                          Align(alignment: Alignment.centerLeft, child: header),
+                          const SizedBox(height: AppSpacing.md),
+                          SizedBox(height: 240, child: image),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          header,
+                          const SizedBox(height: AppSpacing.md),
+                          Expanded(child: Center(child: image)),
+                        ],
+                      ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
+}
+
+Widget _padded({required bool compact, required Widget child}) {
+  final padded = Padding(
+    padding: const EdgeInsets.all(AppSpacing.lg),
+    child: child,
+  );
+  return compact ? padded : Expanded(child: padded);
 }
 
 class _Body extends StatelessWidget {
