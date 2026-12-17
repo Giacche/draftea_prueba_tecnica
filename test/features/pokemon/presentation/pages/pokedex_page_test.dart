@@ -57,6 +57,7 @@ void main() {
         tester.getSize(find.byType(PokemonDetailContent)),
         const Size(400, 800),
       );
+      expect(tester.getSize(find.byType(BackButton)).width, lessThan(80));
     });
   });
 
