@@ -47,6 +47,16 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 
 ## ✨ Funcionalidades
 
+> **¿Por qué hay más de lo que pedía la prueba?**
+>
+> La consigna pedía un listado paginado, un detalle y soporte offline. Esa base está resuelta y es lo primero que hay que mirar. Después sumé búsqueda, filtros, favoritos, especie con cadena evolutiva, color dinámico y selector de tema por tres motivos:
+>
+> 1. **Poner a prueba la arquitectura.** Una estructura por capas se justifica cuando absorbe cambios. Cada extra entró con las mismas piezas (caso de uso, repositorio, datasource, Cubit) sin tocar lo anterior, y es la mejor evidencia de que escala.
+> 2. **Cubrir los casos que aparecen en una app real.** Búsqueda y favoritos obligan a pensar datos propios del usuario frente a caché regenerable, y la cadena evolutiva obliga a combinar varios endpoints con fallos parciales. Son decisiones que un listado simple no toca.
+> 3. **Mostrar criterio de producto.** Un Pokédex que solo lista se siente incompleto: poder encontrar un Pokémon, guardarlo y navegar a sus evoluciones es lo que haría el usuario enseguida.
+>
+> Lo agregado no desplazó lo pedido: cada extra tiene tests, respeta las mismas reglas de capas y sus trade-offs están razonados en las [preguntas](#preguntas) (por ejemplo, por qué la búsqueda solo cubre lo ya descargado).
+
 | Área | Qué hace |
 |---|---|
 | 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y precarga de la página siguiente antes de llegar al final |
