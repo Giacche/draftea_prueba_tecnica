@@ -143,7 +143,7 @@ class _CardBody extends StatelessWidget {
           bottom: -28,
           child: PokeballWatermark(
             size: 120,
-            color: foreground.withValues(alpha: 0.10),
+            color: foreground.withValues(alpha: 0.05),
           ),
         ),
         Padding(

@@ -252,7 +252,7 @@ class _Hero extends StatelessWidget {
             bottom: compact ? null : -60,
             child: PokeballWatermark(
               size: 280,
-              color: Colors.white.withValues(alpha: 0.16),
+              color: Colors.white.withValues(alpha: 0.05),
             ),
           ),
           if (compact) content else Positioned.fill(child: content),
