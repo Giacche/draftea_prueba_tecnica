@@ -31,7 +31,7 @@
   "addFavorite": "Add to favorites",
   "removeFavorite": "Remove from favorites",
   "searchEmptyTitle": "No Pokémon found",
-  "searchEmptyMessage": "Try another name, number or filter.",
+  "searchEmptyMessage": "Try another name, number or filter. Search covers the Pokémon you have already loaded: scroll the list to load more.",
   "favoritesEmptyTitle": "No favorites yet",
   "favoritesEmptyMessage": "Tap the heart on any Pokémon to save it here.",
   "detailEvolutions": "Evolution",

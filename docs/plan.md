@@ -121,7 +121,7 @@ Política (network-first, write-through):
 - [x] **6 Pulido** — scrollbar, teclado, tema oscuro, overflow en varios tamaños, prueba en Chrome + 1 dispositivo.
 - [x] **7 Tests restantes + CI** — widget tests (400/800/1280 px), GitHub Actions (`analyze`, `test`, `build web`).
 - [x] **8 README** + capturas + limpieza.
-- [x] **9 Diferenciales** — especie y cadena evolutiva, búsqueda local con catálogo cacheado, filtro por tipo, favoritos en Drift, rediseño de UI.
+- [x] **9 Diferenciales** — especie y cadena evolutiva, búsqueda local sobre lo ya descargado con debounce, filtro por tipo, favoritos en Drift, rediseño de UI.
 
 Si aprieta el tiempo se recorta en este orden: master-detail, skeletons, tema oscuro, CI. Nunca los tests de repository/cubit ni el offline.
 

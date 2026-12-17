@@ -16,6 +16,13 @@ void main() {
 
   tearDown(() => db.close());
 
+  test('getAll returns every stored summary ordered by position', () async {
+    await local.savePage(offset: 20, items: summaries(21, 2), totalCount: 100);
+    await local.savePage(offset: 0, items: summaries(1, 2), totalCount: 100);
+
+    expect((await local.getAll()).map((e) => e.id), [1, 2, 21, 22]);
+  });
+
   group('pages', () {
     test(
       'returns the rows for the requested window ordered by position',

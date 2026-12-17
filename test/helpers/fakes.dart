@@ -59,6 +59,9 @@ class FakePokemonSearchCubit extends Cubit<PokemonSearchState>
   final calls = <String>[];
 
   @override
+  Duration debounce = Duration.zero;
+
+  @override
   Future<void> setQuery(String query) async => calls.add('query:$query');
 
   @override

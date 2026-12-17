@@ -28,7 +28,7 @@
   "addFavorite": "Agregar a favoritos",
   "removeFavorite": "Quitar de favoritos",
   "searchEmptyTitle": "No encontramos Pokémon",
-  "searchEmptyMessage": "Probá con otro nombre, número o filtro.",
+  "searchEmptyMessage": "Probá con otro nombre, número o filtro. La búsqueda abarca los Pokémon que ya cargaste: scrolleá el listado para cargar más.",
   "favoritesEmptyTitle": "Todavía no tenés favoritos",
   "favoritesEmptyMessage": "Tocá el corazón de cualquier Pokémon para guardarlo acá.",
   "detailEvolutions": "Evolución",

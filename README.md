@@ -8,7 +8,7 @@
 ![Dart](https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white)
 ![State](https://img.shields.io/badge/estado-Cubit-5C6BC0)
 ![DB](https://img.shields.io/badge/offline-Drift%20(SQLite)-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-163%20passing-2E7D32)
+![Tests](https://img.shields.io/badge/tests-168%20passing-2E7D32)
 ![Lint](https://img.shields.io/badge/lint-very__good__analysis-1E88E5)
 
 <img src="docs/screenshots/android-list-light.png" width="23%" alt="Listado en modo claro" />
@@ -50,7 +50,7 @@ El foco está puesto en el criterio de ingeniería más que en la cantidad de pa
 | Área | Qué hace |
 |---|---|
 | 📜 **Listado** | Scroll infinito de a 20, skeletons, estados *loading / error / empty*, pull-to-refresh y botón «Cargar más» en desktop |
-| 🔍 **Búsqueda** | Por nombre o número, local y offline: el catálogo (~1.025 Pokémon) se descarga la primera vez que se busca o se filtra por tipo, y luego se filtra en memoria |
+| 🔍 **Búsqueda** | Por nombre o número, sobre los Pokémon ya descargados (se leen de SQLite, sin red), instantánea y offline; espera 500 ms de pausa al escribir |
 | 🏷️ **Filtros** | Por tipo o por favoritos (mutuamente excluyentes), combinables con el texto de búsqueda |
 | ❤️ **Favoritos** | Persistidos en SQLite, con corazón en cards y detalle |
 | 🧬 **Detalle** | Arte oficial, tipos, altura, peso, habilidades, stats base con total, descripción de la Pokédex, categoría y hábitat |
@@ -289,7 +289,7 @@ erDiagram
 
 > Las tres primeras tablas y `json_cache` son caché y se pueden regenerar. `favorites` y `settings` son datos del usuario, por eso las migraciones son **aditivas** (`onUpgrade` solo crea tablas nuevas).
 
-Política de lectura de un recurso con TTL (detalle, especie, evoluciones, catálogo y tipos):
+Política de lectura de un recurso con TTL (detalle, especie, evoluciones y tipos):
 
 ```mermaid
 flowchart TD
@@ -347,7 +347,7 @@ Detalles que evitan bugs clásicos:
 
 | Decisión | Alternativa descartada | Motivo |
 |---|---|---|
-| Búsqueda local sobre catálogo cacheado | Buscar contra la API | PokéAPI no tiene búsqueda; así es instantánea y funciona offline |
+| Búsqueda sobre lo ya descargado, con debounce de 500 ms | Descargar el catálogo completo o buscar contra la API | PokéAPI no tiene búsqueda; así no hay requests extra, es instantánea y funciona offline. A cambio, solo encuentra lo ya cargado |
 | Estado offline inferido del request | Plugin de conectividad | Solo el resultado real dice si la API responde |
 | Master-detail por ancho en una sola página | Router con shells anidados | Menos acoplamiento y el mismo árbol para todos los tamaños |
 | `PokemonSummary` y `PokemonDetail` separados | Una entidad con campos nulos | Evita `!` y estados imposibles |
@@ -360,11 +360,10 @@ Detalles que evitan bugs clásicos:
 | Endpoint | Uso |
 |---|---|
 | `GET /pokemon?limit&offset` | Páginas del listado |
-| `GET /pokemon?limit=2000` | Catálogo para búsqueda (se filtran ids ≥ 10000, quedan 1.025) |
 | `GET /pokemon/{id}/` | Detalle: tipos, stats, habilidades, medidas |
 | `GET /pokemon-species/{id}/` | Descripción, categoría, hábitat y referencia a la cadena evolutiva |
 | `GET /evolution-chain/{id}/` | Cadena evolutiva y condiciones |
-| `GET /type/{name}/` | Pokémon de cada tipo para el filtro |
+| `GET /type/{name}/` | Ids de cada tipo para el filtro, que se cruzan con lo ya descargado (un request chico por tipo, la primera vez) |
 
 La lista no trae imágenes: se arma la URL del arte oficial desde el `id`, sin requests extra.
 
@@ -372,7 +371,7 @@ La lista no trae imágenes: se arma la URL del arte oficial desde el `id`, sin r
 
 ## ✅ Calidad, tests y CI
 
-- **163 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
+- **168 tests** (`flutter test`) con `mocktail`; el análisis estático (`flutter analyze`) corre sin issues.
 - Hay tests de regresión para cada bug de layout corregido (overflow en landscape, barra de búsqueda a ancho completo, vistas de error/vacío con scroll).
 - Un `flutter_test_config.dart` global anula la extracción de paleta de imágenes para que los tests sean determinísticos.
 - Detalle de qué se testea y por qué en la [pregunta 7](#7-testing).
@@ -406,7 +405,7 @@ Para escalar a un producto real, una feature nueva es una carpeta nueva con las 
 
 - **Drift en lugar de una caja clave-valor.** Tiene más setup (esquema, codegen, wasm en web) pero permite reconstruir páginas por rango de posición, que es justo lo que necesita la paginación offline. Es la decisión más cara del proyecto.
 - **Sin dependencia de conectividad.** El estado offline se infiere del resultado del request, no de un plugin de red: es lo único que dice si la API realmente responde.
-- **La búsqueda es local**: PokéAPI no tiene endpoint de búsqueda, así que el catálogo (id y nombre, ~1.000 Pokémon) se descarga **bajo demanda**, la primera vez que el usuario escribe en el buscador o filtra por tipo (no al abrir la app), se guarda 24 h y se filtra en memoria. Es instantáneo y funciona offline, a costa de una descarga única de ~93 KB (~12 KB con gzip).
+- **La búsqueda es local y solo cubre lo ya descargado**: PokéAPI no tiene endpoint de búsqueda y traer los ~1.000 Pokémon solo para buscar es un costo que no se justifica, así que se filtran los resúmenes que ya están en SQLite (los de las páginas que el usuario fue cargando). Es instantánea y offline y no hace ningún request; el costo es que no encuentra un Pokémon que todavía no se cargó. La pantalla de «sin resultados» lo explica y el usuario puede seguir scrolleando el listado. Se aplica un *debounce* de 500 ms para no filtrar en cada tecla.
 - **Los filtros por tipo piden `/type/{name}` la primera vez**: hasta que se usó cada tipo online no se puede filtrar por él sin conexión.
 - **Cubits probados con `mocktail` y expectativas sobre el stream** en lugar de agregar `bloc_test`: alcanza para lo que se verifica y evita una dependencia más.
 - **Master-detail por URL** en lugar de un router con shells anidados: una sola página sirve `/` y `/pokemon/:id` y decide el layout por ancho.
@@ -433,14 +432,14 @@ El acoplamiento se evita con interfaces inyectadas en cada frontera (repositorio
 | `pokemon_summaries` | id, nombre, imagen, `position` (offset global), `cached_at` |
 | `pokemon_details` | detalle completo, `cached_at` |
 | `cache_meta` | `total_count` |
-| `json_cache` | Recursos que se leen enteros: especie con su cadena evolutiva, catálogo para la búsqueda y miembros de cada tipo |
+| `json_cache` | Recursos que se leen enteros: especie con su cadena evolutiva y miembros de cada tipo |
 | `favorites` | Favoritos del usuario (dato propio, no caché) |
 | `settings` | Preferencias del usuario (tema) |
 
 **Política**
 - **Páginas: network-first con escritura al caché.** Si el remoto responde, se devuelve y se persiste sin bloquear la UI. Si falla, se lee la misma ventana por `position`, de modo que cada página offline es exactamente la que correspondía y no se duplican ítems. Si no hay nada guardado, se muestra el error real (no una lista vacía).
 - **Detalle: cache-first mientras está fresco (< 24 h)**, si no network-first y, si la red falla, se muestra el dato viejo marcado como offline.
-- **Especie, evoluciones, catálogo y tipos** comparten una misma política (`CachedResource`): caché fresco < 24 h, si no red y, si falla, dato viejo marcado como offline. Una entrada corrupta cuenta como miss.
+- **Especie, evoluciones y tipos** comparten una misma política (`CachedResource`): caché fresco < 24 h, si no red y, si falla, dato viejo marcado como offline. Una entrada corrupta cuenta como miss.
 - Un 404 nunca se tapa con caché.
 
 **Conflictos dato cacheado vs remoto:** el remoto siempre gana (upsert por id y `cached_at` actualizado); el caché solo se usa cuando el remoto no está disponible.
@@ -476,7 +475,7 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 
 ### 7. Testing
 
-**163 tests** sobre código no generado.
+**168 tests** sobre código no generado.
 
 | Qué | Por qué |
 |---|---|
@@ -484,7 +483,7 @@ Además: `AppConfig` con defaults para que `flutter run` funcione sin parámetro
 | Cubits | Paginación, no duplicar requests, error en `loadMore` conserva ítems, refresh, retry, cierre del cubit |
 | Datasources | DAO Drift en memoria (rango por posición, upsert, clear) y Dio con adapter falso (params, 404/500, payload inválido) |
 | DTOs y mappers | Round-trip JSON, extracción de id desde la URL, fallbacks de imagen; también verificados contra respuestas reales de la API |
-| Búsqueda y favoritos | Filtro puro por nombre/número/tipo, `PokemonSearchCubit` (catálogo una sola vez, tipo cacheado, favoritos sin red, fallo y reintento), favoritos en Drift |
+| Búsqueda y favoritos | Filtro puro por nombre/número/tipo, `PokemonSearchCubit` (debounce, ráfagas de teclas con una sola búsqueda, solo lo descargado, tipo cacheado, favoritos sin red, fallo y reintento), favoritos en Drift |
 | Especie y evoluciones | Mappers contra payloads reales, política de caché compartida, cadena que falla sin romper el texto, layouts lineal y en abanico |
 | Widgets | loading/error/empty/success, banner offline, layouts a 360 / 740×360 / 820 / 1440 px sin overflow, master-detail, deep links, id inválido, botón atrás, redimensionar de desktop a phone |
 

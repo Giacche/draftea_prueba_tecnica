@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex_app/features/pokemon/data/dtos/evolution_chain_dto.dart';
-import 'package:pokedex_app/features/pokemon/data/dtos/pokemon_list_dto.dart';
 import 'package:pokedex_app/features/pokemon/data/dtos/pokemon_species_dto.dart';
 import 'package:pokedex_app/features/pokemon/data/dtos/type_dto.dart';
-import 'package:pokedex_app/features/pokemon/data/mappers/catalog_mapper.dart';
 import 'package:pokedex_app/features/pokemon/data/mappers/species_mapper.dart';
+import 'package:pokedex_app/features/pokemon/data/mappers/type_mapper.dart';
 
 import '../../../../helpers/pokemon_mocks.dart';
 
@@ -59,25 +58,10 @@ void main() {
     });
   });
 
-  group('catalog', () {
-    test('drops alternate forms and round-trips through the codec', () {
-      final dto = PokemonListResponseDto.fromJson({
-        'count': 3,
-        'results': [
-          ...listJson['results'] as List<dynamic>,
-          {'name': 'pikachu-gmax', 'url': 'https://x/pokemon/10199/'},
-        ],
-      });
-
-      final catalog = dto.toCatalog();
-
-      expect(catalog.map((p) => p.id), [1, 2]);
-      expect(CatalogCodec.decode(CatalogCodec.encode(catalog)), catalog);
-    });
-
-    test('type members ignore alternate forms', () {
+  group('type members', () {
+    test('ignore alternate forms and round-trip through the codec', () {
       expect(TypeDto.fromJson(typeJson).toIds(), {25});
-      expect(CatalogCodec.decodeIds(CatalogCodec.encodeIds({1, 25})), {1, 25});
+      expect(TypeIdsCodec.decode(TypeIdsCodec.encode({1, 25})), {1, 25});
     });
   });
 }

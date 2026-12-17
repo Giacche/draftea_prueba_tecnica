@@ -37,8 +37,8 @@ import 'package:pokedex_app/features/pokemon/domain/pokemon_insights_repository.
     as _i221;
 import 'package:pokedex_app/features/pokemon/domain/pokemon_repository.dart'
     as _i214;
-import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_catalog.dart'
-    as _i196;
+import 'package:pokedex_app/features/pokemon/domain/usecases/get_downloaded_pokemon.dart'
+    as _i956;
 import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_detail.dart'
     as _i951;
 import 'package:pokedex_app/features/pokemon/domain/usecases/get_pokemon_ids_by_type.dart'
@@ -144,14 +144,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i171.ToggleFavorite>(),
       ),
     );
-    gh.factory<_i196.GetPokemonCatalog>(
-      () => _i196.GetPokemonCatalog(gh<_i221.PokemonInsightsRepository>()),
-    );
     gh.factory<_i31.GetPokemonIdsByType>(
       () => _i31.GetPokemonIdsByType(gh<_i221.PokemonInsightsRepository>()),
     );
     gh.factory<_i322.GetPokemonSpecies>(
       () => _i322.GetPokemonSpecies(gh<_i221.PokemonInsightsRepository>()),
+    );
+    gh.factory<_i956.GetDownloadedPokemon>(
+      () => _i956.GetDownloadedPokemon(gh<_i214.PokemonRepository>()),
     );
     gh.lazySingleton<_i951.GetPokemonDetail>(
       () => _i951.GetPokemonDetail(gh<_i214.PokemonRepository>()),
@@ -167,7 +167,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i734.PokemonSearchCubit>(
       () => _i734.PokemonSearchCubit(
-        gh<_i196.GetPokemonCatalog>(),
+        gh<_i956.GetDownloadedPokemon>(),
         gh<_i31.GetPokemonIdsByType>(),
         gh<_i798.WatchFavorites>(),
       ),

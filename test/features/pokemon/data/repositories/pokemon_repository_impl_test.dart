@@ -258,4 +258,25 @@ void main() {
       expect(result.valueOrNull, isNotNull);
     });
   });
+
+  group('getDownloaded', () {
+    test('returns the stored summaries without touching the remote', () async {
+      when(() => local.getAll()).thenAnswer((_) async => summaries(1, 3));
+
+      final result = await repository.getDownloaded();
+
+      expect(result.valueOrNull!.map((p) => p.id), [1, 2, 3]);
+      verifyZeroInteractions(remote);
+    });
+
+    test('maps a storage error to a failure and reports it', () async {
+      when(() => local.getAll()).thenThrow(const CacheException('boom'));
+
+      final result = await repository.getDownloaded();
+
+      expect(result.failureOrNull, isA<CacheFailure>());
+      verify(() => reporter.report('Pokemon - Downloaded', any(), any()))
+          .called(1);
+    });
+  });
 }

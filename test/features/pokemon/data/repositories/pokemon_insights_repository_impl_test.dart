@@ -6,7 +6,6 @@ import 'package:pokedex_app/core/observability/error_reporter.dart';
 import 'package:pokedex_app/features/pokemon/data/datasources/json_cache_data_source.dart';
 import 'package:pokedex_app/features/pokemon/data/datasources/pokemon_remote_data_source.dart';
 import 'package:pokedex_app/features/pokemon/data/dtos/evolution_chain_dto.dart';
-import 'package:pokedex_app/features/pokemon/data/dtos/pokemon_list_dto.dart';
 import 'package:pokedex_app/features/pokemon/data/dtos/pokemon_species_dto.dart';
 import 'package:pokedex_app/features/pokemon/data/dtos/type_dto.dart';
 import 'package:pokedex_app/features/pokemon/data/repositories/cached_resource.dart';
@@ -65,15 +64,6 @@ void main() {
       (await repository.getSpecies(25)).failureOrNull,
       const NotFoundFailure(),
     );
-  });
-
-  test('getCatalog asks for every entry and drops alternate forms', () async {
-    when(() => remote.fetchPage(offset: 0, limit: any(named: 'limit')))
-        .thenAnswer((_) async => PokemonListResponseDto.fromJson(listJson));
-
-    final catalog = (await repository.getCatalog()).valueOrNull!.data;
-
-    expect(catalog.map((p) => p.id), [1, 2]);
   });
 
   test('getIdsByType returns the ids of that type', () async {

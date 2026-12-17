@@ -29,6 +29,9 @@ abstract interface class PokemonLocalDataSource {
     required int limit,
   });
 
+  /// Every stored summary, ordered by position.
+  Future<List<PokemonSummary>> getAll();
+
   Future<int?> getTotalCount();
 
   Future<void> saveDetail(PokemonDetail detail);
@@ -106,6 +109,19 @@ class PokemonLocalDataSourceImpl implements PokemonLocalDataSource {
         )
         ..orderBy([(t) => OrderingTerm.asc(t.position)]);
       final rows = await query.get();
+      return [
+        for (final r in rows)
+          PokemonSummary(id: r.id, name: r.name, imageUrl: r.imageUrl),
+      ];
+    });
+  }
+
+  @override
+  Future<List<PokemonSummary>> getAll() {
+    return _guard(() async {
+      final rows = await (_db.select(
+        _db.pokemonSummaries,
+      )..orderBy([(t) => OrderingTerm.asc(t.position)])).get();
       return [
         for (final r in rows)
           PokemonSummary(id: r.id, name: r.name, imageUrl: r.imageUrl),

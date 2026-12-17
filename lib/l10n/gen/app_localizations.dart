@@ -266,7 +266,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Try another name, number or filter.'**
+  /// **'Try another name, number or filter. Search covers the Pokémon you have already loaded: scroll the list to load more.'**
   String get searchEmptyMessage;
 
   /// No description provided for @favoritesEmptyTitle.

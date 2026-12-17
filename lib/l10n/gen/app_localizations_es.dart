@@ -101,7 +101,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchEmptyTitle => 'No encontramos Pokémon';
 
   @override
-  String get searchEmptyMessage => 'Probá con otro nombre, número o filtro.';
+  String get searchEmptyMessage =>
+      'Probá con otro nombre, número o filtro. La búsqueda abarca los Pokémon que ya cargaste: scrolleá el listado para cargar más.';
 
   @override
   String get favoritesEmptyTitle => 'Todavía no tenés favoritos';

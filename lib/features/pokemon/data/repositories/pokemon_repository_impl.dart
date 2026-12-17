@@ -14,6 +14,7 @@ import 'package:pokedex_app/features/pokemon/data/mappers/pokemon_mapper.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/fetched.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_detail.dart';
 import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_page.dart';
+import 'package:pokedex_app/features/pokemon/domain/entities/pokemon_summary.dart';
 import 'package:pokedex_app/features/pokemon/domain/pokemon_repository.dart';
 
 /// Cache policy
@@ -131,6 +132,19 @@ class PokemonRepositoryImpl implements PokemonRepository {
     } on Object catch (e, st) {
       _reporter.report('Pokemon - Detail', e, st);
       return const Failed(UnknownFailure());
+    }
+  }
+
+  @override
+  Future<Result<List<PokemonSummary>>> getDownloaded() async {
+    try {
+      return Success(await _local.getAll().timeout(_cacheReadTimeout));
+    } on AppException catch (e, st) {
+      _reporter.report('Pokemon - Downloaded', e, st);
+      return Failed(failureFromException(e));
+    } on TimeoutException catch (e, st) {
+      _reporter.report('Pokemon - Downloaded', e, st);
+      return const Failed(CacheFailure());
     }
   }
 
